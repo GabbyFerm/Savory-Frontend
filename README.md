@@ -96,7 +96,7 @@ Savory Frontend is a modern React application that provides an intuitive interfa
 
 ## 📦 Prerequisites
 
-- **Node.js** 18.x or higher
+- **Node.js** 22.12 or higher
 - **npm** 9.x or higher
 - **Backend API** running (see [Backend Setup](https://github.com/GabbyFerm/Savory-Backend))
 
