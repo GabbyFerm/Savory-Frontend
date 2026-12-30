@@ -45,8 +45,11 @@ api.interceptors.response.use(
   async (error) => {
     const originalRequest = error.config;
 
+    // A 401 from login means wrong email or password, not an expired session
+    const isAuthRequest = originalRequest?.url?.startsWith("/auth/");
+
     // If 401 and we haven't tried to refresh yet
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    if (error.response?.status === 401 && !isAuthRequest && !originalRequest._retry) {
       if (isRefreshing) {
         // If already refreshing, queue this request
         return new Promise((resolve, reject) => {
@@ -116,17 +119,7 @@ api.interceptors.response.use(
       }
     }
 
-    // Handle other error codes
-    if (error.response?.status === 403) {
-      toast.error("You do not have permission to perform this action.");
-    }
-    if (error.response?.status === 404) {
-      toast.error("The requested resource was not found.");
-    }
-    if (error.response?.status === 500) {
-      toast.error("Server error. Please try again later.");
-    }
-
+    // The page that made the request shows the error message
     return Promise.reject(error);
   }
 );
