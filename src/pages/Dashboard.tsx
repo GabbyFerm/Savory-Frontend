@@ -84,9 +84,13 @@ export default function Dashboard() {
   };
 
   // Handle password change
-  const handleChangePassword = async (currentPassword: string, newPassword: string) => {
+  const handleChangePassword = async (
+    currentPassword: string,
+    newPassword: string,
+    confirmPassword: string
+  ) => {
     try {
-      await api.put("/profile/password", { currentPassword, newPassword });
+      await api.put("/profile/password", { currentPassword, newPassword, confirmPassword });
       toast.success("Password changed successfully!");
     } catch (error: unknown) {
       const message = extractErrorMessage(error, "Failed to change password");
@@ -131,7 +135,7 @@ export default function Dashboard() {
               />
               <StatCard
                 icon={ChefHat}
-                title="Avg Prep Time"
+                title="Avg Total Time"
                 value={`${stats.averageTotalTime} min`}
                 subtitle="per recipe"
               />

@@ -34,6 +34,7 @@ export default function EditRecipe() {
   const [recipeIngredients, setRecipeIngredients] = useState<RecipeIngredientForm[]>([]);
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
   const [currentImagePath, setCurrentImagePath] = useState<string | null>(null);
+  const [isImageRemoved, setIsImageRemoved] = useState(false);
 
   // Dropdown data
   const [categories, setCategories] = useState<Category[]>([]);
@@ -218,7 +219,7 @@ export default function EditRecipe() {
 
       await api.put(`/recipe/${id}`, recipeData);
 
-      // Step 2: Upload new image if selected
+      // Step 2: Upload a new image (replaces the old one), or remove the old one
       if (selectedImage) {
         const formData = new FormData();
         formData.append("file", selectedImage);
@@ -226,6 +227,8 @@ export default function EditRecipe() {
         await api.post(`/recipe/${id}/image`, formData, {
           headers: { "Content-Type": "multipart/form-data" },
         });
+      } else if (isImageRemoved) {
+        await api.delete(`/recipe/${id}/image`);
       }
 
       toast.success("Recipe updated successfully!");
@@ -280,6 +283,8 @@ export default function EditRecipe() {
               onImageSelect={setSelectedImage}
               onImageRemove={() => {
                 setSelectedImage(null);
+                // Only an image that was already saved needs to be removed on the server
+                if (currentImagePath) setIsImageRemoved(true);
                 setCurrentImagePath(null);
               }}
               disabled={isSubmitting}
