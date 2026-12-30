@@ -5,13 +5,18 @@ on:
     branches:
       - develop # Triggers when you push to develop
 
+# Without these, GitHub refuses to create the pull request
+permissions:
+  contents: read
+  pull-requests: write
+
 jobs:
   create-pr:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0 # Fetch all history for proper PR creation
 
