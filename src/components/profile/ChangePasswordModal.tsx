@@ -7,7 +7,7 @@ import Button from "../common/Button";
 interface ChangePasswordModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSave: (currentPassword: string, newPassword: string) => Promise<void>;
+  onSave: (currentPassword: string, newPassword: string, confirmPassword: string) => Promise<void>;
 }
 
 export default function ChangePasswordModal({ isOpen, onClose, onSave }: ChangePasswordModalProps) {
@@ -60,7 +60,7 @@ export default function ChangePasswordModal({ isOpen, onClose, onSave }: ChangeP
 
     setIsLoading(true);
     try {
-      await onSave(currentPassword, newPassword);
+      await onSave(currentPassword, newPassword, confirmPassword);
       handleClose();
     } catch (error) {
       console.error("Failed to change password:", error);
