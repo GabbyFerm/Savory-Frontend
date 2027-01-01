@@ -90,7 +90,7 @@ export default function MyRecipes() {
           </div>
 
           {/* Search Bar */}
-          <div className="relative w-full md:w-64">
+          <div className="relative w-full md:w-64 lg:w-80">
             <Search
               className="absolute left-3 top-1/2 -translate-y-1/2 text-darkTeal/80"
               size={20}
@@ -145,23 +145,23 @@ export default function MyRecipes() {
           </div>
         ) : (
           <>
-            {/* Recipe List */}
-            <div className="space-y-4">
+            {/* Recipe list: two columns on computers, one on smaller screens */}
+            <div className="grid lg:grid-cols-2 gap-4 lg:gap-6">
               {recipes.map((recipe) => (
                 <RecipeCard key={recipe.id} recipe={recipe} />
               ))}
+            </div>
 
-              {/* Add Recipe Button */}
-              <div className="mt-8 text-center">
-                <Button
-                  variant="buttonText"
-                  onClick={() => navigate("/create-recipe")}
-                  className="inline-flex items-center gap-2"
-                >
-                  [ <PlusCircle size={16} />
-                  Add New Recipe ]
-                </Button>
-              </div>
+            {/* Add Recipe Button */}
+            <div className="mt-8 text-center">
+              <Button
+                variant="buttonText"
+                onClick={() => navigate("/create-recipe")}
+                className="inline-flex items-center gap-2"
+              >
+                [ <PlusCircle size={16} />
+                Add New Recipe ]
+              </Button>
             </div>
 
             {/* Pagination - Outside recipe list */}
