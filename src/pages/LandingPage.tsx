@@ -1,11 +1,13 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { ChefHat, UserPlus, LogIn, BookOpen, Search, BarChart3 } from "lucide-react";
+import { usePageTitle } from "../hooks/usePageTitle";
 import { useAuth } from "../context/AuthContext";
 import LoginModal from "../components/auth/LoginModal";
 import RegisterModal from "../components/auth/RegisterModal";
 
 export default function LandingPage() {
+  usePageTitle("Your personal recipe manager");
   const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
   const [loginOpen, setLoginOpen] = useState(false);
@@ -24,7 +26,7 @@ export default function LandingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-darkTeal flex items-center justify-center px-4 py-12">
+    <main className="min-h-screen bg-darkTeal flex items-center justify-center px-4 py-12">
       <div className="max-w-6xl w-full">
         {/* Hero Section */}
         <div className="text-center text-light mb-16">
@@ -154,6 +156,6 @@ export default function LandingPage() {
           setLoginOpen(true);
         }}
       />
-    </div>
+    </main>
   );
 }

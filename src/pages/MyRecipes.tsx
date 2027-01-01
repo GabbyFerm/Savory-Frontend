@@ -93,7 +93,8 @@ export default function MyRecipes() {
           <div className="relative w-full md:w-64 lg:w-80">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-darkTeal" size={20} />
             <input
-              type="text"
+              type="search"
+              aria-label="Search by title or ingredient"
               placeholder="Search by title or ingredient..."
               value={searchTerm}
               onChange={(e) => handleSearchChange(e.target.value)}
@@ -103,12 +104,15 @@ export default function MyRecipes() {
         </div>
 
         {/* Results Count */}
-        {!isLoading && (
-          <p className="text-darkTeal mb-4">
-            {totalCount} recipe{totalCount !== 1 ? "s" : ""} found
-            {totalPages > 1 && ` (Page ${currentPage} of ${totalPages})`}
-          </p>
-        )}
+        {/* Always on the page, so that a screen reader says the new number after a search */}
+        <p role="status" className="text-darkTeal mb-4">
+          {!isLoading && (
+            <>
+              {totalCount} recipe{totalCount !== 1 ? "s" : ""} found
+              {totalPages > 1 && ` (Page ${currentPage} of ${totalPages})`}
+            </>
+          )}
+        </p>
 
         {/* Loading State */}
         {isLoading ? (
@@ -123,9 +127,9 @@ export default function MyRecipes() {
                 <PlusCircle size={48} className="text-darkTeal" />
               )}
             </div>
-            <h3 className="font-display text-2xl font-bold text-darkTeal mb-2">
+            <h2 className="font-display text-2xl font-bold text-darkTeal mb-2">
               {debouncedSearchTerm ? "No Recipes Found" : "No Recipes Yet"}
-            </h3>
+            </h2>
             <p className="text-darkTeal mb-6 max-w-md mx-auto">
               {debouncedSearchTerm
                 ? `No recipes match "${debouncedSearchTerm}". Try a different search term.`

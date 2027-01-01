@@ -2,6 +2,8 @@ import { useRef, useState } from "react";
 import { Upload, X } from "lucide-react";
 
 interface ImageUploadProps {
+  /** The id of the file field, so that a label outside can belong to it */
+  id: string;
   currentImage?: string | null;
   onImageSelect: (file: File) => void;
   onImageRemove?: () => void;
@@ -10,6 +12,7 @@ interface ImageUploadProps {
 }
 
 export default function ImageUpload({
+  id,
   currentImage,
   onImageSelect,
   onImageRemove,
@@ -19,6 +22,8 @@ export default function ImageUpload({
   const [preview, setPreview] = useState<string | null>(currentImage || null);
   const [error, setError] = useState<string>("");
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const errorId = `${id}-error`;
 
   const allowedTypes = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
   const maxSizeBytes = maxSizeMB * 1024 * 1024;
@@ -58,32 +63,35 @@ export default function ImageUpload({
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
+    // The button that was clicked disappears, so move the focus to the field
+    fileInputRef.current?.focus();
     onImageRemove?.();
   };
 
-  const handleClick = () => {
-    fileInputRef.current?.click();
-  };
-
   return (
-    <div className="w-full">
+    <div className="relative w-full">
+      {/* Hidden for the eye, but the keyboard and screen readers can still use it.
+          "peer" lets the box below show a ring when this field has the focus */}
       <input
+        id={id}
         ref={fileInputRef}
         type="file"
         accept="image/jpeg,image/jpg,image/png,image/webp"
         onChange={handleFileSelect}
-        className="hidden"
+        aria-describedby={error ? errorId : undefined}
+        className="sr-only peer"
         disabled={disabled}
       />
 
       {preview ? (
         /* Image Preview */
-        <div className="relative w-full h-64 rounded-lg overflow-hidden border-2 border-primary/40">
+        <div className="relative w-full h-64 rounded-lg overflow-hidden border-2 border-primary/40 peer-focus-visible:ring-4 peer-focus-visible:ring-darkTeal">
           <img src={preview} alt="Recipe preview" className="w-full h-full object-cover" />
           {!disabled && (
             <button
               type="button"
               onClick={handleRemove}
+              aria-label="Remove image"
               className="absolute top-2 right-2 bg-red-600 hover:bg-red-700 text-white p-2 rounded-full transition-colors shadow-lg"
             >
               <X size={20} />
@@ -91,24 +99,28 @@ export default function ImageUpload({
           )}
         </div>
       ) : (
-        /* Upload Area */
-        <div
-          onClick={disabled ? undefined : handleClick}
-          className={`w-full h-64 border-2 border-dashed border-darkTeal rounded-lg flex flex-col items-center justify-center transition-colors ${
+        /* Upload area. It is the label of the file field, so a click on it opens the file window */
+        <label
+          htmlFor={id}
+          className={`w-full h-64 border-2 border-dashed border-darkTeal rounded-lg flex flex-col items-center justify-center transition-colors peer-focus-visible:ring-4 peer-focus-visible:ring-darkTeal ${
             disabled
               ? "bg-gray-100 cursor-not-allowed"
               : "bg-primary/5 hover:bg-primary/10 cursor-pointer"
           }`}
         >
-          <div className="bg-primary/20 p-4 rounded-full mb-4">
+          <span className="bg-primary/20 p-4 rounded-full mb-4">
             <Upload size={40} className="text-darkTeal" />
-          </div>
-          <p className="text-darkTeal font-semibold mb-1">Click to upload image</p>
-          <p className="text-darkTeal text-sm">JPG, PNG or WebP (max {maxSizeMB}MB)</p>
-        </div>
+          </span>
+          <span className="text-darkTeal font-semibold mb-1">Click to upload image</span>
+          <span className="text-darkTeal text-sm">JPG, PNG or WebP (max {maxSizeMB}MB)</span>
+        </label>
       )}
 
-      {error && <p className="text-red-700 text-sm mt-2">{error}</p>}
+      {error && (
+        <p id={errorId} role="alert" className="text-red-700 text-sm mt-2">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

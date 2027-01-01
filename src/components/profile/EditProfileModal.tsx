@@ -83,6 +83,7 @@ export default function EditProfileModal({
         <Input
           type="text"
           label="Username"
+          autoComplete="username"
           placeholder="Your username"
           value={userName}
           onChange={(e) => setUserName(e.target.value)}
@@ -93,6 +94,7 @@ export default function EditProfileModal({
         <Input
           type="email"
           label="Email"
+          autoComplete="email"
           placeholder="your@email.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
