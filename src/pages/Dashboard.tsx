@@ -1,7 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { BookOpen, Clock, ChefHat, Edit, KeyRound, Utensils } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { useDashboardStats } from "../hooks/useDashboardStats";
 import Layout from "../components/layout/Layout";
 import PageHeading from "../components/layout/PageHeading";
 import Avatar from "../components/common/Avatar";
@@ -12,46 +13,16 @@ import EditProfileModal from "../components/profile/EditProfileModal";
 import ChangePasswordModal from "../components/profile/ChangePasswordModal";
 import api from "../api/axios";
 import toast from "react-hot-toast";
-import type { AuthResponse, DashboardStats } from "../types";
+import type { AuthResponse } from "../types";
 import { extractErrorMessage } from "../utils/errorHandler";
 import { getImageUrl } from "../utils/imageUrl";
 
 export default function Dashboard() {
   const { user, setUser } = useAuth(); // <-- use setUser
   const navigate = useNavigate();
-  const [stats, setStats] = useState<DashboardStats | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const { stats, isLoading } = useDashboardStats();
   const [editProfileOpen, setEditProfileOpen] = useState(false);
   const [changePasswordOpen, setChangePasswordOpen] = useState(false);
-
-  // Fetch dashboard stats
-  useEffect(() => {
-    let cancelled = false;
-
-    const fetchStats = async () => {
-      try {
-        const response = await api.get<DashboardStats>("/dashboard/stats");
-        if (!cancelled) {
-          setStats(response.data);
-        }
-      } catch (error) {
-        if (!cancelled) {
-          console.error("Failed to fetch stats:", error);
-          toast.error("Failed to load dashboard data");
-        }
-      } finally {
-        if (!cancelled) {
-          setIsLoading(false);
-        }
-      }
-    };
-
-    fetchStats();
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   // Handle profile update
   const handleUpdateProfile = async (userName: string, email: string, avatarColor: string) => {

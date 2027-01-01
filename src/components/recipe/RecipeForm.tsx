@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Plus, PlusCircle, Save } from "lucide-react";
 import toast from "react-hot-toast";
-import api from "../../api/axios";
-import type { Category, Ingredient, Recipe, RecipeRequest } from "../../types";
+import { useRecipeFormChoices } from "../../hooks/useRecipeFormChoices";
+import type { Ingredient, Recipe, RecipeRequest } from "../../types";
 import { getImageUrl } from "../../utils/imageUrl";
 import Button from "../common/Button";
 import FieldLabel from "../common/FieldLabel";
@@ -49,32 +49,13 @@ export default function RecipeForm({
   const [newImage, setNewImage] = useState<File | null>(null);
   const [removeSavedImage, setRemoveSavedImage] = useState(false);
 
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [ingredients, setIngredients] = useState<Ingredient[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const { categories, ingredients: savedIngredients, isLoading } = useRecipeFormChoices();
+  // Ingredients that the user made while filling in this form
+  const [newIngredients, setNewIngredients] = useState<Ingredient[]>([]);
+  const ingredients = [...savedIngredients, ...newIngredients];
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isIngredientModalOpen, setIsIngredientModalOpen] = useState(false);
-
-  // Fetch the choices for the dropdowns
-  useEffect(() => {
-    const fetchChoices = async () => {
-      try {
-        const [categoriesResponse, ingredientsResponse] = await Promise.all([
-          api.get<Category[]>("/categories"),
-          api.get<Ingredient[]>("/ingredients"),
-        ]);
-        setCategories(categoriesResponse.data);
-        setIngredients(ingredientsResponse.data);
-      } catch (error) {
-        console.error("Failed to fetch data:", error);
-        toast.error("Failed to load form data");
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchChoices();
-  }, []);
 
   // Changes one or more fields and keeps the rest
   const updateValues = (changes: Partial<RecipeFormValues>) =>
@@ -262,7 +243,7 @@ export default function RecipeForm({
       <NewIngredientModal
         isOpen={isIngredientModalOpen}
         onClose={() => setIsIngredientModalOpen(false)}
-        onCreated={(ingredient) => setIngredients((current) => [...current, ingredient])}
+        onCreated={(ingredient) => setNewIngredients((current) => [...current, ingredient])}
       />
     </div>
   );

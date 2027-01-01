@@ -1,109 +1,48 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { PlusCircle, Search } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { useDebouncedValue } from "../hooks/useDebouncedValue";
+import { useRecipes, type RecipeSortBy } from "../hooks/useRecipes";
 import Layout from "../components/layout/Layout";
 import PageHeading from "../components/layout/PageHeading";
 import Button from "../components/common/Button";
 import LoadingSpinner from "../components/common/LoadingSpinner";
 import Pagination from "../components/common/Pagination";
-import api from "../api/axios";
-import toast from "react-hot-toast";
-import type { Recipe, PagedResult } from "../types";
 import { DEFAULT_RECIPE_IMAGE, getImageUrl } from "../utils/imageUrl";
 
-type SortOption = "title" | "categoryName" | "createdAt" | "cookTime";
-
-const SORT_OPTIONS: { value: SortOption; label: string }[] = [
+const SORT_OPTIONS: { value: RecipeSortBy; label: string }[] = [
   { value: "title", label: "Title" },
-  { value: "categoryName", label: "Category" },
-  { value: "createdAt", label: "Created date" },
-  { value: "cookTime", label: "Cook time" },
+  { value: "categoryname", label: "Category" },
+  { value: "createddate", label: "Created date" },
+  { value: "cooktime", label: "Cook time" },
 ];
 
 export default function MyRecipes() {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const [recipes, setRecipes] = useState<Recipe[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
-  const [sortBy, setSortBy] = useState<SortOption>("createdAt");
-
-  // Pagination state
+  const [sortBy, setSortBy] = useState<RecipeSortBy>("createddate");
   const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [totalCount, setTotalCount] = useState(0);
-  const pageSize = 10;
 
-  // Fetch recipes
-  useEffect(() => {
-    // Don't fetch if user isn't loaded yet
-    if (!user) {
-      return;
-    }
+  // Wait until the user stops typing, so we don't send a request for every letter
+  const debouncedSearchTerm = useDebouncedValue(searchTerm);
+  const { recipes, totalPages, totalCount, isLoading } = useRecipes({
+    searchTerm: debouncedSearchTerm,
+    sortBy,
+    pageNumber: currentPage,
+  });
 
-    const fetchRecipes = async () => {
-      setIsLoading(true);
-      try {
-        const params = new URLSearchParams();
-
-        if (searchTerm) {
-          params.append("searchTerm", searchTerm);
-          params.append("ingredientName", searchTerm);
-        }
-
-        // Map camelCase sort values to lowercase backend values
-        const sortByMap: Record<SortOption, string> = {
-          title: "title",
-          categoryName: "categoryname",
-          createdAt: "createddate",
-          cookTime: "cooktime",
-        };
-
-        params.append("sortBy", sortByMap[sortBy]);
-        params.append("sortOrder", "asc");
-        params.append("pageNumber", currentPage.toString());
-        params.append("pageSize", pageSize.toString());
-
-        const response = await api.get<PagedResult<Recipe>>(`/recipes?${params.toString()}`);
-
-        setRecipes(response.data.items);
-        setTotalPages(response.data.totalPages);
-        setTotalCount(response.data.totalCount);
-      } catch (error: unknown) {
-        console.error("❌ Failed to fetch recipes:", error);
-        if (error && typeof error === "object" && "response" in error) {
-          console.error(
-            "❌ Error details:",
-            (error as { response?: { data?: unknown } }).response?.data
-          );
-        }
-        toast.error("Failed to load recipes");
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchRecipes();
-  }, [searchTerm, sortBy, currentPage, user]);
-
-  // Add: Refetch when tab becomes visible
-  useEffect(() => {
-    const handleVisibilityChange = () => {
-      if (!document.hidden) {
-        // Tab became visible - refetch recipes
-        setCurrentPage(1); // This will trigger the fetch useEffect
-      }
-    };
-
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-    return () => document.removeEventListener("visibilitychange", handleVisibilityChange);
-  }, []);
-
-  // Reset to page 1 when search or sort changes
-  useEffect(() => {
+  // A new search or sort order starts from the first page
+  const handleSearchChange = (newSearchTerm: string) => {
+    setSearchTerm(newSearchTerm);
     setCurrentPage(1);
-  }, [searchTerm, sortBy]);
+  };
+
+  const handleSortChange = (newSortBy: RecipeSortBy) => {
+    setSortBy(newSortBy);
+    setCurrentPage(1);
+  };
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
@@ -126,7 +65,7 @@ export default function MyRecipes() {
             {SORT_OPTIONS.map((option) => (
               <button
                 key={option.value}
-                onClick={() => setSortBy(option.value)}
+                onClick={() => handleSortChange(option.value)}
                 className={`px-4 py-2 rounded-full text-sm font-bold transition-colors ${
                   sortBy === option.value
                     ? "bg-primary text-white"
@@ -148,7 +87,7 @@ export default function MyRecipes() {
               type="text"
               placeholder="Search by title or ingredient..."
               value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+              onChange={(e) => handleSearchChange(e.target.value)}
               className="w-full pl-10 pr-4 py-2 border border-primary rounded-full focus:outline-none focus:ring-2 focus:ring-primary bg-primary/20"
             />
           </div>
@@ -169,18 +108,18 @@ export default function MyRecipes() {
           /* Empty State */
           <div className="text-center py-20">
             <div className="bg-light/50 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-6">
-              {searchTerm ? (
+              {debouncedSearchTerm ? (
                 <Search size={48} className="text-primary" />
               ) : (
                 <PlusCircle size={48} className="text-primary" />
               )}
             </div>
             <h3 className="font-display text-2xl font-bold text-darkTeal mb-2">
-              {searchTerm ? "No Recipes Found" : "No Recipes Yet"}
+              {debouncedSearchTerm ? "No Recipes Found" : "No Recipes Yet"}
             </h3>
             <p className="text-darkTeal/60 mb-6 max-w-md mx-auto">
-              {searchTerm
-                ? `No recipes match "${searchTerm}". Try a different search term.`
+              {debouncedSearchTerm
+                ? `No recipes match "${debouncedSearchTerm}". Try a different search term.`
                 : "Start building your personal cookbook by adding your first recipe!"}
             </p>
             <Button
