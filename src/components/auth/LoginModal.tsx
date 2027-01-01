@@ -63,8 +63,8 @@ export default function LoginModal({ isOpen, onClose, onSwitchToRegister }: Logi
     <Modal
       isOpen={isOpen}
       onClose={handleClose}
-      title="Welcome Back"
-      subtitle="Login to access your recipes"
+      title="Welcome back"
+      subtitle="Log in to see your recipes"
       isBusy={isLoading}
     >
       {/* Form */}
@@ -91,14 +91,14 @@ export default function LoginModal({ isOpen, onClose, onSwitchToRegister }: Logi
           disabled={isLoading}
         />
 
-        <Button type="submit" variant="primary" fullWidth disabled={isLoading}>
-          {isLoading ? "Logging in..." : "Login"}
+        <Button type="submit" fullWidth disabled={isLoading}>
+          {isLoading ? "Logging in..." : "Log in"}
         </Button>
       </form>
 
       {/* Switch to Register */}
       <div className="mt-6 text-center">
-        <p className="text-sm text-dark/80">
+        <p className="text-sm text-muted">
           Don't have an account?{" "}
           <button
             onClick={() => {

@@ -46,10 +46,10 @@ export default function EditRecipe() {
 
   return (
     <Layout>
-      <PageHeading title="Edit Recipe" />
+      <PageHeading title="Edit recipe" />
       <RecipeForm
         recipe={recipe}
-        submitLabel="Update Recipe"
+        submitLabel="Save changes"
         submittingLabel="Updating..."
         onSubmit={handleSubmit}
         onCancel={() => navigate(`/recipe/${recipe.id}`)}

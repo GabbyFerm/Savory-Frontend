@@ -102,9 +102,7 @@ export default function MyRecipes() {
             </select>
           </div>
 
-          <Button variant="secondary" onClick={() => navigate("/create-recipe")}>
-            New recipe
-          </Button>
+          <Button onClick={() => navigate("/create-recipe")}>New recipe</Button>
         </div>
       </PageHeading>
 
@@ -124,9 +122,7 @@ export default function MyRecipes() {
                 : "Start building your personal cookbook by adding your first recipe!"}
             </p>
             {!debouncedSearchTerm && (
-              <Button variant="secondary" onClick={() => navigate("/create-recipe")}>
-                Create your first recipe
-              </Button>
+              <Button onClick={() => navigate("/create-recipe")}>Create your first recipe</Button>
             )}
           </div>
         ) : (

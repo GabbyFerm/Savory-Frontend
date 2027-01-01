@@ -114,7 +114,7 @@ export default function Navbar({ userName, avatarColor = "#FBD180", onLogout }: 
       {/* Mobile Menu Backdrop */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 bg-dark/50 backdrop-blur-sm z-40 md:hidden"
+          className="fixed inset-0 bg-ink/50 z-40 md:hidden"
           onClick={() => setMobileOpen(false)}
         />
       )}

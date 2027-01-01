@@ -202,6 +202,7 @@ savory-frontend/
 │   │   │   ├── ConfirmDeleteModal.tsx
 │   │   │   ├── FactList.tsx
 │   │   │   ├── FieldLabel.tsx
+│   │   │   ├── fieldClass.ts         # How all form fields look
 │   │   │   ├── ImageUpload.tsx
 │   │   │   ├── Input.tsx
 │   │   │   ├── LoadingSpinner.tsx
@@ -293,11 +294,14 @@ Custom color palette in `tailwind.config.ts`:
 
 ```typescript
 colors: {
-  primary: '#81BAB4',    // Teal
-  secondary: '#FBD180',  // Gold
-  darkTeal: '#32324D',   // Dark blue-gray
-  accent: '#3F716C',     // Deep teal
-  light: '#F5F5F5',      // Off-white
+  darkTeal: '#33605B',   // Header, buttons and details
+  secondary: '#FBD180',  // Warm yellow, only as a small accent
+  light: '#F5F5F5',      // Text on dark teal
+  page: '#FBFAF7',       // Warm white background
+  ink: '#26302E',        // Titles and text
+  muted: '#5A6663',      // Text that matters less
+  line: '#E4E1DA',       // Thin lines between things
+  control: '#7C8986',    // The edge of form fields and checkboxes
 }
 ```
 

@@ -22,7 +22,7 @@ export default function ConfirmDeleteModal({
 }: ConfirmDeleteModalProps) {
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={title} isBusy={isDeleting}>
-      <p className="text-dark/80 mb-6">
+      <p className="text-muted mb-6">
         Are you sure you want to delete "{itemName}"? This action cannot be undone.
       </p>
       <div className="flex gap-3">

@@ -143,7 +143,6 @@ export default function AddIngredient({
         <Button
           ref={addButtonRef}
           type="button"
-          variant="secondary"
           onClick={handleAdd}
           disabled={isDisabled || !picked}
           className="flex items-center gap-2 !px-4"
