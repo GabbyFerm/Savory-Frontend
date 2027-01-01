@@ -140,6 +140,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   // Logout function
   const logout = () => {
+    const accessToken = localStorage.getItem("token");
+    const refreshToken = localStorage.getItem("refreshToken");
+
+    if (accessToken && refreshToken) {
+      // Makes the refresh token stop working on the server. The user doesn't have to wait for it,
+      // and is logged out in this browser even if the request fails
+      api
+        .post("/auth/logout", { accessToken, refreshToken })
+        .catch((error: unknown) => console.error("Could not log out on the server:", error));
+    }
+
     // Clear storage
     localStorage.removeItem("token");
     localStorage.removeItem("refreshToken");

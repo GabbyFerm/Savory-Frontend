@@ -11,7 +11,7 @@ import EditProfileModal from "../components/profile/EditProfileModal";
 import ChangePasswordModal from "../components/profile/ChangePasswordModal";
 import api from "../api/axios";
 import toast from "react-hot-toast";
-import type { DashboardStats } from "../types";
+import type { AuthResponse, DashboardStats } from "../types";
 import { extractErrorMessage } from "../utils/errorHandler";
 
 export default function Dashboard() {
@@ -90,7 +90,16 @@ export default function Dashboard() {
     confirmPassword: string
   ) => {
     try {
-      await api.put("/profile/password", { currentPassword, newPassword, confirmPassword });
+      const response = await api.put<AuthResponse>("/profile/password", {
+        currentPassword,
+        newPassword,
+        confirmPassword,
+      });
+
+      // The old refresh token stops working when the password changes, so save the new tokens
+      localStorage.setItem("token", response.data.accessToken);
+      localStorage.setItem("refreshToken", response.data.refreshToken);
+
       toast.success("Password changed successfully!");
     } catch (error: unknown) {
       const message = extractErrorMessage(error, "Failed to change password");
