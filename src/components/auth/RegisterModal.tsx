@@ -133,6 +133,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchToLogin }: Regi
         <Input
           type="text"
           label="Username"
+          autoComplete="username"
           placeholder="Choose a username"
           value={formData.userName}
           onChange={(e) => setFormData({ ...formData, userName: e.target.value })}
@@ -143,6 +144,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchToLogin }: Regi
         <Input
           type="email"
           label="Email"
+          autoComplete="email"
           placeholder="your@email.com"
           value={formData.email}
           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -153,6 +155,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchToLogin }: Regi
         <Input
           type="password"
           label="Password"
+          autoComplete="new-password"
           placeholder="Min. 6 characters"
           value={formData.password}
           onChange={(e) => setFormData({ ...formData, password: e.target.value })}
@@ -163,6 +166,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchToLogin }: Regi
         <Input
           type="password"
           label="Confirm Password"
+          autoComplete="new-password"
           placeholder="Re-enter your password"
           value={formData.confirmPassword}
           onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}

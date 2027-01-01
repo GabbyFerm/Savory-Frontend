@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { Clock, ChefHat, Utensils, Users, Edit, Trash2, ArrowLeft } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { usePageTitle } from "../hooks/usePageTitle";
 import { useRecipe } from "../hooks/useRecipe";
 import Layout from "../components/layout/Layout";
 import Button from "../components/common/Button";
@@ -24,6 +25,7 @@ export default function RecipeDetail() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const { recipe } = useRecipe(id);
+  usePageTitle(recipe?.title ?? "Recipe");
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
 
@@ -234,7 +236,6 @@ export default function RecipeDetail() {
                             <input
                               type="checkbox"
                               className="appearance-none h-5 w-5 border-2 border-light rounded checked:bg-secondary checked:border-secondary transition-colors cursor-pointer"
-                              aria-label={`Toggle ${ingredient.ingredientName}`}
                             />
                             <span className="group-has-[:checked]:line-through group-has-[:checked]:opacity-80 transition-all">
                               {qtyText ? <span className="font-semibold">{qtyText} </span> : null}

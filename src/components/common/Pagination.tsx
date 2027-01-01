@@ -52,7 +52,7 @@ export default function Pagination({
   };
 
   return (
-    <div className="flex items-center justify-center gap-2 py-8">
+    <nav aria-label="Pages" className="flex items-center justify-center gap-2 py-8">
       {/* Previous Button */}
       <button
         onClick={() => onPageChange(currentPage - 1)}
@@ -68,6 +68,8 @@ export default function Pagination({
         typeof page === "number" ? (
           <button
             key={index}
+            aria-label={`Page ${page}`}
+            aria-current={currentPage === page ? "page" : undefined}
             onClick={() => onPageChange(page)}
             disabled={isLoading}
             className={`min-w-[40px] h-10 rounded-lg font-semibold transition-colors ${
@@ -97,6 +99,6 @@ export default function Pagination({
       >
         <ChevronRight size={20} />
       </button>
-    </div>
+    </nav>
   );
 }

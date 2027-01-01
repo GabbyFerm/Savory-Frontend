@@ -89,6 +89,7 @@ export default function ChangePasswordModal({ isOpen, onClose, onSave }: ChangeP
         <Input
           type="password"
           label="Current Password"
+          autoComplete="current-password"
           placeholder="Enter current password"
           value={currentPassword}
           onChange={(e) => setCurrentPassword(e.target.value)}
@@ -99,6 +100,7 @@ export default function ChangePasswordModal({ isOpen, onClose, onSave }: ChangeP
         <Input
           type="password"
           label="New Password"
+          autoComplete="new-password"
           placeholder="Min. 6 characters"
           value={newPassword}
           onChange={(e) => setNewPassword(e.target.value)}
@@ -109,6 +111,7 @@ export default function ChangePasswordModal({ isOpen, onClose, onSave }: ChangeP
         <Input
           type="password"
           label="Confirm New Password"
+          autoComplete="new-password"
           placeholder="Re-enter new password"
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}

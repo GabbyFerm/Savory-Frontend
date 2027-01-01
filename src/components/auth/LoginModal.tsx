@@ -72,6 +72,7 @@ export default function LoginModal({ isOpen, onClose, onSwitchToRegister }: Logi
         <Input
           type="email"
           label="Email"
+          autoComplete="email"
           placeholder="your@email.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -82,6 +83,7 @@ export default function LoginModal({ isOpen, onClose, onSwitchToRegister }: Logi
         <Input
           type="password"
           label="Password"
+          autoComplete="current-password"
           placeholder="Enter your password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}

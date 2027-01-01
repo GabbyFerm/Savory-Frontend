@@ -41,9 +41,9 @@ export default function RecipeCard({ recipe }: RecipeCardProps) {
 
       {/* No fixed height here, because that cuts the text when a name needs two lines */}
       <div className="flex-1 min-w-0 p-4 pb-5 md:p-5">
-        <h3 className="font-display text-xl font-bold text-darkTeal mb-2 leading-tight break-words">
+        <h2 className="font-display text-xl font-bold text-darkTeal mb-2 leading-tight break-words">
           {recipe.title}
-        </h3>
+        </h2>
         <p className="text-sm text-darkTeal font-bold mb-2">{facts.join(" • ")}</p>
         <p className="text-darkTeal line-clamp-2 leading-relaxed break-words">
           {recipe.description || "No description available"}

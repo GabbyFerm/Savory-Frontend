@@ -73,7 +73,7 @@ export default function MyProfile() {
             size="xl"
             className="mb-4"
           />
-          <h3 className="font-semibold text-darkTeal text-xl break-all">{user.userName}</h3>
+          <h2 className="font-semibold text-darkTeal text-xl break-all">{user.userName}</h2>
           <p className="text-darkTeal break-all">{user.email}</p>
         </div>
 
