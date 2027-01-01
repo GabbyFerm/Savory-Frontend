@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Edit, PlusCircle, Trash2 } from "lucide-react";
+import { Edit, Trash2 } from "lucide-react";
 import toast from "react-hot-toast";
 import api from "../api/axios";
 import Button from "../components/common/Button";
@@ -44,34 +44,28 @@ export default function MyIngredients() {
 
     if (hasFailed) {
       return (
-        <div className="text-center py-12">
-          <p className="text-darkTeal mb-4">Your ingredients could not be loaded.</p>
-          <Button variant="secondary" onClick={reload}>
-            Try again
-          </Button>
+        <div>
+          <p className="text-muted mb-4">Your ingredients could not be loaded.</p>
+          <Button onClick={reload}>Try again</Button>
         </div>
       );
     }
 
     if (ingredients.length === 0) {
-      return (
-        <p className="text-darkTeal text-center py-12 border-2 border-dashed border-primary/30 rounded-lg">
-          You haven't made any ingredients yet.
-        </p>
-      );
+      return <p className="text-muted">You haven't made any ingredients yet.</p>;
     }
 
     return (
-      <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-12">
         {ingredients.map((ingredient) => (
           <li
             key={ingredient.id}
-            className="flex items-center justify-between gap-2 bg-primary/20 border border-primary rounded-lg px-4 py-3"
+            className="flex items-center justify-between gap-2 border-b border-line py-3"
           >
-            {/* min-w-0 and break-words keep a long name inside its box */}
+            {/* min-w-0 and break-words keep a long name inside its column */}
             <div className="min-w-0">
-              <p className="font-semibold text-darkTeal break-words">{ingredient.name}</p>
-              <p className="text-sm text-darkTeal">{ingredient.unit}</p>
+              <p className="font-medium break-words">{ingredient.name}</p>
+              <p className="text-sm text-muted">{ingredient.unit}</p>
             </div>
 
             <div className="flex flex-shrink-0">
@@ -79,7 +73,7 @@ export default function MyIngredients() {
                 type="button"
                 onClick={() => setIngredientToRename(ingredient)}
                 aria-label={`Rename ${ingredient.name}`}
-                className="p-2 text-darkTeal hover:bg-primary/30 rounded-lg transition-colors"
+                className="p-2 text-darkTeal hover:bg-darkTeal/10 rounded-lg transition-colors"
               >
                 <Edit size={18} />
               </button>
@@ -100,25 +94,14 @@ export default function MyIngredients() {
 
   return (
     <Layout>
-      <PageHeading title="My Ingredients" />
+      <PageHeading
+        title="My ingredients"
+        subtitle="These are the ingredients you have made. Only you can see them."
+      >
+        <Button onClick={() => setIsNewModalOpen(true)}>New ingredient</Button>
+      </PageHeading>
 
-      <div className="container mx-auto px-4 py-8 max-w-6xl">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-          <p className="text-darkTeal">
-            These are the ingredients you have made. Only you can see them.
-          </p>
-          <Button
-            variant="secondary"
-            onClick={() => setIsNewModalOpen(true)}
-            className="flex items-center justify-center gap-2 flex-shrink-0"
-          >
-            <PlusCircle size={18} />
-            New Ingredient
-          </Button>
-        </div>
-
-        {renderIngredients()}
-      </div>
+      <div className="page-width pt-6 pb-16">{renderIngredients()}</div>
 
       <NewIngredientModal
         isOpen={isNewModalOpen}
@@ -136,7 +119,7 @@ export default function MyIngredients() {
 
       <ConfirmDeleteModal
         isOpen={ingredientToDelete !== null}
-        title="Delete Ingredient?"
+        title="Delete ingredient?"
         itemName={ingredientToDelete?.name ?? ""}
         isDeleting={isDeleting}
         onConfirm={handleDelete}

@@ -91,10 +91,11 @@ export default function RecipeForm({
   if (isLoading) return <LoadingSpinner message="Loading form..." />;
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-4xl">
-      <form onSubmit={handleSubmit} className="space-y-6">
-        <div>
-          <FieldLabel text="Recipe Image" htmlFor={imageFieldId} />
+    <form onSubmit={handleSubmit} className="page-width pt-6 pb-16">
+      {/* The photo is to the right on computers, like on the recipe page, and first on phones */}
+      <div className="grid lg:grid-cols-[1fr_22rem] gap-6 lg:gap-14">
+        <div className="lg:order-last">
+          <FieldLabel text="Photo" htmlFor={imageFieldId} />
           <ImageUpload
             id={imageFieldId}
             currentImage={getImageUrl(recipe?.imagePath ?? null)}
@@ -104,123 +105,117 @@ export default function RecipeForm({
           />
         </div>
 
-        <Input
-          label="Recipe Title"
-          type="text"
-          value={values.title}
-          onChange={(e) => updateValues({ title: e.target.value })}
-          placeholder="e.g., Pasta Alfredo"
-          required
-          disabled={isSubmitting}
-        />
-
-        <Select
-          label="Category"
-          placeholder="Select a category"
-          options={categories.map(({ id, name }) => ({ value: id, label: name }))}
-          value={values.categoryId}
-          onChange={(e) => updateValues({ categoryId: e.target.value })}
-          required
-          disabled={isSubmitting}
-        />
-
-        {/* Times and servings */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="min-w-0 space-y-6">
           <Input
-            label="Prep Time (min)"
-            type="number"
-            value={values.prepTime}
-            onChange={(e) => updateValues({ prepTime: Number(e.target.value) })}
-            min="0"
+            label="Title"
+            type="text"
+            value={values.title}
+            onChange={(e) => updateValues({ title: e.target.value })}
+            placeholder="For example Pasta Alfredo"
             required
             disabled={isSubmitting}
           />
-          <Input
-            label="Cook Time (min)"
-            type="number"
-            value={values.cookTime}
-            onChange={(e) => updateValues({ cookTime: Number(e.target.value) })}
-            min="0"
+
+          <Select
+            label="Category"
+            placeholder="Select a category"
+            options={categories.map(({ id, name }) => ({ value: id, label: name }))}
+            value={values.categoryId}
+            onChange={(e) => updateValues({ categoryId: e.target.value })}
             required
             disabled={isSubmitting}
           />
-          <Input
-            label="Servings"
-            type="number"
-            value={values.servings}
-            onChange={(e) => updateValues({ servings: Number(e.target.value) })}
-            min="1"
+
+          {/* Times and servings */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <Input
+              label="Prep time (min)"
+              type="number"
+              value={values.prepTime}
+              onChange={(e) => updateValues({ prepTime: Number(e.target.value) })}
+              min="0"
+              required
+              disabled={isSubmitting}
+            />
+            <Input
+              label="Cook time (min)"
+              type="number"
+              value={values.cookTime}
+              onChange={(e) => updateValues({ cookTime: Number(e.target.value) })}
+              min="0"
+              required
+              disabled={isSubmitting}
+            />
+            <Input
+              label="Servings"
+              type="number"
+              value={values.servings}
+              onChange={(e) => updateValues({ servings: Number(e.target.value) })}
+              min="1"
+              required
+              disabled={isSubmitting}
+            />
+          </div>
+
+          <TextArea
+            label="Description"
+            value={values.description}
+            onChange={(e) => updateValues({ description: e.target.value })}
+            placeholder="A short description"
+            rows={3}
+            disabled={isSubmitting}
+          />
+
+          <TextArea
+            label="Instructions"
+            hint="Write each step on a new line. The recipe page numbers them for you."
+            value={values.instructions}
+            onChange={(e) => updateValues({ instructions: e.target.value })}
+            rows={6}
             required
             disabled={isSubmitting}
           />
+
+          <div className="space-y-4">
+            <AddIngredient
+              ingredients={ingredients}
+              usedIngredientIds={values.ingredientRows.map((row) => row.ingredientId)}
+              onAdd={(row) => updateValues({ ingredientRows: [...values.ingredientRows, row] })}
+              onCreated={(ingredient) => setNewIngredients((current) => [...current, ingredient])}
+              onPickedChange={setUnfinishedIngredient}
+              disabled={isSubmitting}
+            />
+            <IngredientRows
+              rows={values.ingredientRows}
+              onChange={(ingredientRows) => updateValues({ ingredientRows })}
+              disabled={isSubmitting}
+            />
+          </div>
+
+          <div className="flex flex-col-reverse sm:flex-row gap-3 pt-4">
+            <Button type="button" variant="outline" onClick={onCancel} disabled={isSubmitting}>
+              Cancel
+            </Button>
+            <Button
+              type="submit"
+              disabled={isSubmitting}
+              className="flex items-center justify-center gap-2"
+            >
+              {isSubmitting ? (
+                <>
+                  <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
+                  {submittingLabel}
+                </>
+              ) : (
+                <>
+                  <Save size={20} />
+                  {submitLabel}
+                </>
+              )}
+            </Button>
+          </div>
         </div>
-
-        <TextArea
-          label="Description"
-          value={values.description}
-          onChange={(e) => updateValues({ description: e.target.value })}
-          placeholder="A brief description of your recipe..."
-          rows={3}
-          disabled={isSubmitting}
-        />
-
-        <TextArea
-          label="Instructions"
-          value={values.instructions}
-          onChange={(e) => updateValues({ instructions: e.target.value })}
-          placeholder="Step-by-step cooking instructions..."
-          rows={6}
-          required
-          disabled={isSubmitting}
-        />
-
-        <div className="space-y-4">
-          <AddIngredient
-            ingredients={ingredients}
-            usedIngredientIds={values.ingredientRows.map((row) => row.ingredientId)}
-            onAdd={(row) => updateValues({ ingredientRows: [...values.ingredientRows, row] })}
-            onCreated={(ingredient) => setNewIngredients((current) => [...current, ingredient])}
-            onPickedChange={setUnfinishedIngredient}
-            disabled={isSubmitting}
-          />
-          <IngredientRows
-            rows={values.ingredientRows}
-            onChange={(ingredientRows) => updateValues({ ingredientRows })}
-            disabled={isSubmitting}
-          />
-        </div>
-
-        <div className="flex gap-4 pt-4">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onCancel}
-            disabled={isSubmitting}
-            fullWidth
-          >
-            Cancel
-          </Button>
-          <Button
-            type="submit"
-            variant="secondary"
-            disabled={isSubmitting}
-            fullWidth
-            className="flex items-center justify-center gap-2"
-          >
-            {isSubmitting ? (
-              <>
-                <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
-                {submittingLabel}
-              </>
-            ) : (
-              <>
-                <Save size={20} />
-                {submitLabel}
-              </>
-            )}
-          </Button>
-        </div>
-      </form>
-    </div>
+      </div>
+    </form>
   );
 }

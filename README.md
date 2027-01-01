@@ -195,12 +195,14 @@ savory-frontend/
 │   │   │   ├── LoginModal.tsx
 │   │   │   └── RegisterModal.tsx
 │   │   ├── common/     # Shared UI components
-│   │   │   ├── ActionCard.tsx
+│   │   │   ├── ActionRow.tsx
 │   │   │   ├── Avatar.tsx
 │   │   │   ├── AvatarColorPicker.tsx
 │   │   │   ├── Button.tsx
 │   │   │   ├── ConfirmDeleteModal.tsx
+│   │   │   ├── FactList.tsx
 │   │   │   ├── FieldLabel.tsx
+│   │   │   ├── fieldClass.ts         # How all form fields look
 │   │   │   ├── ImageUpload.tsx
 │   │   │   ├── Input.tsx
 │   │   │   ├── LoadingSpinner.tsx
@@ -212,8 +214,8 @@ savory-frontend/
 │   │   │   ├── Select.tsx
 │   │   │   └── TextArea.tsx
 │   │   ├── dashboard/     # Dashboard components
-│   │   │   ├── RecentRecipeLink.tsx
-│   │   │   └── StatCard.tsx
+│   │   │   ├── FeaturedRecipe.tsx
+│   │   │   └── RecentRecipeLink.tsx
 │   │   ├── layout/     # Layout components
 │   │   │   ├── Footer.tsx
 │   │   │   ├── Header.tsx
@@ -228,11 +230,15 @@ savory-frontend/
 │   │   │   └── RenameIngredientModal.tsx
 │   │   └── recipe/     # The recipe card, and the form for creating and editing
 │   │       ├── AddIngredient.tsx      # Search, amount, unit and the Add button
-│   │       ├── IngredientRows.tsx
+│   │       ├── IngredientList.tsx     # On the recipe page, with amounts and names in columns
+│   │       ├── IngredientRows.tsx     # In the form, where amounts can be changed
 │   │       ├── IngredientSearch.tsx   # The search field that can also create
+│   │       ├── InstructionSteps.tsx
 │   │       ├── QuantityInput.tsx
 │   │       ├── RecipeCard.tsx
+│   │       ├── RecipeFacts.tsx
 │   │       ├── RecipeForm.tsx
+│   │       ├── RecipeImage.tsx
 │   │       └── recipeFormValues.ts
 │   ├── context/        # React Context providers
 │   │   └── AuthContext.tsx
@@ -258,7 +264,10 @@ savory-frontend/
 │   ├── utils/          # Utility functions
 │   │   ├── avatarColors.ts
 │   │   ├── errorHandler.ts
+│   │   ├── formatAmount.ts       # 0.5 cup becomes ½ cup
+│   │   ├── formatMinutes.ts
 │   │   ├── imageUrl.ts
+│   │   ├── splitSteps.ts         # One step for each line in the instructions
 │   │   └── units.ts              # The units to choose from
 │   ├── App.tsx           # Root component with routing
 │   ├── main.tsx          # Application entry point
@@ -285,11 +294,14 @@ Custom color palette in `tailwind.config.ts`:
 
 ```typescript
 colors: {
-  primary: '#81BAB4',    // Teal
-  secondary: '#FBD180',  // Gold
-  darkTeal: '#32324D',   // Dark blue-gray
-  accent: '#3F716C',     // Deep teal
-  light: '#F5F5F5',      // Off-white
+  darkTeal: '#33605B',   // Header, buttons and details
+  secondary: '#FBD180',  // Warm yellow, only as a small accent
+  light: '#F5F5F5',      // Text on dark teal
+  page: '#FBFAF7',       // Warm white background
+  ink: '#26302E',        // Titles and text
+  muted: '#5A6663',      // Text that matters less
+  line: '#E4E1DA',       // Thin lines between things
+  control: '#7C8986',    // The edge of form fields and checkboxes
 }
 ```
 

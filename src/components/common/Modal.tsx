@@ -29,27 +29,27 @@ export default function Modal({
   return (
     <Dialog open={isOpen} onClose={handleClose} className="relative z-50">
       {/* Backdrop */}
-      <div className="fixed inset-0 bg-dark/60 backdrop-blur-sm" aria-hidden="true" />
+      <div className="fixed inset-0 bg-ink/60" aria-hidden="true" />
 
       {/* Modal container */}
       <div className="fixed inset-0 flex items-center justify-center p-4">
-        <DialogPanel className="relative bg-light rounded-lg p-8 max-w-md w-full shadow-2xl max-h-[90vh] overflow-y-auto">
+        <DialogPanel className="relative bg-page rounded-xl p-8 max-w-md w-full shadow-2xl max-h-[90vh] overflow-y-auto">
           <button
             type="button"
             onClick={handleClose}
             disabled={isBusy}
             aria-label="Close"
-            className="absolute top-4 right-4 text-dark hover:text-darkTeal transition disabled:opacity-50"
+            className="absolute top-5 right-5 p-2 text-muted hover:text-ink transition disabled:opacity-50"
           >
             <X size={24} />
           </button>
 
           <DialogTitle
-            className={`font-display text-3xl font-bold text-dark ${subtitle ? "mb-2" : "mb-6"}`}
+            className={`font-display pr-10 text-3xl font-bold ${subtitle ? "mb-2" : "mb-6"}`}
           >
             {title}
           </DialogTitle>
-          {subtitle && <p className="text-dark/80 mb-6 text-sm">{subtitle}</p>}
+          {subtitle && <p className="text-muted mb-6">{subtitle}</p>}
 
           {children}
         </DialogPanel>

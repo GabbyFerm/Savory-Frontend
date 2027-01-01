@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Carrot, Edit, KeyRound, Trash2 } from "lucide-react";
 import toast from "react-hot-toast";
 import api from "../api/axios";
-import ActionCard from "../components/common/ActionCard";
+import ActionRow from "../components/common/ActionRow";
 import Avatar from "../components/common/Avatar";
 import Layout from "../components/layout/Layout";
 import PageHeading from "../components/layout/PageHeading";
@@ -63,42 +63,40 @@ export default function MyProfile() {
 
   return (
     <Layout>
-      <PageHeading title="My Profile" />
+      <PageHeading title="My profile" />
 
-      <div className="container mx-auto px-4 py-8 max-w-5xl">
-        <div className="flex flex-col items-center text-center mb-10">
-          <Avatar
-            userName={user.userName}
-            avatarColor={user.avatarColor}
-            size="xl"
-            className="mb-4"
-          />
-          <h2 className="font-semibold text-darkTeal text-xl break-all">{user.userName}</h2>
-          <p className="text-darkTeal break-all">{user.email}</p>
+      {/* The name and email beside the list on computers, above it on phones */}
+      <div className="page-width pt-6 pb-16 grid lg:grid-cols-[4fr_7fr] gap-8 lg:gap-16">
+        <div className="flex items-center gap-4 self-start min-w-0">
+          <Avatar userName={user.userName} avatarColor={user.avatarColor} size="xl" />
+          <div className="min-w-0">
+            <h2 className="font-display text-2xl font-bold break-words">{user.userName}</h2>
+            <p className="text-muted break-all">{user.email}</p>
+          </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          <ActionCard
+        <div className="border-t border-line">
+          <ActionRow
             icon={Edit}
-            title="Update Profile"
+            title="Update profile"
             description="Change your name, email or color"
             onClick={() => setIsEditProfileOpen(true)}
           />
-          <ActionCard
+          <ActionRow
             icon={KeyRound}
-            title="Change Password"
+            title="Change password"
             description="Choose a new password"
             onClick={() => setIsChangePasswordOpen(true)}
           />
-          <ActionCard
+          <ActionRow
             icon={Carrot}
-            title="My Ingredients"
+            title="My ingredients"
             description="Add, rename or delete your own"
             onClick={() => navigate("/my-ingredients")}
           />
-          <ActionCard
+          <ActionRow
             icon={Trash2}
-            title="Delete Account"
+            title="Delete account"
             description="Remove your account and recipes"
             onClick={() => setIsDeleteAccountOpen(true)}
             isDanger

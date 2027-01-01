@@ -38,10 +38,12 @@ export default function Navbar({ userName, avatarColor = "#FBD180", onLogout }: 
     if (nextElement && !event.currentTarget.contains(nextElement)) setMobileOpen(false);
   };
 
+  // The icon is before the text. The line below shows which page you are on
+  const navItemClass =
+    "flex items-center gap-2 py-1.5 text-[0.9375rem] font-medium text-light border-b-2 transition-colors";
+
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `flex flex-col items-center gap-1 px-4 transition-colors ${
-      isActive ? "text-secondary" : "text-light hover:text-secondary"
-    }`;
+    `${navItemClass} ${isActive ? "border-secondary" : "border-transparent hover:border-light/50"}`;
 
   const mobileNavLinkClass = ({ isActive }: { isActive: boolean }) =>
     `flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
@@ -54,32 +56,32 @@ export default function Navbar({ userName, avatarColor = "#FBD180", onLogout }: 
   return (
     <div className="relative" onBlur={handleBlur}>
       {/* Desktop Navigation */}
-      <nav className="hidden md:flex items-center gap-2">
+      <nav className="hidden md:flex items-center gap-5 lg:gap-8">
         <NavLink to="/dashboard" className={navLinkClass}>
-          <Home size={20} />
-          <span className="text-xs font-medium">My Dashboard</span>
+          <Home size={18} aria-hidden="true" />
+          Dashboard
         </NavLink>
 
         <NavLink to="/create-recipe" className={navLinkClass}>
-          <PlusCircle size={20} />
-          <span className="text-xs font-medium">Create Recipe</span>
+          <PlusCircle size={18} aria-hidden="true" />
+          New recipe
         </NavLink>
 
         <NavLink to="/my-recipes" className={navLinkClass}>
-          <BookOpen size={20} />
-          <span className="text-xs font-medium">My Recipes</span>
+          <BookOpen size={18} aria-hidden="true" />
+          My recipes
         </NavLink>
 
         <button
           onClick={onLogout}
-          className="flex flex-col items-center gap-1 px-4 text-light hover:text-secondary transition-colors"
+          className={`${navItemClass} border-transparent hover:border-light/50`}
         >
-          <LogOut size={20} />
-          <span className="text-xs font-medium">Logout</span>
+          <LogOut size={18} aria-hidden="true" />
+          Log out
         </button>
 
         {userName && (
-          <Link to="/my-profile" className={`ml-4 ${avatarLinkClass}`}>
+          <Link to="/my-profile" className={avatarLinkClass}>
             <Avatar userName={userName} avatarColor={avatarColor} size="md" />
             <span className="sr-only">My profile</span>
           </Link>
@@ -112,7 +114,7 @@ export default function Navbar({ userName, avatarColor = "#FBD180", onLogout }: 
       {/* Mobile Menu Backdrop */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 bg-dark/50 backdrop-blur-sm z-40 md:hidden"
+          className="fixed inset-0 bg-ink/50 z-40 md:hidden"
           onClick={() => setMobileOpen(false)}
         />
       )}
@@ -148,7 +150,7 @@ export default function Navbar({ userName, avatarColor = "#FBD180", onLogout }: 
               <Avatar userName={userName} avatarColor={avatarColor} size="lg" />
               <div>
                 <div className="text-light font-semibold">{userName}</div>
-                <div className="text-light text-xs">View Profile</div>
+                <div className="text-light text-xs">My profile</div>
               </div>
             </Link>
           )}
@@ -160,7 +162,7 @@ export default function Navbar({ userName, avatarColor = "#FBD180", onLogout }: 
             onClick={() => setMobileOpen(false)}
           >
             <Home size={20} />
-            <span>My Dashboard</span>
+            <span>Dashboard</span>
           </NavLink>
 
           <NavLink
@@ -169,7 +171,7 @@ export default function Navbar({ userName, avatarColor = "#FBD180", onLogout }: 
             onClick={() => setMobileOpen(false)}
           >
             <PlusCircle size={20} />
-            <span>Create Recipe</span>
+            <span>New recipe</span>
           </NavLink>
 
           <NavLink
@@ -178,7 +180,7 @@ export default function Navbar({ userName, avatarColor = "#FBD180", onLogout }: 
             onClick={() => setMobileOpen(false)}
           >
             <BookOpen size={20} />
-            <span>My Recipes</span>
+            <span>My recipes</span>
           </NavLink>
 
           {/* Divider */}
@@ -193,7 +195,7 @@ export default function Navbar({ userName, avatarColor = "#FBD180", onLogout }: 
             className="flex items-center gap-3 px-4 py-3 rounded-lg text-light hover:bg-light/10 transition-colors w-full"
           >
             <LogOut size={20} />
-            <span>Logout</span>
+            <span>Log out</span>
           </button>
         </div>
       </nav>

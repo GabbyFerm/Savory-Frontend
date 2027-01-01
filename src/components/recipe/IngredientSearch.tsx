@@ -8,6 +8,7 @@ import {
 } from "@headlessui/react";
 import { ChevronDown, Plus } from "lucide-react";
 import type { Ingredient } from "../../types";
+import { FIELD_CLASS } from "../common/fieldClass";
 
 /** What the user picked. A new ingredient has no id until it is saved */
 export interface PickedIngredient {
@@ -80,7 +81,7 @@ export default function IngredientSearch({
           placeholder="Search, or type a new one"
           maxLength={100}
           autoComplete="off"
-          className="w-full pl-4 pr-12 py-3 border border-darkTeal rounded-lg focus:outline-none focus:ring-2 focus:ring-darkTeal"
+          className={`${FIELD_CLASS} pr-12`}
         />
         <ComboboxButton
           aria-label="Show all ingredients"
@@ -91,7 +92,7 @@ export default function IngredientSearch({
 
         <ComboboxOptions
           modal={false}
-          className="absolute z-20 mt-1 w-full max-h-72 overflow-y-auto bg-white border border-darkTeal rounded-lg shadow-lg"
+          className="absolute z-20 mt-1 w-full max-h-72 overflow-y-auto bg-white border border-line rounded-lg shadow-lg"
         >
           {matches.map(({ id: ingredientId, name, unit }) => {
             const isUsed = usedIngredientIds.includes(ingredientId);
@@ -113,7 +114,7 @@ export default function IngredientSearch({
           {newName && !nameExists && (
             <ComboboxOption
               value={{ id: null, name: newName, unit: "" }}
-              className={`${OPTION_CLASS} text-darkTeal font-semibold border-t border-primary`}
+              className={`${OPTION_CLASS} text-darkTeal font-semibold border-t border-line`}
             >
               <span className="flex items-center gap-2 min-w-0 break-words">
                 <Plus size={16} className="flex-shrink-0" />

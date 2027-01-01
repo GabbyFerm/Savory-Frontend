@@ -165,7 +165,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchToLogin }: Regi
 
         <Input
           type="password"
-          label="Confirm Password"
+          label="Repeat password"
           autoComplete="new-password"
           placeholder="Re-enter your password"
           value={formData.confirmPassword}
@@ -175,20 +175,20 @@ export default function RegisterModal({ isOpen, onClose, onSwitchToLogin }: Regi
         />
 
         <AvatarColorPicker
-          label="Choose Your Avatar Color"
+          label="Choose your color"
           selectedColor={formData.avatarColor}
           onSelect={(color) => setFormData({ ...formData, avatarColor: color })}
           disabled={isLoading}
         />
 
-        <Button type="submit" variant="primary" fullWidth disabled={isLoading}>
-          {isLoading ? "Creating Account..." : "Sign Up"}
+        <Button type="submit" fullWidth disabled={isLoading}>
+          {isLoading ? "Creating account..." : "Sign up"}
         </Button>
       </form>
 
       {/* Switch to Login */}
       <div className="mt-6 text-center">
-        <p className="text-sm text-dark/80">
+        <p className="text-sm text-muted">
           Already have an account?{" "}
           <button
             onClick={() => {
@@ -198,7 +198,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchToLogin }: Regi
             disabled={isLoading}
             className="text-darkTeal underline hover:no-underline font-bold transition disabled:opacity-50"
           >
-            Login
+            Log in
           </button>
         </p>
       </div>

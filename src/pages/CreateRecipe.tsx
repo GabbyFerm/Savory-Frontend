@@ -38,9 +38,9 @@ export default function CreateRecipe() {
 
   return (
     <Layout>
-      <PageHeading title="Create New Recipe" />
+      <PageHeading title="New recipe" />
       <RecipeForm
-        submitLabel="Create Recipe"
+        submitLabel="Create recipe"
         submittingLabel="Creating..."
         onSubmit={handleSubmit}
         onCancel={() => navigate("/my-recipes")}

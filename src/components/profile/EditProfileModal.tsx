@@ -72,7 +72,7 @@ export default function EditProfileModal({
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={handleClose} title="Edit Profile" isBusy={isLoading}>
+    <Modal isOpen={isOpen} onClose={handleClose} title="Update profile" isBusy={isLoading}>
       {/* Avatar Preview */}
       <div className="flex justify-center mb-6">
         <Avatar userName={userName || "User"} avatarColor={avatarColor} size="xl" />
@@ -103,7 +103,7 @@ export default function EditProfileModal({
         />
 
         <AvatarColorPicker
-          label="Avatar Color"
+          label="Color"
           selectedColor={avatarColor}
           onSelect={setAvatarColor}
           disabled={isLoading}
@@ -119,8 +119,8 @@ export default function EditProfileModal({
           >
             Cancel
           </Button>
-          <Button type="submit" variant="primary" disabled={isLoading} fullWidth>
-            {isLoading ? "Saving..." : "Save Changes"}
+          <Button type="submit" disabled={isLoading} fullWidth>
+            {isLoading ? "Saving..." : "Save changes"}
           </Button>
         </div>
       </form>
