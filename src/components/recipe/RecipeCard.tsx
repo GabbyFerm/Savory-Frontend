@@ -27,8 +27,9 @@ export default function RecipeCard({ recipe }: RecipeCardProps) {
       to={`/recipe/${recipe.id}`}
       className="flex flex-col md:flex-row bg-darkTeal/20 rounded-lg overflow-hidden hover:bg-primary/30 transition-colors border border-primary"
     >
-      {/* The image is above the text on phones. On larger screens it is as high as the card */}
-      <div className="relative h-40 md:h-auto md:min-h-36 md:w-80 flex-shrink-0">
+      {/* The image is above the text on phones. On larger screens it is as high as the card,
+          and narrower when the cards are in two columns */}
+      <div className="relative h-40 md:h-auto md:min-h-40 md:w-72 lg:w-48 flex-shrink-0">
         <img
           src={getImageUrl(recipe.imagePath) ?? DEFAULT_RECIPE_IMAGE}
           alt=""
