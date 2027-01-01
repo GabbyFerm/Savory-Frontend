@@ -1,92 +1,68 @@
 import { Trash2 } from "lucide-react";
-import type { Ingredient } from "../../types";
+import { SHORT_UNITS } from "../../utils/units";
 import Select from "../common/Select";
-import { isQuantityOptional, type IngredientRow } from "./recipeFormValues";
+import QuantityInput from "./QuantityInput";
+import type { IngredientRow } from "./recipeFormValues";
 
 interface IngredientRowsProps {
   rows: IngredientRow[];
-  ingredients: Ingredient[];
   onChange: (rows: IngredientRow[]) => void;
   disabled: boolean;
 }
 
-/** The ingredients of a recipe, with one row for each ingredient and its quantity */
-export default function IngredientRows({
-  rows,
-  ingredients,
-  onChange,
-  disabled,
-}: IngredientRowsProps) {
-  const updateRow = (rowId: string, changes: Partial<IngredientRow>) =>
-    onChange(rows.map((row) => (row.rowId === rowId ? { ...row, ...changes } : row)));
+/** The ingredients that are in the recipe, where the amount and unit can be changed */
+export default function IngredientRows({ rows, onChange, disabled }: IngredientRowsProps) {
+  const updateRow = (ingredientId: string, changes: Partial<IngredientRow>) =>
+    onChange(rows.map((row) => (row.ingredientId === ingredientId ? { ...row, ...changes } : row)));
 
-  const removeRow = (rowId: string) => onChange(rows.filter((row) => row.rowId !== rowId));
+  const removeRow = (ingredientId: string) =>
+    onChange(rows.filter((row) => row.ingredientId !== ingredientId));
 
   if (rows.length === 0) {
     return (
-      <p className="text-darkTeal text-center py-8 border-2 border-dashed border-primary/30 rounded-lg">
-        No ingredients added yet. Click "Add to Recipe" to get started!
+      <p className="text-darkTeal text-center py-8 px-4 border-2 border-dashed border-primary/30 rounded-lg">
+        No ingredients yet. Search for the first one above.
       </p>
     );
   }
 
-  const options = ingredients.map(({ id, name, unit }) => ({
-    value: id,
-    label: `${name} (${unit})`,
-  }));
-
   return (
-    <div className="space-y-6">
-      {rows.map((row) => {
-        const isOptional = isQuantityOptional(
-          ingredients.find(({ id }) => id === row.ingredientId)
-        );
-
-        return (
-          <div key={row.rowId} className="flex gap-3 items-end pb-2">
-            <Select
-              aria-label="Ingredient"
-              placeholder="Select ingredient"
-              options={options}
-              value={row.ingredientId}
-              onChange={(e) => updateRow(row.rowId, { ingredientId: e.target.value })}
-              required
-              disabled={disabled}
-            />
-
-            <div className="w-32 flex-shrink-0 relative">
-              <input
-                type="number"
-                aria-label="Quantity"
-                value={row.quantity}
-                onChange={(e) => updateRow(row.rowId, { quantity: Number(e.target.value) })}
-                min="0"
-                step="0.1"
-                required={!isOptional}
-                disabled={disabled}
-                className={`w-full px-4 py-3 border border-darkTeal rounded-lg focus:outline-none focus:ring-2 focus:ring-darkTeal ${
-                  isOptional ? "bg-gray-50" : ""
-                }`}
-              />
-              {isOptional && (
-                <span className="absolute -bottom-5 left-0 text-xs text-darkTeal italic whitespace-nowrap">
-                  (optional)
-                </span>
-              )}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => removeRow(row.rowId)}
-              disabled={disabled}
-              aria-label="Remove ingredient"
-              className="p-3 text-red-700 hover:bg-red-50 rounded-lg transition-colors"
-            >
-              <Trash2 size={20} />
-            </button>
-          </div>
-        );
-      })}
-    </div>
+    <ul className="space-y-2">
+      {rows.map(({ ingredientId, name, quantity, unit }) => (
+        <li
+          key={ingredientId}
+          className="grid grid-cols-[1fr_1fr_auto] sm:grid-cols-[1fr_7rem_8.5rem_auto] items-center gap-2 sm:gap-3 bg-primary/20 rounded-lg p-3 sm:py-2"
+        >
+          {/* On phones the name gets a line of its own, above the fields */}
+          <span className="col-span-3 sm:col-span-1 min-w-0 break-words font-semibold text-darkTeal">
+            {name}
+          </span>
+          <QuantityInput
+            aria-label={`Amount of ${name}`}
+            value={quantity}
+            unit={unit}
+            onChange={(newQuantity) => updateRow(ingredientId, { quantity: newQuantity })}
+            disabled={disabled}
+          />
+          <Select
+            aria-label={`Unit of ${name}`}
+            placeholder="Unit"
+            options={SHORT_UNITS}
+            value={unit}
+            onChange={(e) => updateRow(ingredientId, { unit: e.target.value })}
+            disabled={disabled}
+          />
+          <button
+            type="button"
+            onClick={() => removeRow(ingredientId)}
+            disabled={disabled}
+            aria-label={`Remove ${name}`}
+            className="p-3 text-red-700 hover:bg-red-50 rounded-lg transition-colors"
+          >
+            <Trash2 size={20} />
+          </button>
+        </li>
+      ))}
+    </ul>
   );
 }

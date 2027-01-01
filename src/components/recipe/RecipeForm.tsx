@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { Plus, PlusCircle, Save } from "lucide-react";
+import { Save } from "lucide-react";
 import toast from "react-hot-toast";
 import { useRecipeFormChoices } from "../../hooks/useRecipeFormChoices";
 import type { Ingredient, Recipe, RecipeRequest } from "../../types";
@@ -11,10 +11,9 @@ import Input from "../common/Input";
 import LoadingSpinner from "../common/LoadingSpinner";
 import Select from "../common/Select";
 import TextArea from "../common/TextArea";
-import NewIngredientModal from "../ingredient/NewIngredientModal";
+import AddIngredient from "./AddIngredient";
 import IngredientRows from "./IngredientRows";
 import {
-  createIngredientRow,
   findFormError,
   getInitialValues,
   toRecipeRequest,
@@ -55,8 +54,10 @@ export default function RecipeForm({
   const [newIngredients, setNewIngredients] = useState<Ingredient[]>([]);
   const ingredients = [...savedIngredients, ...newIngredients];
 
+  // The name of an ingredient that is picked but not added to the recipe yet
+  const [unfinishedIngredient, setUnfinishedIngredient] = useState<string | null>(null);
+
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isIngredientModalOpen, setIsIngredientModalOpen] = useState(false);
 
   // Changes one or more fields and keeps the rest
   const updateValues = (changes: Partial<RecipeFormValues>) =>
@@ -71,7 +72,9 @@ export default function RecipeForm({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const formError = findFormError(values, ingredients);
+    const formError = unfinishedIngredient
+      ? `Please finish adding ${unfinishedIngredient}, or clear the search field`
+      : findFormError(values);
     if (formError) {
       toast.error(formError);
       return;
@@ -171,40 +174,17 @@ export default function RecipeForm({
           disabled={isSubmitting}
         />
 
-        <div>
-          <div className="flex justify-between items-center mb-4">
-            <FieldLabel text="Ingredients" required />
-            <div className="flex gap-2">
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => setIsIngredientModalOpen(true)}
-                disabled={isSubmitting}
-                className="flex items-center gap-2 text-sm"
-              >
-                <PlusCircle size={16} />
-                New Ingredient
-              </Button>
-              <Button
-                type="button"
-                variant="secondary"
-                onClick={() =>
-                  updateValues({
-                    ingredientRows: [...values.ingredientRows, createIngredientRow()],
-                  })
-                }
-                disabled={isSubmitting}
-                className="flex items-center gap-2 text-sm"
-              >
-                <Plus size={16} />
-                Add to Recipe
-              </Button>
-            </div>
-          </div>
-
+        <div className="space-y-4">
+          <AddIngredient
+            ingredients={ingredients}
+            usedIngredientIds={values.ingredientRows.map((row) => row.ingredientId)}
+            onAdd={(row) => updateValues({ ingredientRows: [...values.ingredientRows, row] })}
+            onCreated={(ingredient) => setNewIngredients((current) => [...current, ingredient])}
+            onPickedChange={setUnfinishedIngredient}
+            disabled={isSubmitting}
+          />
           <IngredientRows
             rows={values.ingredientRows}
-            ingredients={ingredients}
             onChange={(ingredientRows) => updateValues({ ingredientRows })}
             disabled={isSubmitting}
           />
@@ -241,12 +221,6 @@ export default function RecipeForm({
           </Button>
         </div>
       </form>
-
-      <NewIngredientModal
-        isOpen={isIngredientModalOpen}
-        onClose={() => setIsIngredientModalOpen(false)}
-        onCreated={(ingredient) => setNewIngredients((current) => [...current, ingredient])}
-      />
     </div>
   );
 }
