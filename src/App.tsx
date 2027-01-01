@@ -11,6 +11,7 @@ import CreateRecipe from "./pages/CreateRecipe";
 import RecipeDetail from "./pages/RecipeDetail";
 import EditRecipe from "./pages/EditRecipe";
 import MyIngredients from "./pages/MyIngredients";
+import MyProfile from "./pages/MyProfile";
 
 function App() {
   return (
@@ -73,6 +74,15 @@ function App() {
             element={
               <ProtectedRoute>
                 <MyIngredients />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/my-profile"
+            element={
+              <ProtectedRoute>
+                <MyProfile />
               </ProtectedRoute>
             }
           />

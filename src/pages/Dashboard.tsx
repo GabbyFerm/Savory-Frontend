@@ -1,6 +1,5 @@
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { BookOpen, Clock, ChefHat, Edit, Carrot, KeyRound, Utensils } from "lucide-react";
+import { BookOpen, Clock, Carrot, ChefHat, User, Utensils } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useDashboardStats } from "../hooks/useDashboardStats";
 import Layout from "../components/layout/Layout";
@@ -9,77 +8,12 @@ import Avatar from "../components/common/Avatar";
 import Button from "../components/common/Button";
 import LoadingSpinner from "../components/common/LoadingSpinner";
 import StatCard from "../components/dashboard/StatCard";
-import EditProfileModal from "../components/profile/EditProfileModal";
-import ChangePasswordModal from "../components/profile/ChangePasswordModal";
-import api from "../api/axios";
-import toast from "react-hot-toast";
-import type { AuthResponse } from "../types";
-import { extractErrorMessage } from "../utils/errorHandler";
 import { getImageUrl } from "../utils/imageUrl";
 
 export default function Dashboard() {
-  const { user, setUser } = useAuth(); // <-- use setUser
+  const { user } = useAuth();
   const navigate = useNavigate();
   const { stats, isLoading } = useDashboardStats();
-  const [editProfileOpen, setEditProfileOpen] = useState(false);
-  const [changePasswordOpen, setChangePasswordOpen] = useState(false);
-
-  // Handle profile update
-  const handleUpdateProfile = async (userName: string, email: string, avatarColor: string) => {
-    try {
-      // call server
-      const res = await api.put("/profile", { userName, email, avatarColor });
-
-      // prefer server returned updated user, otherwise merge into local user object
-      const updatedUser =
-        res?.data ??
-        ({
-          ...(user ?? JSON.parse(localStorage.getItem("user") || "{}")),
-          userName,
-          email,
-          avatarColor,
-        } as typeof user);
-
-      // update auth state (AuthContext persists to localStorage)
-      if (setUser) {
-        setUser(updatedUser);
-      } else {
-        localStorage.setItem("user", JSON.stringify(updatedUser));
-      }
-
-      toast.success("Profile updated successfully!");
-      setEditProfileOpen(false); // close modal without reloading
-    } catch (error: unknown) {
-      const message = extractErrorMessage(error, "Failed to update profile");
-      toast.error(message);
-      throw error;
-    }
-  };
-
-  // Handle password change
-  const handleChangePassword = async (
-    currentPassword: string,
-    newPassword: string,
-    confirmPassword: string
-  ) => {
-    try {
-      const response = await api.put<AuthResponse>("/profile/password", {
-        currentPassword,
-        newPassword,
-        confirmPassword,
-      });
-
-      // The old refresh token stops working when the password changes, so save the new tokens
-      localStorage.setItem("token", response.data.accessToken);
-      localStorage.setItem("refreshToken", response.data.refreshToken);
-
-      toast.success("Password changed successfully!");
-    } catch (error: unknown) {
-      const message = extractErrorMessage(error, "Failed to change password");
-      toast.error(message);
-      throw error;
-    }
-  };
 
   if (!user) return null;
 
@@ -208,21 +142,12 @@ export default function Dashboard() {
                 <div className="space-y-2">
                   <Button
                     variant="secondary"
-                    onClick={() => setEditProfileOpen(true)}
+                    onClick={() => navigate("/my-profile")}
                     className="flex items-center justify-center gap-2 text-sm"
                     fullWidth
                   >
-                    <Edit size={18} />
-                    Update Profile
-                  </Button>
-                  <Button
-                    variant="outline"
-                    onClick={() => setChangePasswordOpen(true)}
-                    className="flex items-center justify-center gap-2 text-sm"
-                    fullWidth
-                  >
-                    <KeyRound size={18} />
-                    Change Password
+                    <User size={18} />
+                    Go to My Profile
                   </Button>
                   <Button
                     variant="outline"
@@ -243,22 +168,6 @@ export default function Dashboard() {
           </div>
         )}
       </div>
-
-      {/* Modals */}
-      <EditProfileModal
-        isOpen={editProfileOpen}
-        onClose={() => setEditProfileOpen(false)}
-        currentUserName={user.userName}
-        currentEmail={user.email}
-        currentAvatarColor={user.avatarColor}
-        onSave={handleUpdateProfile}
-      />
-
-      <ChangePasswordModal
-        isOpen={changePasswordOpen}
-        onClose={() => setChangePasswordOpen(false)}
-        onSave={handleChangePassword}
-      />
     </Layout>
   );
 }
