@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { Home, PlusCircle, BookOpen, LogOut, Menu, X } from "lucide-react";
 import Avatar from "./Avatar";
 
@@ -21,6 +21,9 @@ export default function Navbar({ userName, avatarColor = "#FBD180", onLogout }: 
     `flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
       isActive ? "bg-light/10 text-secondary font-semibold" : "text-light hover:bg-light/10"
     }`;
+
+  // A ring around the user circle shows that it can be clicked
+  const avatarLinkClass = "rounded-full ring-light hover:ring-2 focus-visible:ring-2 transition";
 
   return (
     <div className="relative">
@@ -50,16 +53,20 @@ export default function Navbar({ userName, avatarColor = "#FBD180", onLogout }: 
         </button>
 
         {userName && (
-          <div className="ml-4">
+          <Link to="/my-profile" aria-label="My profile" className={`ml-4 ${avatarLinkClass}`}>
             <Avatar userName={userName} avatarColor={avatarColor} size="md" />
-          </div>
+          </Link>
         )}
       </nav>
 
       {/* Mobile: Hamburger Button */}
       <div className="md:hidden flex items-center gap-3">
         {/* User Avatar on Mobile */}
-        {userName && <Avatar userName={userName} avatarColor={avatarColor} size="sm" />}
+        {userName && (
+          <Link to="/my-profile" aria-label="My profile" className={avatarLinkClass}>
+            <Avatar userName={userName} avatarColor={avatarColor} size="sm" />
+          </Link>
+        )}
 
         {/* Hamburger Menu Button */}
         <button
@@ -105,13 +112,17 @@ export default function Navbar({ userName, avatarColor = "#FBD180", onLogout }: 
 
           {/* User Info Section */}
           {userName && (
-            <div className="flex items-center gap-3 px-4 py-3 mb-2 rounded-lg">
+            <Link
+              to="/my-profile"
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center gap-3 px-4 py-3 mb-2 rounded-lg hover:bg-light/10 transition-colors"
+            >
               <Avatar userName={userName} avatarColor={avatarColor} size="lg" />
               <div>
                 <div className="text-light font-semibold">{userName}</div>
                 <div className="text-light text-xs">View Profile</div>
               </div>
-            </div>
+            </Link>
           )}
 
           {/* Navigation Links */}
