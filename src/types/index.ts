@@ -53,7 +53,8 @@ export interface Recipe {
   ingredients: RecipeIngredient[];
 }
 
-export interface CreateRecipeRequest {
+/** What the API needs to create or update a recipe */
+export interface RecipeRequest {
   title: string;
   description: string;
   instructions: string;

@@ -1,13 +1,16 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { Clock, ChefHat, Utensils, Users, Edit, Trash2, ArrowLeft } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { useRecipe } from "../hooks/useRecipe";
 import Layout from "../components/layout/Layout";
 import Button from "../components/common/Button";
+import LoadingSpinner from "../components/common/LoadingSpinner";
+import Modal from "../components/common/Modal";
 import api from "../api/axios";
 import toast from "react-hot-toast";
-import type { Recipe } from "../types";
 import { extractErrorMessage } from "../utils/errorHandler";
+import { DEFAULT_RECIPE_IMAGE, getImageUrl } from "../utils/imageUrl";
 
 type IngredientLike = {
   ingredientId: string;
@@ -17,11 +20,10 @@ type IngredientLike = {
 };
 
 export default function RecipeDetail() {
-  const { id } = useParams<{ id: string }>();
-  const { user, logout } = useAuth();
+  const { id = "" } = useParams<{ id: string }>();
+  const { user } = useAuth();
   const navigate = useNavigate();
-  const [recipe, setRecipe] = useState<Recipe | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const { recipe } = useRecipe(id);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
 
@@ -63,35 +65,6 @@ export default function RecipeDetail() {
 
   const capitalizeUnit = (s: string) => (s.length === 0 ? s : s[0].toUpperCase() + s.slice(1));
 
-  // Fetch recipe
-  useEffect(() => {
-    const fetchRecipe = async () => {
-      try {
-        const response = await api.get(`/recipes/${id}`);
-        const recipeData = response.data;
-
-        console.log("✅ Recipe fetched:", recipeData);
-
-        if (!recipeData || !recipeData.id) {
-          throw new Error("Invalid recipe data received");
-        }
-
-        setRecipe(recipeData);
-      } catch (error: unknown) {
-        console.error("❌ Failed to fetch recipe:", error);
-        const message = extractErrorMessage(error, "Failed to load recipe");
-        toast.error(message);
-        navigate("/my-recipes");
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    if (id) {
-      fetchRecipe();
-    }
-  }, [id, navigate]);
-
   // Delete recipe
   const handleDelete = async () => {
     if (!recipe) return;
@@ -113,51 +86,18 @@ export default function RecipeDetail() {
 
   if (!user) return null;
 
-  if (isLoading) {
-    return (
-      <Layout
-        isAuthenticated={true}
-        userName={user.userName}
-        avatarColor={user.avatarColor}
-        onLogout={logout}
-      >
-        <div className="container mx-auto px-4 py-20 text-center">
-          <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-primary mx-auto mb-4"></div>
-          <p className="text-darkTeal">Loading recipe...</p>
-        </div>
-      </Layout>
-    );
-  }
-
   if (!recipe) {
     return (
-      <Layout
-        isAuthenticated={true}
-        userName={user.userName}
-        avatarColor={user.avatarColor}
-        onLogout={logout}
-      >
-        <div className="container mx-auto px-4 py-20 text-center">
-          <p className="text-darkTeal mb-4">Recipe not found</p>
-          <Button onClick={() => navigate("/my-recipes")}>Back to My Recipes</Button>
-        </div>
+      <Layout>
+        <LoadingSpinner message="Loading recipe..." />
       </Layout>
     );
   }
 
-  const defaultImage = `${import.meta.env.BASE_URL}recipes/recipe-default.jpg`;
-
-  const imageUrl = recipe.imagePath
-    ? `${import.meta.env.VITE_API_URL?.replace("/api", "")}${recipe.imagePath}`
-    : defaultImage;
+  const imageUrl = getImageUrl(recipe.imagePath) ?? DEFAULT_RECIPE_IMAGE;
 
   return (
-    <Layout
-      isAuthenticated={true}
-      userName={user.userName}
-      avatarColor={user.avatarColor}
-      onLogout={logout}
-    >
+    <Layout>
       <div className="min-h-screen bg-light">
         {/* Hero Image Section */}
         <div className="relative h-96 bg-gradient-to-br from-primary/30 to-secondary/30">
@@ -333,29 +273,29 @@ export default function RecipeDetail() {
       </div>
 
       {/* Delete Confirmation Modal */}
-      {showDeleteModal && (
-        <div className="fixed inset-0 bg-dark/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg p-6 max-w-md w-full shadow-2xl">
-            <h3 className="font-display text-2xl font-bold text-dark mb-4">Delete Recipe?</h3>
-            <p className="text-dark/60 mb-6">
-              Are you sure you want to delete "{recipe.title}"? This action cannot be undone.
-            </p>
-            <div className="flex gap-3">
-              <Button
-                variant="outline"
-                onClick={() => setShowDeleteModal(false)}
-                disabled={isDeleting}
-                fullWidth
-              >
-                Cancel
-              </Button>
-              <Button variant="danger" onClick={handleDelete} disabled={isDeleting} fullWidth>
-                {isDeleting ? "Deleting..." : "Delete"}
-              </Button>
-            </div>
-          </div>
+      <Modal
+        isOpen={showDeleteModal}
+        onClose={() => setShowDeleteModal(false)}
+        title="Delete Recipe?"
+        isBusy={isDeleting}
+      >
+        <p className="text-dark/60 mb-6">
+          Are you sure you want to delete "{recipe.title}"? This action cannot be undone.
+        </p>
+        <div className="flex gap-3">
+          <Button
+            variant="outline"
+            onClick={() => setShowDeleteModal(false)}
+            disabled={isDeleting}
+            fullWidth
+          >
+            Cancel
+          </Button>
+          <Button variant="danger" onClick={handleDelete} disabled={isDeleting} fullWidth>
+            {isDeleting ? "Deleting..." : "Delete"}
+          </Button>
         </div>
-      )}
+      </Modal>
     </Layout>
   );
 }

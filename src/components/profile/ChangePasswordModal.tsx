@@ -1,8 +1,7 @@
-import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
-import { X } from "lucide-react";
 import { useState } from "react";
 import Input from "../common/Input";
 import Button from "../common/Button";
+import Modal from "../common/Modal";
 
 interface ChangePasswordModalProps {
   isOpen: boolean;
@@ -84,76 +83,54 @@ export default function ChangePasswordModal({ isOpen, onClose, onSave }: ChangeP
   };
 
   return (
-    <Dialog open={isOpen} onClose={handleClose} className="relative z-50">
-      {/* Backdrop */}
-      <div className="fixed inset-0 bg-dark/60 backdrop-blur-sm" aria-hidden="true" />
+    <Modal isOpen={isOpen} onClose={handleClose} title="Change Password" isBusy={isLoading}>
+      {/* Form */}
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <Input
+          type="password"
+          label="Current Password"
+          placeholder="Enter current password"
+          value={currentPassword}
+          onChange={(e) => setCurrentPassword(e.target.value)}
+          error={errors.currentPassword}
+          disabled={isLoading}
+        />
 
-      {/* Modal container */}
-      <div className="fixed inset-0 flex items-center justify-center p-4">
-        <DialogPanel className="relative bg-light rounded-lg p-8 max-w-md w-full shadow-2xl">
-          {/* Close button */}
-          <button
+        <Input
+          type="password"
+          label="New Password"
+          placeholder="Min. 6 characters"
+          value={newPassword}
+          onChange={(e) => setNewPassword(e.target.value)}
+          error={errors.newPassword}
+          disabled={isLoading}
+        />
+
+        <Input
+          type="password"
+          label="Confirm New Password"
+          placeholder="Re-enter new password"
+          value={confirmPassword}
+          onChange={(e) => setConfirmPassword(e.target.value)}
+          error={errors.confirmPassword}
+          disabled={isLoading}
+        />
+
+        <div className="flex gap-3 pt-4">
+          <Button
+            type="button"
+            variant="outline"
             onClick={handleClose}
             disabled={isLoading}
-            className="absolute top-4 right-4 text-dark hover:text-primary transition disabled:opacity-50"
+            fullWidth
           >
-            <X size={24} />
-          </button>
-
-          {/* Title */}
-          <DialogTitle className="font-display text-3xl font-bold mb-6 text-dark">
-            Change Password
-          </DialogTitle>
-
-          {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <Input
-              type="password"
-              label="Current Password"
-              placeholder="Enter current password"
-              value={currentPassword}
-              onChange={(e) => setCurrentPassword(e.target.value)}
-              error={errors.currentPassword}
-              disabled={isLoading}
-            />
-
-            <Input
-              type="password"
-              label="New Password"
-              placeholder="Min. 6 characters"
-              value={newPassword}
-              onChange={(e) => setNewPassword(e.target.value)}
-              error={errors.newPassword}
-              disabled={isLoading}
-            />
-
-            <Input
-              type="password"
-              label="Confirm New Password"
-              placeholder="Re-enter new password"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              error={errors.confirmPassword}
-              disabled={isLoading}
-            />
-
-            <div className="flex gap-3 pt-4">
-              <Button
-                type="button"
-                variant="outline"
-                onClick={handleClose}
-                disabled={isLoading}
-                fullWidth
-              >
-                Cancel
-              </Button>
-              <Button type="submit" variant="primary" disabled={isLoading} fullWidth>
-                {isLoading ? "Changing..." : "Change Password"}
-              </Button>
-            </div>
-          </form>
-        </DialogPanel>
-      </div>
-    </Dialog>
+            Cancel
+          </Button>
+          <Button type="submit" variant="primary" disabled={isLoading} fullWidth>
+            {isLoading ? "Changing..." : "Change Password"}
+          </Button>
+        </div>
+      </form>
+    </Modal>
   );
 }

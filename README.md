@@ -195,27 +195,42 @@ savory-frontend/
 │   │   │   └── RegisterModal.tsx
 │   │   ├── common/     # Shared UI components
 │   │   │   ├── Avatar.tsx
+│   │   │   ├── AvatarColorPicker.tsx
 │   │   │   ├── Button.tsx
+│   │   │   ├── FieldLabel.tsx
 │   │   │   ├── ImageUpload.tsx
 │   │   │   ├── Input.tsx
+│   │   │   ├── LoadingSpinner.tsx
+│   │   │   ├── Modal.tsx
 │   │   │   ├── Navbar.tsx
 │   │   │   ├── Pagination.tsx
-│   │   │   └── ProtectedRoute.tsx
+│   │   │   ├── ProtectedRoute.tsx
+│   │   │   ├── Select.tsx
+│   │   │   └── TextArea.tsx
 │   │   ├── dashboard/     # Dashboard components
 │   │   │   └── StatCard.tsx
 │   │   ├── layout/     # Layout components
 │   │   │   ├── Footer.tsx
 │   │   │   ├── Header.tsx
-│   │   │   ├── HeroImage.tsx
 │   │   │   ├── Layout.tsx
 │   │   │   └── PageHeading.tsx
 │   │   ├── profile/     # User profile components
 │   │   │   ├── ChangePasswordModal.tsx
 │   │   │   └── EditProfileModal.tsx
-│   │   └── recipe/     # Recipe page components
-│   │       └── RecipeForm.tsx
+│   │   └── recipe/     # The form for creating and editing a recipe
+│   │       ├── IngredientRows.tsx
+│   │       ├── NewIngredientModal.tsx
+│   │       ├── RecipeForm.tsx
+│   │       └── recipeFormValues.ts
 │   ├── context/        # React Context providers
 │   │   └── AuthContext.tsx
+│   ├── hooks/          # Hooks that fetch data
+│   │   ├── useApiGet.ts
+│   │   ├── useDashboardStats.ts
+│   │   ├── useDebouncedValue.ts
+│   │   ├── useRecipe.ts
+│   │   ├── useRecipeFormChoices.ts
+│   │   └── useRecipes.ts
 │   ├── pages/          # Page components (routes)
 │   │   ├── Landing.tsx
 │   │   ├── Dashboard.tsx
@@ -226,7 +241,9 @@ savory-frontend/
 │   ├── types/          # TypeScript type definitions
 │   │   └── index.ts
 │   ├── utils/          # Utility functions
-│   │   └── errorHandler.ts
+│   │   ├── avatarColors.ts
+│   │   ├── errorHandler.ts
+│   │   └── imageUrl.ts
 │   ├── App.tsx           # Root component with routing
 │   ├── main.tsx          # Application entry point
 │   └── index.css         # Global styles + Tailwind
