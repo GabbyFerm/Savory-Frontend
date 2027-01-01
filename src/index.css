@@ -4,6 +4,22 @@
 @tailwind utilities;
 
 /* Global styles */
+:root {
+  /* The header stays at the top when you scroll. Other styles use this to not end up behind it */
+  --header-height: 4rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-height: 6rem;
+  }
+}
+
+html {
+  /* Stops just below the header when the browser scrolls to something, such as a focused field */
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+}
+
 body {
   font-family: "DM Sans", sans-serif;
   color: #32324d;
