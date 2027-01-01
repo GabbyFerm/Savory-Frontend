@@ -11,8 +11,8 @@ import Input from "../common/Input";
 import LoadingSpinner from "../common/LoadingSpinner";
 import Select from "../common/Select";
 import TextArea from "../common/TextArea";
+import NewIngredientModal from "../ingredient/NewIngredientModal";
 import IngredientRows from "./IngredientRows";
-import NewIngredientModal from "./NewIngredientModal";
 import {
   createIngredientRow,
   findFormError,

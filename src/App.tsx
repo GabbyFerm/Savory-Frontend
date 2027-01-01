@@ -10,6 +10,7 @@ import MyRecipes from "./pages/MyRecipes";
 import CreateRecipe from "./pages/CreateRecipe";
 import RecipeDetail from "./pages/RecipeDetail";
 import EditRecipe from "./pages/EditRecipe";
+import MyIngredients from "./pages/MyIngredients";
 
 function App() {
   return (
@@ -63,6 +64,15 @@ function App() {
             element={
               <ProtectedRoute>
                 <EditRecipe />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/my-ingredients"
+            element={
+              <ProtectedRoute>
+                <MyIngredients />
               </ProtectedRoute>
             }
           />
