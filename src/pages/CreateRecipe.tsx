@@ -50,8 +50,8 @@ export default function CreateRecipe() {
     const fetchData = async () => {
       try {
         const [categoriesRes, ingredientsRes] = await Promise.all([
-          api.get<Category[]>("/category"),
-          api.get<Ingredient[]>("/ingredient"),
+          api.get<Category[]>("/categories"),
+          api.get<Ingredient[]>("/ingredients"),
         ]);
         setCategories(categoriesRes.data);
         setIngredients(ingredientsRes.data);
@@ -100,7 +100,7 @@ export default function CreateRecipe() {
     setIsCreatingIngredient(true);
 
     try {
-      const response = await api.post<Ingredient>("/ingredient", {
+      const response = await api.post<Ingredient>("/ingredients", {
         name: newIngredientName,
         unit: newIngredientUnit,
       });
@@ -195,7 +195,7 @@ export default function CreateRecipe() {
         })),
       };
 
-      const recipeResponse = await api.post("/recipe", recipeData);
+      const recipeResponse = await api.post("/recipes", recipeData);
       const createdRecipe = recipeResponse.data;
 
       // Step 2: Upload image if selected
@@ -203,7 +203,7 @@ export default function CreateRecipe() {
         const formData = new FormData();
         formData.append("file", selectedImage);
 
-        await api.post(`/recipe/${createdRecipe.id}/image`, formData, {
+        await api.post(`/recipes/${createdRecipe.id}/image`, formData, {
           headers: { "Content-Type": "multipart/form-data" },
         });
       }
