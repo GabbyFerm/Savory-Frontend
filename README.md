@@ -194,6 +194,7 @@ savory-frontend/
 │   │   │   ├── LoginModal.tsx
 │   │   │   └── RegisterModal.tsx
 │   │   ├── common/     # Shared UI components
+│   │   │   ├── ActionCard.tsx
 │   │   │   ├── Avatar.tsx
 │   │   │   ├── AvatarColorPicker.tsx
 │   │   │   ├── Button.tsx
@@ -242,7 +243,8 @@ savory-frontend/
 │   │   ├── RecipeDetail.tsx      # Full recipe page with hero image
 │   │   ├── CreateRecipe.tsx
 │   │   ├── EditRecipe.tsx
-│   │   └── MyIngredients.tsx
+│   │   ├── MyIngredients.tsx
+│   │   └── MyProfile.tsx
 │   ├── types/          # TypeScript type definitions
 │   │   └── index.ts
 │   ├── utils/          # Utility functions
@@ -343,6 +345,7 @@ The app uses **React Router v6** for client-side routing:
 /dashboard           → User dashboard with profile
 /my-recipes          → Recipe list (cards, pagination)
 /my-ingredients      → Your own ingredients (add, rename, delete)
+/my-profile          → User page (update profile, change password)
 /recipe/:id          → Recipe detail page (full view with hero image)
 /create-recipe       → Create new recipe form
 /edit-recipe/:id     → Edit existing recipe form
