@@ -5,15 +5,24 @@ import { useAuth } from "../context/AuthContext";
 import Layout from "../components/layout/Layout";
 import PageHeading from "../components/layout/PageHeading";
 import Button from "../components/common/Button";
+import LoadingSpinner from "../components/common/LoadingSpinner";
 import Pagination from "../components/common/Pagination";
 import api from "../api/axios";
 import toast from "react-hot-toast";
 import type { Recipe, PagedResult } from "../types";
+import { DEFAULT_RECIPE_IMAGE, getImageUrl } from "../utils/imageUrl";
 
 type SortOption = "title" | "categoryName" | "createdAt" | "cookTime";
 
+const SORT_OPTIONS: { value: SortOption; label: string }[] = [
+  { value: "title", label: "Title" },
+  { value: "categoryName", label: "Category" },
+  { value: "createdAt", label: "Created date" },
+  { value: "cookTime", label: "Cook time" },
+];
+
 export default function MyRecipes() {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const navigate = useNavigate();
   const [recipes, setRecipes] = useState<Recipe[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -30,7 +39,6 @@ export default function MyRecipes() {
   useEffect(() => {
     // Don't fetch if user isn't loaded yet
     if (!user) {
-      console.log("⏳ Waiting for user...");
       return;
     }
 
@@ -104,24 +112,8 @@ export default function MyRecipes() {
 
   if (!user) return null;
 
-  const defaultImage = `${import.meta.env.BASE_URL}recipes/recipe-default.jpg`;
-
-  // helper: resolve absolute vs relative image paths
-  const resolveImageUrl = (path?: string | null) => {
-    if (!path) return defaultImage;
-    // if path already looks like an absolute/remote URL, return it
-    if (/^(https?:)?\/\//.test(path)) return path;
-    // otherwise assume it's the server-relative path returned by the API
-    return `${import.meta.env.VITE_API_URL?.replace("/api", "")}${path}`;
-  };
-
   return (
-    <Layout
-      isAuthenticated={true}
-      userName={user.userName}
-      avatarColor={user.avatarColor}
-      onLogout={logout}
-    >
+    <Layout>
       <PageHeading title="My Recipes" />
 
       <div className="container mx-auto px-4 py-8 max-w-6xl">
@@ -131,49 +123,19 @@ export default function MyRecipes() {
           <div className="flex items-center gap-2 flex-wrap">
             <span className="text-darkTeal font-display text-2xl italic mr-2">Sort by:</span>
 
-            <button
-              onClick={() => setSortBy("title")}
-              className={`px-4 py-2 rounded-full text-sm font-bold transition-colors ${
-                sortBy === "title"
-                  ? "bg-primary text-white"
-                  : "bg-primary/20 text-darkTeal border border-primary hover:bg-primary/10"
-              }`}
-            >
-              Title
-            </button>
-
-            <button
-              onClick={() => setSortBy("categoryName")}
-              className={`px-4 py-2 rounded-full text-sm font-bold transition-colors ${
-                sortBy === "categoryName"
-                  ? "bg-primary text-white"
-                  : "bg-primary/20 text-darkTeal border border-primary hover:bg-primary/10"
-              }`}
-            >
-              Category
-            </button>
-
-            <button
-              onClick={() => setSortBy("createdAt")}
-              className={`px-4 py-2 rounded-full text-sm font-bold transition-colors ${
-                sortBy === "createdAt"
-                  ? "bg-primary text-white"
-                  : "bg-primary/20 text-darkTeal border border-primary hover:bg-primary/10"
-              }`}
-            >
-              Created date
-            </button>
-
-            <button
-              onClick={() => setSortBy("cookTime")}
-              className={`px-4 py-2 rounded-full text-sm font-bold transition-colors ${
-                sortBy === "cookTime"
-                  ? "bg-primary text-white"
-                  : "bg-primary/20 text-darkTeal border border-primary hover:bg-primary/10"
-              }`}
-            >
-              Cook time
-            </button>
+            {SORT_OPTIONS.map((option) => (
+              <button
+                key={option.value}
+                onClick={() => setSortBy(option.value)}
+                className={`px-4 py-2 rounded-full text-sm font-bold transition-colors ${
+                  sortBy === option.value
+                    ? "bg-primary text-white"
+                    : "bg-primary/20 text-darkTeal border border-primary hover:bg-primary/10"
+                }`}
+              >
+                {option.label}
+              </button>
+            ))}
           </div>
 
           {/* Search Bar */}
@@ -202,10 +164,7 @@ export default function MyRecipes() {
 
         {/* Loading State */}
         {isLoading ? (
-          <div className="text-center py-20">
-            <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-primary mx-auto mb-4"></div>
-            <p className="text-darkTeal">Loading your recipes...</p>
-          </div>
+          <LoadingSpinner message="Loading your recipes..." />
         ) : recipes.length === 0 ? (
           /* Empty State */
           <div className="text-center py-20">
@@ -239,7 +198,7 @@ export default function MyRecipes() {
             <div className="space-y-4">
               {recipes.map((recipe) => {
                 // compute the URL here (before the JSX)
-                const imageUrl = resolveImageUrl(recipe.imagePath);
+                const imageUrl = getImageUrl(recipe.imagePath) ?? DEFAULT_RECIPE_IMAGE;
 
                 return (
                   <div
@@ -256,7 +215,7 @@ export default function MyRecipes() {
                         loading="lazy"
                         onError={(e) => {
                           const img = e.currentTarget as HTMLImageElement;
-                          if (img.src !== defaultImage) img.src = defaultImage;
+                          if (img.src !== DEFAULT_RECIPE_IMAGE) img.src = DEFAULT_RECIPE_IMAGE;
                         }}
                       />
                     </div>

@@ -1,9 +1,8 @@
-import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
-import { X } from "lucide-react";
 import { useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import Input from "../common/Input";
 import Button from "../common/Button";
+import Modal from "../common/Modal";
 
 interface LoginModalProps {
   isOpen: boolean;
@@ -61,73 +60,56 @@ export default function LoginModal({ isOpen, onClose, onSwitchToRegister }: Logi
   };
 
   return (
-    <Dialog open={isOpen} onClose={handleClose} className="relative z-50">
-      {/* Backdrop */}
-      <div className="fixed inset-0 bg-dark/60 backdrop-blur-sm" aria-hidden="true" />
+    <Modal
+      isOpen={isOpen}
+      onClose={handleClose}
+      title="Welcome Back"
+      subtitle="Login to access your recipes"
+      isBusy={isLoading}
+    >
+      {/* Form */}
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <Input
+          type="email"
+          label="Email"
+          placeholder="your@email.com"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          error={errors.email}
+          disabled={isLoading}
+        />
 
-      {/* Modal container */}
-      <div className="fixed inset-0 flex items-center justify-center p-4">
-        <DialogPanel className="relative bg-[#F5F5F5] rounded-lg p-8 max-w-md w-full shadow-2xl">
-          {/* Close button */}
+        <Input
+          type="password"
+          label="Password"
+          placeholder="Enter your password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          error={errors.password}
+          disabled={isLoading}
+        />
+
+        <Button type="submit" variant="primary" fullWidth disabled={isLoading}>
+          {isLoading ? "Logging in..." : "Login"}
+        </Button>
+      </form>
+
+      {/* Switch to Register */}
+      <div className="mt-6 text-center">
+        <p className="text-sm text-dark/70">
+          Don't have an account?{" "}
           <button
-            onClick={handleClose}
+            onClick={() => {
+              onClose();
+              onSwitchToRegister();
+            }}
             disabled={isLoading}
-            className="absolute top-4 right-4 text-dark hover:text-primary transition disabled:opacity-50"
+            className="text-primary hover:text-primary/80 font-bold transition disabled:opacity-50"
           >
-            <X size={24} />
+            Sign up
           </button>
-
-          {/* Title */}
-          <DialogTitle className="font-display text-3xl font-bold mb-2 text-dark">
-            Welcome Back
-          </DialogTitle>
-          <p className="text-dark/70 mb-6 text-sm">Login to access your recipes</p>
-
-          {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <Input
-              type="email"
-              label="Email"
-              placeholder="your@email.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              error={errors.email}
-              disabled={isLoading}
-            />
-
-            <Input
-              type="password"
-              label="Password"
-              placeholder="Enter your password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              error={errors.password}
-              disabled={isLoading}
-            />
-
-            <Button type="submit" variant="primary" fullWidth disabled={isLoading}>
-              {isLoading ? "Logging in..." : "Login"}
-            </Button>
-          </form>
-
-          {/* Switch to Register */}
-          <div className="mt-6 text-center">
-            <p className="text-sm text-dark/70">
-              Don't have an account?{" "}
-              <button
-                onClick={() => {
-                  onClose();
-                  onSwitchToRegister();
-                }}
-                disabled={isLoading}
-                className="text-primary hover:text-primary/80 font-bold transition disabled:opacity-50"
-              >
-                Sign up
-              </button>
-            </p>
-          </div>
-        </DialogPanel>
+        </p>
       </div>
-    </Dialog>
+    </Modal>
   );
 }

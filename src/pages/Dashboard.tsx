@@ -6,6 +6,7 @@ import Layout from "../components/layout/Layout";
 import PageHeading from "../components/layout/PageHeading";
 import Avatar from "../components/common/Avatar";
 import Button from "../components/common/Button";
+import LoadingSpinner from "../components/common/LoadingSpinner";
 import StatCard from "../components/dashboard/StatCard";
 import EditProfileModal from "../components/profile/EditProfileModal";
 import ChangePasswordModal from "../components/profile/ChangePasswordModal";
@@ -13,9 +14,10 @@ import api from "../api/axios";
 import toast from "react-hot-toast";
 import type { AuthResponse, DashboardStats } from "../types";
 import { extractErrorMessage } from "../utils/errorHandler";
+import { getImageUrl } from "../utils/imageUrl";
 
 export default function Dashboard() {
-  const { user, setUser, logout } = useAuth(); // <-- use setUser
+  const { user, setUser } = useAuth(); // <-- use setUser
   const navigate = useNavigate();
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -111,21 +113,13 @@ export default function Dashboard() {
   if (!user) return null;
 
   return (
-    <Layout
-      isAuthenticated={true}
-      userName={user.userName}
-      avatarColor={user.avatarColor}
-      onLogout={logout}
-    >
+    <Layout>
       <PageHeading title={`${user.userName}'s Dashboard`} />
 
       <div className="container mx-auto px-4 py-8 max-w-7xl">
         {/* Stats Cards */}
         {isLoading ? (
-          <div className="text-center py-12">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
-            <p className="text-dark/60">Loading stats...</p>
-          </div>
+          <LoadingSpinner message="Loading stats..." />
         ) : stats ? (
           <>
             {/* Stats Grid - 4 columns */}
@@ -185,10 +179,7 @@ export default function Dashboard() {
                         <div className="flex items-center gap-4">
                           {recipe.imagePath ? (
                             <img
-                              src={`${import.meta.env.VITE_API_URL?.replace(
-                                "/api",
-                                ""
-                              )}${recipe.imagePath}`}
+                              src={getImageUrl(recipe.imagePath) ?? undefined}
                               alt={recipe.title}
                               className="w-16 h-16 rounded-lg object-cover"
                             />
