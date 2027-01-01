@@ -1,6 +1,7 @@
 import axios from "axios";
 import toast from "react-hot-toast";
 import type { AuthResponse } from "../types";
+import { showNoticeForSlowRequests } from "./slowRequestNotice";
 
 // The version is added here, so VITE_API_URL can stay the same when the API gets a new version
 const API_BASE_URL = `${import.meta.env.VITE_API_URL}/v1`;
@@ -11,6 +12,13 @@ const api = axios.create({
     "Content-Type": "application/json",
   },
 });
+
+// Gets new tokens. It has its own client, so a failed refresh doesn't start another refresh
+const refreshClient = axios.create({ baseURL: API_BASE_URL });
+
+// Must come before the interceptors below, so the timer stops before a refresh starts
+showNoticeForSlowRequests(api);
+showNoticeForSlowRequests(refreshClient);
 
 let isRefreshing = false;
 let failedQueue: Array<{
@@ -81,7 +89,7 @@ api.interceptors.response.use(
 
       try {
         // Call refresh endpoint
-        const response = await axios.post<AuthResponse>(`${API_BASE_URL}/auth/refresh`, {
+        const response = await refreshClient.post<AuthResponse>("/auth/refresh", {
           accessToken,
           refreshToken,
         });
