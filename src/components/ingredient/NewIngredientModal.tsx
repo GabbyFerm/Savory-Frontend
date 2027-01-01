@@ -1,8 +1,9 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
-import api from "../../api/axios";
+import { createIngredient } from "../../api/ingredients";
 import type { Ingredient } from "../../types";
 import { extractErrorMessage } from "../../utils/errorHandler";
+import { UNITS } from "../../utils/units";
 import Button from "../common/Button";
 import Input from "../common/Input";
 import Modal from "../common/Modal";
@@ -14,22 +15,7 @@ interface NewIngredientModalProps {
   onCreated: (ingredient: Ingredient) => void;
 }
 
-// The values must be units that the API accepts
-const UNIT_OPTIONS = [
-  { value: "g", label: "Grams (g)" },
-  { value: "kg", label: "Kilograms (kg)" },
-  { value: "ml", label: "Milliliters (ml)" },
-  { value: "dl", label: "Deciliters (dl)" },
-  { value: "l", label: "Liters (l)" },
-  { value: "tsp", label: "Teaspoon (tsp)" },
-  { value: "tbsp", label: "Tablespoon (tbsp)" },
-  { value: "cup", label: "Cup" },
-  { value: "pcs", label: "Pieces (pcs)" },
-  { value: "pinch", label: "Pinch" },
-  { value: "to taste", label: "To taste" },
-];
-
-/** Lets the user make a private ingredient, from the recipe form or from My Ingredients */
+/** Lets the user make a private ingredient on My Ingredients */
 export default function NewIngredientModal({
   isOpen,
   onClose,
@@ -53,10 +39,7 @@ export default function NewIngredientModal({
 
     setIsSaving(true);
     try {
-      const { data: ingredient } = await api.post<Ingredient>("/ingredients", {
-        name: name.trim(),
-        unit,
-      });
+      const ingredient = await createIngredient(name, unit);
       onCreated(ingredient);
       toast.success(`Ingredient "${ingredient.name}" created!`);
       closeAndReset();
@@ -82,7 +65,7 @@ export default function NewIngredientModal({
         <Select
           label="Unit of Measurement"
           placeholder="Select unit"
-          options={UNIT_OPTIONS}
+          options={UNITS}
           value={unit}
           onChange={(e) => setUnit(e.target.value)}
           disabled={isSaving}
