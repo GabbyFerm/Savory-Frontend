@@ -1,5 +1,6 @@
 import type { InputHTMLAttributes } from "react";
 import { hasNoQuantity } from "../../utils/units";
+import { FIELD_CLASS } from "../common/fieldClass";
 
 interface QuantityInputProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,
@@ -41,7 +42,7 @@ export default function QuantityInput({
       onChange={(e) => onChange(e.target.value)}
       onKeyDown={handleKeyDown}
       disabled={disabled || isTurnedOff}
-      className="w-full px-3 py-3 border border-darkTeal rounded-lg focus:outline-none focus:ring-2 focus:ring-darkTeal disabled:bg-gray-100"
+      className={`${FIELD_CLASS} !px-3`}
       {...props}
     />
   );

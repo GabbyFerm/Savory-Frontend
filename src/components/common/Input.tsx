@@ -1,5 +1,7 @@
 import { type InputHTMLAttributes, forwardRef, useId, useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
+import FieldLabel from "./FieldLabel";
+import { FIELD_CLASS } from "./fieldClass";
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string;
@@ -23,18 +25,14 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 
     return (
       <div className="w-full">
-        {label && (
-          <label htmlFor={inputId} className="block text-sm font-medium text-dark mb-1">
-            {label} {props.required && <span className="text-red-700">*</span>}
-          </label>
-        )}
+        {label && <FieldLabel text={label} htmlFor={inputId} required={props.required} />}
         <div className="relative">
           <input
             ref={ref}
             id={inputId}
             type={inputType}
-            className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-darkTeal transition ${
-              error ? "border-red-700" : "border-darkTeal"
+            className={`${FIELD_CLASS} ${
+              error ? "border-red-700" : ""
             } ${isPasswordField ? "pr-12" : ""} ${className}`}
             aria-invalid={Boolean(error)}
             aria-describedby={error ? errorId : undefined}
@@ -45,7 +43,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
               type="button"
               onClick={() => setShowPassword(!showPassword)}
               aria-label={showPassword ? "Hide password" : "Show password"}
-              className="absolute right-1 top-1/2 -translate-y-1/2 p-2 rounded text-dark/80 hover:text-dark transition"
+              className="absolute right-1 top-1/2 -translate-y-1/2 p-2 rounded text-muted hover:text-ink transition"
             >
               {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
             </button>

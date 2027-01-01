@@ -43,9 +43,7 @@ export default function Dashboard() {
         <p className="text-muted mb-5">
           No recipes yet. The ones you add will show up here, with the newest first.
         </p>
-        <Button variant="secondary" onClick={() => navigate("/create-recipe")}>
-          Create your first recipe
-        </Button>
+        <Button onClick={() => navigate("/create-recipe")}>Create your first recipe</Button>
       </>
     );
 

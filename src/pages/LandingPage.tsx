@@ -1,10 +1,30 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { ChefHat, UserPlus, LogIn, BookOpen, Search, BarChart3 } from "lucide-react";
+import { BarChart3, BookOpen, Search } from "lucide-react";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { useAuth } from "../context/AuthContext";
 import LoginModal from "../components/auth/LoginModal";
 import RegisterModal from "../components/auth/RegisterModal";
+import Button from "../components/common/Button";
+import Footer from "../components/layout/Footer";
+
+const FEATURES = [
+  {
+    icon: BookOpen,
+    title: "All in one place",
+    text: "Grandma's secret pasta and the dish you found last week, in the same book.",
+  },
+  {
+    icon: Search,
+    title: "Easy to find",
+    text: "Search by title, or by an ingredient you have at home.",
+  },
+  {
+    icon: BarChart3,
+    title: "See how you cook",
+    text: "How many recipes you have, and how long they usually take.",
+  },
+];
 
 export default function LandingPage() {
   usePageTitle("Your personal recipe manager");
@@ -13,130 +33,62 @@ export default function LandingPage() {
   const [loginOpen, setLoginOpen] = useState(false);
   const [registerOpen, setRegisterOpen] = useState(false);
 
-  // Auto-redirect if authenticated - use useEffect!
+  // Users who are already logged in go straight to the dashboard
   useEffect(() => {
     if (isAuthenticated) {
       navigate("/dashboard");
     }
   }, [isAuthenticated, navigate]);
 
-  // Don't render if authenticated
-  if (isAuthenticated) {
-    return null;
-  }
+  if (isAuthenticated) return null;
 
   return (
-    <main className="min-h-screen bg-darkTeal flex items-center justify-center px-4 py-12">
-      <div className="max-w-6xl w-full">
-        {/* Hero Section */}
-        <div className="text-center text-light mb-16">
-          {/* Chef Hat Icon */}
-          <div className="flex justify-center mb-6">
-            <div className="bg-white/10 p-4 rounded-full backdrop-blur-sm">
-              <ChefHat size={60} className="text-light" />
+    <div className="min-h-screen flex flex-col bg-page">
+      <main>
+        {/* The photo fills the right half on computers, and is above the text on phones */}
+        <div className="grid lg:grid-cols-2 lg:min-h-[78vh] bg-darkTeal text-light">
+          <img
+            src="/landing.jpg"
+            alt=""
+            className="lg:order-last w-full h-64 sm:h-80 lg:h-full object-cover"
+          />
+
+          <div className="self-center w-full lg:max-w-[36rem] lg:ml-auto px-5 md:px-8 lg:pr-16 py-12">
+            <p className="font-display text-4xl font-black italic">Savory</p>
+            <h1 className="font-display text-5xl md:text-6xl font-bold leading-[1.08] mt-8">
+              Your own cookbook, always with you
+            </h1>
+            <p className="text-lg mt-5">
+              Save your favorite recipes with photos, ingredients and steps, and find them again
+              when it is time to cook.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-4 mt-9">
+              <Button variant="accent" onClick={() => setRegisterOpen(true)}>
+                Sign up
+              </Button>
+              <button
+                onClick={() => setLoginOpen(true)}
+                className="font-semibold px-6 py-3 rounded-lg border border-light/70 hover:bg-light/10 transition-colors"
+              >
+                Log in
+              </button>
             </div>
-          </div>
-
-          {/* Title */}
-          <h1 className="font-display text-7xl md:text-9xl font-black mb-3 italic text-light">
-            Savory
-          </h1>
-          <p className="text-xl mb-12 font-light text-light">
-            Your personal <span className="italic font-semibold">Recipe</span> Manager
-          </p>
-
-          {/* Main Content - Image + Text Side by Side */}
-          <div className="grid md:grid-cols-6 gap-8 items-center mb-12 max-w-5xl mx-auto">
-            {/* Left - Recipe Icon Image (takes 2 columns) */}
-            <div className="md:col-span-2 flex justify-center md:justify-end">
-              {/* The image is teal, so these classes make it light against the dark background */}
-              <img
-                src="/recipe-icon.png"
-                alt="Recipe illustration"
-                className="w-70 h-auto brightness-0 invert opacity-80"
-              />
-            </div>
-
-            {/* Right - Description Text (takes 3 columns) */}
-            <div className="md:col-span-4 text-left md:mr-12">
-              <h2 className="font-display text-3xl font-bold mb-4 italic text-light">
-                Your Digital Cookbook
-              </h2>
-              <p className="text-light text-lg leading-relaxed mb-4">
-                Store and organize all your favorite recipes in one beautiful place.
-              </p>
-              <p className="text-light leading-relaxed mb-4">
-                Whether it's grandma's secret pasta recipe or that amazing dish you discovered last
-                week, Savory keeps everything organized and easy to find.
-              </p>
-              <p className="text-light leading-relaxed">
-                Search by ingredients, filter by category, and track your cooking journey with
-                personal statistics.
-              </p>
-            </div>
-          </div>
-
-          {/* CTA Buttons */}
-          <div className="flex gap-4 justify-center flex-wrap">
-            <button
-              onClick={() => setRegisterOpen(true)}
-              className="bg-secondary hover:bg-secondary/90 text-dark font-semibold px-10 py-4 rounded-lg transition-all transform hover:scale-105 shadow-lg text-lg flex items-center gap-2"
-            >
-              <UserPlus size={24} />
-              Sign up
-            </button>
-            <button
-              onClick={() => setLoginOpen(true)}
-              className="border-2 border-light hover:bg-light/10 text-light font-semibold px-10 py-4 rounded-lg transition-all transform hover:scale-105 shadow-lg text-lg flex items-center gap-2"
-            >
-              <LogIn size={24} />
-              Login
-            </button>
           </div>
         </div>
 
-        {/* Features Grid */}
-        <div className="grid md:grid-cols-3 gap-6">
-          {/* Feature 1 - Digital Cookbook */}
-          <div className="bg-white/5 backdrop-blur-sm p-6 rounded-lg text-light text-center hover:bg-white/10 transition-all">
-            <div className="flex justify-center mb-4">
-              <div className="bg-secondary/20 p-4 rounded-full">
-                <BookOpen size={40} className="text-secondary" />
-              </div>
-            </div>
-            <h3 className="font-display text-xl font-bold mb-2">Organize Recipes</h3>
-            <p className="text-light text-sm">
-              Keep all your recipes in one organized digital cookbook
-            </p>
-          </div>
+        <ul className="page-width grid md:grid-cols-3 gap-10 py-16">
+          {FEATURES.map(({ icon: Icon, title, text }) => (
+            <li key={title}>
+              <Icon size={24} aria-hidden="true" className="text-darkTeal" />
+              <h2 className="font-display text-2xl font-bold mt-3">{title}</h2>
+              <p className="text-muted mt-2">{text}</p>
+            </li>
+          ))}
+        </ul>
+      </main>
 
-          {/* Feature 2 - Easy Search */}
-          <div className="bg-white/5 backdrop-blur-sm p-6 rounded-lg text-light text-center hover:bg-white/10 transition-all">
-            <div className="flex justify-center mb-4">
-              <div className="bg-secondary/20 p-4 rounded-full">
-                <Search size={40} className="text-secondary" />
-              </div>
-            </div>
-            <h3 className="font-display text-xl font-bold mb-2">Quick Search</h3>
-            <p className="text-light text-sm">
-              Find recipes instantly by ingredient, category, or name
-            </p>
-          </div>
-
-          {/* Feature 3 - Personal Stats */}
-          <div className="bg-white/5 backdrop-blur-sm p-6 rounded-lg text-light text-center hover:bg-white/10 transition-all">
-            <div className="flex justify-center mb-4">
-              <div className="bg-secondary/20 p-4 rounded-full">
-                <BarChart3 size={40} className="text-secondary" />
-              </div>
-            </div>
-            <h3 className="font-display text-xl font-bold mb-2">Track Progress</h3>
-            <p className="text-light text-sm">
-              View insights and statistics about your cooking journey
-            </p>
-          </div>
-        </div>
-      </div>
+      <Footer />
 
       {/* Modals */}
       <LoginModal
@@ -156,6 +108,6 @@ export default function LandingPage() {
           setLoginOpen(true);
         }}
       />
-    </main>
+    </div>
   );
 }

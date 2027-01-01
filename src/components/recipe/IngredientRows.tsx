@@ -19,24 +19,18 @@ export default function IngredientRows({ rows, onChange, disabled }: IngredientR
     onChange(rows.filter((row) => row.ingredientId !== ingredientId));
 
   if (rows.length === 0) {
-    return (
-      <p className="text-darkTeal text-center py-8 px-4 border-2 border-dashed border-primary/30 rounded-lg">
-        No ingredients yet. Search for the first one above.
-      </p>
-    );
+    return <p className="text-muted">No ingredients yet. Search for the first one above.</p>;
   }
 
   return (
-    <ul className="space-y-2">
+    <ul className="border-t border-line">
       {rows.map(({ ingredientId, name, quantity, unit }) => (
         <li
           key={ingredientId}
-          className="grid grid-cols-[1fr_1fr_auto] sm:grid-cols-[1fr_7rem_8.5rem_auto] items-center gap-2 sm:gap-3 bg-primary/20 rounded-lg p-3 sm:py-2"
+          className="grid grid-cols-[1fr_1fr_auto] sm:grid-cols-[1fr_7rem_8.5rem_auto] items-center gap-2 sm:gap-3 py-3 border-b border-line"
         >
           {/* On phones the name gets a line of its own, above the fields */}
-          <span className="col-span-3 sm:col-span-1 min-w-0 break-words font-semibold text-darkTeal">
-            {name}
-          </span>
+          <span className="col-span-3 sm:col-span-1 min-w-0 break-words font-medium">{name}</span>
           <QuantityInput
             aria-label={`Amount of ${name}`}
             value={quantity}

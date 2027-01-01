@@ -6,8 +6,8 @@ interface LoadingSpinnerProps {
 export default function LoadingSpinner({ message }: LoadingSpinnerProps) {
   return (
     <div role="status" className="container mx-auto px-4 py-20 text-center">
-      <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-darkTeal mx-auto mb-4"></div>
-      <p className="text-darkTeal">{message}</p>
+      <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-darkTeal mx-auto mb-4"></div>
+      <p className="text-muted">{message}</p>
     </div>
   );
 }

@@ -18,7 +18,7 @@ export default function AvatarColorPicker({
 
   return (
     <div role="group" aria-labelledby={labelId}>
-      <p id={labelId} className="block text-sm font-medium text-dark mb-2">
+      <p id={labelId} className="font-medium mb-2">
         {label}
       </p>
       <div className="grid grid-cols-6 gap-2">
