@@ -197,6 +197,7 @@ savory-frontend/
 │   │   │   ├── Avatar.tsx
 │   │   │   ├── AvatarColorPicker.tsx
 │   │   │   ├── Button.tsx
+│   │   │   ├── ConfirmDeleteModal.tsx
 │   │   │   ├── FieldLabel.tsx
 │   │   │   ├── ImageUpload.tsx
 │   │   │   ├── Input.tsx
@@ -217,9 +218,11 @@ savory-frontend/
 │   │   ├── profile/     # User profile components
 │   │   │   ├── ChangePasswordModal.tsx
 │   │   │   └── EditProfileModal.tsx
+│   │   ├── ingredient/ # Modals for the user's own ingredients
+│   │   │   ├── NewIngredientModal.tsx
+│   │   │   └── RenameIngredientModal.tsx
 │   │   └── recipe/     # The form for creating and editing a recipe
 │   │       ├── IngredientRows.tsx
-│   │       ├── NewIngredientModal.tsx
 │   │       ├── RecipeForm.tsx
 │   │       └── recipeFormValues.ts
 │   ├── context/        # React Context providers
@@ -228,6 +231,7 @@ savory-frontend/
 │   │   ├── useApiGet.ts
 │   │   ├── useDashboardStats.ts
 │   │   ├── useDebouncedValue.ts
+│   │   ├── useOwnIngredients.ts
 │   │   ├── useRecipe.ts
 │   │   ├── useRecipeFormChoices.ts
 │   │   └── useRecipes.ts
@@ -237,7 +241,8 @@ savory-frontend/
 │   │   ├── MyRecipes.tsx         # Recipe card list view
 │   │   ├── RecipeDetail.tsx      # Full recipe page with hero image
 │   │   ├── CreateRecipe.tsx
-│   │   └── EditRecipe.tsx
+│   │   ├── EditRecipe.tsx
+│   │   └── MyIngredients.tsx
 │   ├── types/          # TypeScript type definitions
 │   │   └── index.ts
 │   ├── utils/          # Utility functions
@@ -337,6 +342,7 @@ The app uses **React Router v6** for client-side routing:
 /                    → Landing page
 /dashboard           → User dashboard with profile
 /my-recipes          → Recipe list (cards, pagination)
+/my-ingredients      → Your own ingredients (add, rename, delete)
 /recipe/:id          → Recipe detail page (full view with hero image)
 /create-recipe       → Create new recipe form
 /edit-recipe/:id     → Edit existing recipe form

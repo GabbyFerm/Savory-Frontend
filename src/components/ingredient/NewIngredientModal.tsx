@@ -29,7 +29,7 @@ const UNIT_OPTIONS = [
   { value: "to taste", label: "To taste" },
 ];
 
-/** Lets the user make a private ingredient while they write a recipe */
+/** Lets the user make a private ingredient, from the recipe form or from My Ingredients */
 export default function NewIngredientModal({
   isOpen,
   onClose,
