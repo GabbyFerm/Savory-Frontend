@@ -13,6 +13,7 @@ interface AuthContextType {
   login: (credentials: LoginRequest) => Promise<void>;
   register: (userData: RegisterRequest) => Promise<void>;
   logout: () => void;
+  deleteAccount: (password: string) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -138,6 +139,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  // Forgets the login in this browser and goes to the start page
+  const clearLogin = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("refreshToken");
+    localStorage.removeItem("user");
+    setUser(null);
+    navigate("/");
+  };
+
   // Logout function
   const logout = () => {
     const accessToken = localStorage.getItem("token");
@@ -151,16 +161,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         .catch((error: unknown) => console.error("Could not log out on the server:", error));
     }
 
-    // Clear storage
-    localStorage.removeItem("token");
-    localStorage.removeItem("refreshToken");
-    localStorage.removeItem("user");
-
-    // Clear state
-    setUser(null);
-
+    clearLogin();
     toast.success("Logged out successfully");
-    navigate("/");
+  };
+
+  // Deletes the account and everything in it. The password confirms that it really is the user
+  const deleteAccount = async (password: string) => {
+    try {
+      await api.post("/profile/deletion", { password });
+    } catch (error: unknown) {
+      toast.error(extractErrorMessage(error, "Failed to delete account"));
+      throw error;
+    }
+
+    // No request to /auth/logout here, because the tokens were deleted together with the account
+    clearLogin();
+    toast.success("Your account has been deleted");
   };
 
   return (
@@ -173,6 +189,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         login,
         register,
         logout,
+        deleteAccount,
       }}
     >
       {children}
