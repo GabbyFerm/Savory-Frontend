@@ -40,7 +40,7 @@ export default function Avatar({
     <div
       className={`
         ${sizeClasses[size]} 
-        rounded-full 
+        rounded-full flex-shrink-0 
         flex items-center justify-center 
         font-bold 
         ${className}

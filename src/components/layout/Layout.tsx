@@ -16,7 +16,7 @@ export default function Layout({ children }: LayoutProps) {
       {/* Only shows when you reach it with the Tab key. Jumps past the menu */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-secondary focus:text-dark focus:font-semibold focus:px-4 focus:py-2 focus:rounded-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-secondary focus:text-ink focus:font-semibold focus:px-4 focus:py-2 focus:rounded-lg"
       >
         Skip to content
       </a>

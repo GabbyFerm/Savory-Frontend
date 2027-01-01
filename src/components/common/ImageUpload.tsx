@@ -85,7 +85,7 @@ export default function ImageUpload({
 
       {preview ? (
         /* Image Preview */
-        <div className="relative w-full h-64 rounded-lg overflow-hidden border-2 border-primary/40 peer-focus-visible:ring-4 peer-focus-visible:ring-darkTeal">
+        <div className="relative w-full h-64 lg:h-72 rounded-lg overflow-hidden peer-focus-visible:ring-4 peer-focus-visible:ring-darkTeal">
           <img src={preview} alt="Recipe preview" className="w-full h-full object-cover" />
           {!disabled && (
             <button
@@ -102,17 +102,15 @@ export default function ImageUpload({
         /* Upload area. It is the label of the file field, so a click on it opens the file window */
         <label
           htmlFor={id}
-          className={`w-full h-64 border-2 border-dashed border-darkTeal rounded-lg flex flex-col items-center justify-center transition-colors peer-focus-visible:ring-4 peer-focus-visible:ring-darkTeal ${
+          className={`w-full h-64 lg:h-72 border border-dashed border-control rounded-lg flex flex-col items-center justify-center transition-colors peer-focus-visible:ring-4 peer-focus-visible:ring-darkTeal ${
             disabled
               ? "bg-gray-100 cursor-not-allowed"
-              : "bg-primary/5 hover:bg-primary/10 cursor-pointer"
+              : "bg-white hover:bg-darkTeal/5 cursor-pointer"
           }`}
         >
-          <span className="bg-primary/20 p-4 rounded-full mb-4">
-            <Upload size={40} className="text-darkTeal" />
-          </span>
-          <span className="text-darkTeal font-semibold mb-1">Click to upload image</span>
-          <span className="text-darkTeal text-sm">JPG, PNG or WebP (max {maxSizeMB}MB)</span>
+          <Upload size={26} aria-hidden="true" className="text-darkTeal mb-3" />
+          <span className="font-medium">Choose a photo</span>
+          <span className="text-muted text-sm mt-1">JPG, PNG or WebP (max {maxSizeMB}MB)</span>
         </label>
       )}
 

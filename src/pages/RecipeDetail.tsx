@@ -124,7 +124,7 @@ export default function RecipeDetail() {
       {/* Delete Confirmation Modal */}
       <ConfirmDeleteModal
         isOpen={showDeleteModal}
-        title="Delete Recipe?"
+        title="Delete recipe?"
         itemName={recipe.title}
         isDeleting={isDeleting}
         onConfirm={handleDelete}

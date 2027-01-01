@@ -1,5 +1,6 @@
 import { type TextareaHTMLAttributes, useId } from "react";
 import FieldLabel from "./FieldLabel";
+import { FIELD_CLASS } from "./fieldClass";
 
 interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   label: string;
@@ -22,7 +23,7 @@ export default function TextArea({ label, hint, ...props }: TextAreaProps) {
       <textarea
         id={id}
         aria-describedby={hint ? hintId : undefined}
-        className="w-full px-4 py-3 border border-darkTeal rounded-lg focus:outline-none focus:ring-2 focus:ring-darkTeal resize-none"
+        className={FIELD_CLASS}
         {...props}
       />
     </div>

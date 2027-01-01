@@ -83,12 +83,12 @@ export default function ChangePasswordModal({ isOpen, onClose, onSave }: ChangeP
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={handleClose} title="Change Password" isBusy={isLoading}>
+    <Modal isOpen={isOpen} onClose={handleClose} title="Change password" isBusy={isLoading}>
       {/* Form */}
       <form onSubmit={handleSubmit} className="space-y-4">
         <Input
           type="password"
-          label="Current Password"
+          label="Current password"
           autoComplete="current-password"
           placeholder="Enter current password"
           value={currentPassword}
@@ -99,7 +99,7 @@ export default function ChangePasswordModal({ isOpen, onClose, onSave }: ChangeP
 
         <Input
           type="password"
-          label="New Password"
+          label="New password"
           autoComplete="new-password"
           placeholder="Min. 6 characters"
           value={newPassword}
@@ -110,7 +110,7 @@ export default function ChangePasswordModal({ isOpen, onClose, onSave }: ChangeP
 
         <Input
           type="password"
-          label="Confirm New Password"
+          label="Repeat new password"
           autoComplete="new-password"
           placeholder="Re-enter new password"
           value={confirmPassword}
@@ -129,8 +129,8 @@ export default function ChangePasswordModal({ isOpen, onClose, onSave }: ChangeP
           >
             Cancel
           </Button>
-          <Button type="submit" variant="primary" disabled={isLoading} fullWidth>
-            {isLoading ? "Changing..." : "Change Password"}
+          <Button type="submit" disabled={isLoading} fullWidth>
+            {isLoading ? "Changing..." : "Change password"}
           </Button>
         </div>
       </form>

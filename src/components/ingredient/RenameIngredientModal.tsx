@@ -49,7 +49,7 @@ export default function RenameIngredientModal({
     <Modal
       isOpen
       onClose={onClose}
-      title="Rename Ingredient"
+      title="Rename ingredient"
       subtitle="The new name will show in all your recipes that use it."
       isBusy={isSaving}
     >
@@ -70,7 +70,7 @@ export default function RenameIngredientModal({
           <Button type="button" variant="outline" onClick={onClose} disabled={isSaving} fullWidth>
             Cancel
           </Button>
-          <Button type="submit" variant="secondary" disabled={isSaving} fullWidth>
+          <Button type="submit" disabled={isSaving} fullWidth>
             {isSaving ? "Saving..." : "Save"}
           </Button>
         </div>

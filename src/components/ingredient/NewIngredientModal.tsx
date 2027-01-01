@@ -52,10 +52,10 @@ export default function NewIngredientModal({
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={closeAndReset} title="Create New Ingredient" isBusy={isSaving}>
+    <Modal isOpen={isOpen} onClose={closeAndReset} title="New ingredient" isBusy={isSaving}>
       <div className="space-y-4 mb-6">
         <Input
-          label="Ingredient Name"
+          label="Name"
           type="text"
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -82,13 +82,7 @@ export default function NewIngredientModal({
         >
           Cancel
         </Button>
-        <Button
-          type="button"
-          variant="secondary"
-          onClick={handleCreate}
-          disabled={isSaving}
-          fullWidth
-        >
+        <Button type="button" onClick={handleCreate} disabled={isSaving} fullWidth>
           {isSaving ? "Creating..." : "Create"}
         </Button>
       </div>
