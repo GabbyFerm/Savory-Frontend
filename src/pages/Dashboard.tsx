@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { BookOpen, Clock, ChefHat, Edit, KeyRound, Utensils } from "lucide-react";
+import { BookOpen, Clock, ChefHat, Edit, Carrot, KeyRound, Utensils } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useDashboardStats } from "../hooks/useDashboardStats";
 import Layout from "../components/layout/Layout";
@@ -223,6 +223,15 @@ export default function Dashboard() {
                   >
                     <KeyRound size={18} />
                     Change Password
+                  </Button>
+                  <Button
+                    variant="outline"
+                    onClick={() => navigate("/my-ingredients")}
+                    className="flex items-center justify-center gap-2 text-sm"
+                    fullWidth
+                  >
+                    <Carrot size={18} />
+                    My Ingredients
                   </Button>
                 </div>
               </div>

@@ -6,7 +6,7 @@ import { useRecipe } from "../hooks/useRecipe";
 import Layout from "../components/layout/Layout";
 import Button from "../components/common/Button";
 import LoadingSpinner from "../components/common/LoadingSpinner";
-import Modal from "../components/common/Modal";
+import ConfirmDeleteModal from "../components/common/ConfirmDeleteModal";
 import api from "../api/axios";
 import toast from "react-hot-toast";
 import { extractErrorMessage } from "../utils/errorHandler";
@@ -273,29 +273,14 @@ export default function RecipeDetail() {
       </div>
 
       {/* Delete Confirmation Modal */}
-      <Modal
+      <ConfirmDeleteModal
         isOpen={showDeleteModal}
-        onClose={() => setShowDeleteModal(false)}
         title="Delete Recipe?"
-        isBusy={isDeleting}
-      >
-        <p className="text-dark/60 mb-6">
-          Are you sure you want to delete "{recipe.title}"? This action cannot be undone.
-        </p>
-        <div className="flex gap-3">
-          <Button
-            variant="outline"
-            onClick={() => setShowDeleteModal(false)}
-            disabled={isDeleting}
-            fullWidth
-          >
-            Cancel
-          </Button>
-          <Button variant="danger" onClick={handleDelete} disabled={isDeleting} fullWidth>
-            {isDeleting ? "Deleting..." : "Delete"}
-          </Button>
-        </div>
-      </Modal>
+        itemName={recipe.title}
+        isDeleting={isDeleting}
+        onConfirm={handleDelete}
+        onClose={() => setShowDeleteModal(false)}
+      />
     </Layout>
   );
 }
