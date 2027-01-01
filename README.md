@@ -208,6 +208,7 @@ savory-frontend/
 │   │   │   ├── Navbar.tsx
 │   │   │   ├── Pagination.tsx
 │   │   │   ├── ProtectedRoute.tsx
+│   │   │   ├── ScrollToTop.tsx
 │   │   │   ├── Select.tsx
 │   │   │   └── TextArea.tsx
 │   │   ├── dashboard/     # Dashboard components
