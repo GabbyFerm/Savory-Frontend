@@ -7,6 +7,7 @@ import { useRecipe } from "../hooks/useRecipe";
 import Layout from "../components/layout/Layout";
 import Button from "../components/common/Button";
 import LoadingSpinner from "../components/common/LoadingSpinner";
+import RecipeFact from "../components/recipe/RecipeFact";
 import ConfirmDeleteModal from "../components/common/ConfirmDeleteModal";
 import api from "../api/axios";
 import toast from "react-hot-toast";
@@ -144,46 +145,16 @@ export default function RecipeDetail() {
 
         {/* Content Section */}
         <div className="container mx-auto px-4 py-8 max-w-7xl">
-          {/* Quick Stats Bar - Compact, Centered */}
-          <div className="flex flex-wrap justify-left gap-4 mb-8">
-            <div className="bg-secondary rounded-full px-4 py-3 flex items-center justify-center gap-3">
-              <Clock className="text-darkTeal" size={20} />
-              <div className="text-center">
-                <p className="text-sm text-darkTeal">
-                  Prep Time: <span className="font-bold text-darkTeal">{recipe.prepTime} min</span>
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-secondary rounded-full px-4 py-3 flex items-center justify-center gap-3">
-              <ChefHat className="text-darkTeal" size={20} />
-              <div className="text-center">
-                <p className="text-sm text-darkTeal">
-                  Cook Time: <span className="font-bold text-darkTeal">{recipe.cookTime} min</span>
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-secondary rounded-full px-4 py-3 flex items-center justify-center gap-3">
-              <Users className="text-darkTeal" size={20} />
-              <div className="text-center">
-                <p className="text-sm text-darkTeal">
-                  Servings: <span className="font-bold text-darkTeal">{recipe.servings}</span>
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-secondary rounded-full px-4 py-3 flex items-center justify-center gap-3">
-              <Utensils className="text-darkTeal" size={20} />
-              <div className="text-center">
-                <p className="text-sm text-darkTeal">
-                  Total Time{" "}
-                  <span className="font-bold text-darkTeal">
-                    {recipe.prepTime + recipe.cookTime} min
-                  </span>
-                </p>
-              </div>
-            </div>
+          {/* Times and servings: two and two on phones, in one row on larger screens */}
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:gap-4 mb-8">
+            <RecipeFact icon={Clock} label="Prep Time" value={`${recipe.prepTime} min`} />
+            <RecipeFact icon={ChefHat} label="Cook Time" value={`${recipe.cookTime} min`} />
+            <RecipeFact icon={Users} label="Servings" value={recipe.servings} />
+            <RecipeFact
+              icon={Utensils}
+              label="Total Time"
+              value={`${recipe.prepTime + recipe.cookTime} min`}
+            />
           </div>
 
           {/* Two Column Layout */}
