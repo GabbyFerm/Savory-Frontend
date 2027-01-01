@@ -67,7 +67,7 @@ export default function RecipeDetail() {
   useEffect(() => {
     const fetchRecipe = async () => {
       try {
-        const response = await api.get(`/recipe/${id}`);
+        const response = await api.get(`/recipes/${id}`);
         const recipeData = response.data;
 
         console.log("✅ Recipe fetched:", recipeData);
@@ -98,7 +98,7 @@ export default function RecipeDetail() {
 
     setIsDeleting(true);
     try {
-      await api.delete(`/recipe/${recipe.id}`);
+      await api.delete(`/recipes/${recipe.id}`);
       toast.success("Recipe deleted successfully!");
       navigate("/my-recipes");
     } catch (error: unknown) {

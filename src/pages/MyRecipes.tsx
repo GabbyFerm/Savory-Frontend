@@ -57,7 +57,7 @@ export default function MyRecipes() {
         params.append("pageNumber", currentPage.toString());
         params.append("pageSize", pageSize.toString());
 
-        const response = await api.get<PagedResult<Recipe>>(`/recipe?${params.toString()}`);
+        const response = await api.get<PagedResult<Recipe>>(`/recipes?${params.toString()}`);
 
         setRecipes(response.data.items);
         setTotalPages(response.data.totalPages);
