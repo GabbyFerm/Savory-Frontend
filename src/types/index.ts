@@ -65,6 +65,7 @@ export interface RecipeRequest {
   ingredients: {
     ingredientId: string;
     quantity: number;
+    unit: string;
   }[];
 }
 

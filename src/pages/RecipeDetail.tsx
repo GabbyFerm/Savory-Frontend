@@ -12,6 +12,7 @@ import ConfirmDeleteModal from "../components/common/ConfirmDeleteModal";
 import api from "../api/axios";
 import toast from "react-hot-toast";
 import { extractErrorMessage } from "../utils/errorHandler";
+import { hasNoQuantity } from "../utils/units";
 import { DEFAULT_RECIPE_IMAGE, getImageUrl } from "../utils/imageUrl";
 
 type IngredientLike = {
@@ -36,9 +37,9 @@ export default function RecipeDetail() {
     const rawQty = ingredient.quantity;
     const unit = rawUnit.toLowerCase();
 
-    // "to taste" priority
-    if (unit.includes("to taste")) {
-      return "To taste";
+    // "To taste" and "as needed" never have an amount
+    if (hasNoQuantity(unit)) {
+      return capitalizeUnit(unit);
     }
 
     // "pinch" -> "A pinch" or "N pinches"
