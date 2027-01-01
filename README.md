@@ -275,7 +275,7 @@ colors: {
 
 ### Axios Configuration
 
-**Base URL:** Set via `VITE_API_URL` environment variable
+**Base URL:** Set via the `VITE_API_URL` environment variable, which ends with `/api`. `src/api/axios.ts` adds the version, `/v1`.
 
 **Interceptors:**
 
@@ -298,15 +298,16 @@ POST   /auth/register       # Register new user
 POST   /auth/login          # Login user
 POST   /auth/refresh        # Refresh access token
 
-GET    /recipe              # Get user's recipes (paginated, filtered, sorted)
-GET    /recipe/{id}         # Get single recipe
-POST   /recipe              # Create recipe
-PUT    /recipe/{id}         # Update recipe
-DELETE /recipe/{id}         # Delete recipe
-POST   /recipe/{id}/image   # Upload recipe image
+GET    /recipes              # Get user's recipes (paginated, filtered, sorted)
+GET    /recipes/{id}         # Get single recipe
+POST   /recipes              # Create recipe
+PUT    /recipes/{id}         # Update recipe
+DELETE /recipes/{id}         # Delete recipe
+POST   /recipes/{id}/image   # Upload recipe image
+DELETE /recipes/{id}/image   # Remove recipe image
 
-GET    /category            # Get all categories
-GET    /ingredient          # Get all ingredients
+GET    /categories            # Get all categories
+GET    /ingredients          # Get all ingredients
 ```
 
 ## 🏗️ Architecture

@@ -2,8 +2,11 @@ import axios from "axios";
 import toast from "react-hot-toast";
 import type { AuthResponse } from "../types";
 
+// The version is added here, so VITE_API_URL can stay the same when the API gets a new version
+const API_BASE_URL = `${import.meta.env.VITE_API_URL}/v1`;
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL,
+  baseURL: API_BASE_URL,
   headers: {
     "Content-Type": "application/json",
   },
@@ -78,13 +81,10 @@ api.interceptors.response.use(
 
       try {
         // Call refresh endpoint
-        const response = await axios.post<AuthResponse>(
-          `${import.meta.env.VITE_API_URL}/auth/refresh`,
-          {
-            accessToken,
-            refreshToken,
-          }
-        );
+        const response = await axios.post<AuthResponse>(`${API_BASE_URL}/auth/refresh`, {
+          accessToken,
+          refreshToken,
+        });
 
         const { accessToken: newAccessToken, refreshToken: newRefreshToken } = response.data;
 

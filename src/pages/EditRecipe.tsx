@@ -53,9 +53,9 @@ export default function EditRecipe() {
     const fetchData = async () => {
       try {
         const [recipeRes, categoriesRes, ingredientsRes] = await Promise.all([
-          api.get<Recipe>(`/recipe/${id}`),
-          api.get<Category[]>("/category"),
-          api.get<Ingredient[]>("/ingredient"),
+          api.get<Recipe>(`/recipes/${id}`),
+          api.get<Category[]>("/categories"),
+          api.get<Ingredient[]>("/ingredients"),
         ]);
 
         const recipe = recipeRes.data;
@@ -129,7 +129,7 @@ export default function EditRecipe() {
     setIsCreatingIngredient(true);
 
     try {
-      const response = await api.post<Ingredient>("/ingredient", {
+      const response = await api.post<Ingredient>("/ingredients", {
         name: newIngredientName,
         unit: newIngredientUnit,
       });
@@ -217,18 +217,18 @@ export default function EditRecipe() {
         })),
       };
 
-      await api.put(`/recipe/${id}`, recipeData);
+      await api.put(`/recipes/${id}`, recipeData);
 
       // Step 2: Upload a new image (replaces the old one), or remove the old one
       if (selectedImage) {
         const formData = new FormData();
         formData.append("file", selectedImage);
 
-        await api.post(`/recipe/${id}/image`, formData, {
+        await api.post(`/recipes/${id}/image`, formData, {
           headers: { "Content-Type": "multipart/form-data" },
         });
       } else if (isImageRemoved) {
-        await api.delete(`/recipe/${id}/image`);
+        await api.delete(`/recipes/${id}/image`);
       }
 
       toast.success("Recipe updated successfully!");
