@@ -7,8 +7,8 @@ import PageHeading from "../components/layout/PageHeading";
 import ActionCard from "../components/common/ActionCard";
 import Button from "../components/common/Button";
 import LoadingSpinner from "../components/common/LoadingSpinner";
+import RecentRecipeLink from "../components/dashboard/RecentRecipeLink";
 import StatCard from "../components/dashboard/StatCard";
-import { getImageUrl } from "../utils/imageUrl";
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -27,8 +27,8 @@ export default function Dashboard() {
           <LoadingSpinner message="Loading stats..." />
         ) : stats ? (
           <>
-            {/* Stats Grid - 4 columns */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            {/* Stats: two and two on phones, four in a row on computers */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 mb-6 sm:mb-8">
               <StatCard
                 icon={BookOpen}
                 title="Total Recipes"
@@ -47,90 +47,60 @@ export default function Dashboard() {
                 value={`${stats.averageTotalTime} min`}
                 subtitle="per recipe"
               />
-              {/* Stat 4: Recipes by Category - Compact */}
-              <div className="bg-light rounded-2xl p-6 border border-secondary">
-                <div className="flex flex-col items-center text-center">
-                  <div className="bg-primary/20 p-4 rounded-full mb-4">
-                    <Utensils size={28} className="text-darkTeal" />
-                  </div>
-                  <h3 className="text-darkTeal text-sm font-medium mb-3">Recipes by Category</h3>
-                  <div className="w-full space-y-1">
-                    {Object.entries(stats.recipesByCategory).map(([category, count]) => (
-                      <div key={category} className="flex justify-between text-sm">
-                        <span className="text-darkTeal/80">{category}</span>
-                        <span className="font-bold text-darkTeal/80">{count}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Shortcuts */}
-            <div className="grid md:grid-cols-2 gap-6 mb-8">
-              <ActionCard
-                icon={User}
-                title="My Profile"
-                description="Update your profile or change your password"
-                onClick={() => navigate("/my-profile")}
-              />
-              <ActionCard
-                icon={Carrot}
-                title="My Ingredients"
-                description="Add, rename or delete your own ingredients"
-                onClick={() => navigate("/my-ingredients")}
-              />
-            </div>
-
-            {/* Recent Recipes */}
-            <div className="mb-8 bg-light rounded-2xl p-6 border border-primary">
-              <h3 className="font-display text-2xl font-bold text-darkTeal mb-4">Recent Recipes</h3>
-              {stats.recentRecipes && stats.recentRecipes.length > 0 ? (
-                <div className="space-y-3">
-                  {stats.recentRecipes.map((recipe) => (
-                    <div
-                      key={recipe.id}
-                      onClick={() => navigate(`/recipe/${recipe.id}`)}
-                      className="flex items-center justify-between p-4 bg-darkTeal/10 hover:bg-primary/30 rounded-lg cursor-pointer transition-colors"
-                    >
-                      <div className="flex items-center gap-4">
-                        {recipe.imagePath ? (
-                          <img
-                            src={getImageUrl(recipe.imagePath) ?? undefined}
-                            alt={recipe.title}
-                            className="w-16 h-16 rounded-lg object-cover"
-                          />
-                        ) : (
-                          <div className="w-16 h-16 rounded-lg bg-darkTeal/10 flex items-center justify-center">
-                            <ChefHat className="text-darkTeal" size={24} />
-                          </div>
-                        )}
-                        <div>
-                          <p className="font-semibold text-darkTeal text-lg">{recipe.title}</p>
-                          <p className="text-sm text-darkTeal">
-                            {recipe.categoryName} • {recipe.cookTime} min cook time
-                          </p>
-                        </div>
-                      </div>
-                      <div className="text-sm text-darkTeal/60">
-                        {new Date(recipe.createdAt).toLocaleDateString()}
-                      </div>
+              <StatCard icon={Utensils} title="Recipes by Category">
+                <div className="w-full space-y-1">
+                  {Object.entries(stats.recipesByCategory).map(([category, count]) => (
+                    <div key={category} className="flex justify-between text-sm">
+                      <span className="text-darkTeal/80">{category}</span>
+                      <span className="font-bold text-darkTeal/80">{count}</span>
                     </div>
                   ))}
                 </div>
-              ) : (
-                <div className="text-center py-8">
-                  <p className="text-darkTeal mb-4">No recipes yet. Create your first recipe!</p>
-                  <Button
-                    variant="secondary"
-                    onClick={() => navigate("/create-recipe")}
-                    className="inline-flex items-center gap-2"
-                  >
-                    <ChefHat size={18} />
-                    Create Recipe
-                  </Button>
-                </div>
-              )}
+              </StatCard>
+            </div>
+
+            <div className="grid lg:grid-cols-3 gap-6 mb-8">
+              {/* Recent Recipes */}
+              <div className="lg:col-span-2 bg-light rounded-2xl p-4 sm:p-6 border border-primary">
+                <h3 className="font-display text-2xl font-bold text-darkTeal mb-4">
+                  Recent Recipes
+                </h3>
+                {stats.recentRecipes && stats.recentRecipes.length > 0 ? (
+                  <div className="space-y-3">
+                    {stats.recentRecipes.map((recipe) => (
+                      <RecentRecipeLink key={recipe.id} recipe={recipe} />
+                    ))}
+                  </div>
+                ) : (
+                  <div className="text-center py-8">
+                    <p className="text-darkTeal mb-4">No recipes yet. Create your first recipe!</p>
+                    <Button
+                      variant="secondary"
+                      onClick={() => navigate("/create-recipe")}
+                      className="inline-flex items-center gap-2"
+                    >
+                      <ChefHat size={18} />
+                      Create Recipe
+                    </Button>
+                  </div>
+                )}
+              </div>
+
+              {/* Shortcuts: beside the recipes on computers, below them on smaller screens */}
+              <div className="grid md:grid-cols-2 lg:grid-cols-1 gap-6 content-start">
+                <ActionCard
+                  icon={User}
+                  title="My Profile"
+                  description="Update your profile or change your password"
+                  onClick={() => navigate("/my-profile")}
+                />
+                <ActionCard
+                  icon={Carrot}
+                  title="My Ingredients"
+                  description="Add, rename or delete your own ingredients"
+                  onClick={() => navigate("/my-ingredients")}
+                />
+              </div>
             </div>
           </>
         ) : (

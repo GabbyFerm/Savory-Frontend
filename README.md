@@ -210,6 +210,7 @@ savory-frontend/
 │   │   │   ├── Select.tsx
 │   │   │   └── TextArea.tsx
 │   │   ├── dashboard/     # Dashboard components
+│   │   │   ├── RecentRecipeLink.tsx
 │   │   │   └── StatCard.tsx
 │   │   ├── layout/     # Layout components
 │   │   │   ├── Footer.tsx
