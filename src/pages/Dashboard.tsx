@@ -4,7 +4,7 @@ import { useAuth } from "../context/AuthContext";
 import { useDashboardStats } from "../hooks/useDashboardStats";
 import Layout from "../components/layout/Layout";
 import PageHeading from "../components/layout/PageHeading";
-import Avatar from "../components/common/Avatar";
+import ActionCard from "../components/common/ActionCard";
 import Button from "../components/common/Button";
 import LoadingSpinner from "../components/common/LoadingSpinner";
 import StatCard from "../components/dashboard/StatCard";
@@ -66,100 +66,71 @@ export default function Dashboard() {
               </div>
             </div>
 
-            {/* Two Column Layout: Recent Recipes + Profile */}
-            <div className="grid md:grid-cols-4 gap-6 mb-8">
-              {/* Left: Recent Recipes (3/4 width)*/}
-              <div className="md:col-span-3 bg-light rounded-2xl p-6 border border-primary">
-                <h3 className="font-display text-2xl font-bold text-darkTeal mb-4">
-                  Recent Recipes
-                </h3>
-                {stats.recentRecipes && stats.recentRecipes.length > 0 ? (
-                  <div className="space-y-3">
-                    {stats.recentRecipes.map((recipe) => (
-                      <div
-                        key={recipe.id}
-                        onClick={() => navigate(`/recipe/${recipe.id}`)}
-                        className="flex items-center justify-between p-4 bg-darkTeal/10 hover:bg-primary/30 rounded-lg cursor-pointer transition-colors"
-                      >
-                        <div className="flex items-center gap-4">
-                          {recipe.imagePath ? (
-                            <img
-                              src={getImageUrl(recipe.imagePath) ?? undefined}
-                              alt={recipe.title}
-                              className="w-16 h-16 rounded-lg object-cover"
-                            />
-                          ) : (
-                            <div className="w-16 h-16 rounded-lg bg-darkTeal/10 flex items-center justify-center">
-                              <ChefHat className="text-darkTeal" size={24} />
-                            </div>
-                          )}
-                          <div>
-                            <p className="font-semibold text-darkTeal text-lg">{recipe.title}</p>
-                            <p className="text-sm text-darkTeal">
-                              {recipe.categoryName} • {recipe.cookTime} min cook time
-                            </p>
+            {/* Shortcuts */}
+            <div className="grid md:grid-cols-2 gap-6 mb-8">
+              <ActionCard
+                icon={User}
+                title="My Profile"
+                description="Update your profile or change your password"
+                onClick={() => navigate("/my-profile")}
+              />
+              <ActionCard
+                icon={Carrot}
+                title="My Ingredients"
+                description="Add, rename or delete your own ingredients"
+                onClick={() => navigate("/my-ingredients")}
+              />
+            </div>
+
+            {/* Recent Recipes */}
+            <div className="mb-8 bg-light rounded-2xl p-6 border border-primary">
+              <h3 className="font-display text-2xl font-bold text-darkTeal mb-4">Recent Recipes</h3>
+              {stats.recentRecipes && stats.recentRecipes.length > 0 ? (
+                <div className="space-y-3">
+                  {stats.recentRecipes.map((recipe) => (
+                    <div
+                      key={recipe.id}
+                      onClick={() => navigate(`/recipe/${recipe.id}`)}
+                      className="flex items-center justify-between p-4 bg-darkTeal/10 hover:bg-primary/30 rounded-lg cursor-pointer transition-colors"
+                    >
+                      <div className="flex items-center gap-4">
+                        {recipe.imagePath ? (
+                          <img
+                            src={getImageUrl(recipe.imagePath) ?? undefined}
+                            alt={recipe.title}
+                            className="w-16 h-16 rounded-lg object-cover"
+                          />
+                        ) : (
+                          <div className="w-16 h-16 rounded-lg bg-darkTeal/10 flex items-center justify-center">
+                            <ChefHat className="text-darkTeal" size={24} />
                           </div>
-                        </div>
-                        <div className="text-sm text-darkTeal/60">
-                          {new Date(recipe.createdAt).toLocaleDateString()}
+                        )}
+                        <div>
+                          <p className="font-semibold text-darkTeal text-lg">{recipe.title}</p>
+                          <p className="text-sm text-darkTeal">
+                            {recipe.categoryName} • {recipe.cookTime} min cook time
+                          </p>
                         </div>
                       </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="text-center py-8">
-                    <p className="text-darkTeal mb-4">No recipes yet. Create your first recipe!</p>
-                    <Button
-                      variant="secondary"
-                      onClick={() => navigate("/create-recipe")}
-                      className="inline-flex items-center gap-2"
-                    >
-                      <ChefHat size={18} />
-                      Create Recipe
-                    </Button>
-                  </div>
-                )}
-              </div>
-
-              {/* Right: User Profile (1/4 width) */}
-              <div className="bg-light rounded-2xl p-6 border border-primary">
-                <h3 className="font-display text-xl font-bold text-darkTeal mb-4 text-center">
-                  My Profile
-                </h3>
-
-                <div className="flex flex-col items-center text-center mb-6">
-                  <Avatar
-                    userName={user.userName}
-                    avatarColor={user.avatarColor}
-                    size="xl"
-                    className="mb-4"
-                  />
-                  <h4 className="font-semibold text-darkTeal text-lg mb-1">{user.userName}</h4>
-                  <p className="text-darkTeal/60 text-sm mb-4">{user.email}</p>
+                      <div className="text-sm text-darkTeal/60">
+                        {new Date(recipe.createdAt).toLocaleDateString()}
+                      </div>
+                    </div>
+                  ))}
                 </div>
-
-                {/* Action Buttons */}
-                <div className="space-y-2">
+              ) : (
+                <div className="text-center py-8">
+                  <p className="text-darkTeal mb-4">No recipes yet. Create your first recipe!</p>
                   <Button
                     variant="secondary"
-                    onClick={() => navigate("/my-profile")}
-                    className="flex items-center justify-center gap-2 text-sm"
-                    fullWidth
+                    onClick={() => navigate("/create-recipe")}
+                    className="inline-flex items-center gap-2"
                   >
-                    <User size={18} />
-                    Go to My Profile
-                  </Button>
-                  <Button
-                    variant="outline"
-                    onClick={() => navigate("/my-ingredients")}
-                    className="flex items-center justify-center gap-2 text-sm"
-                    fullWidth
-                  >
-                    <Carrot size={18} />
-                    My Ingredients
+                    <ChefHat size={18} />
+                    Create Recipe
                   </Button>
                 </div>
-              </div>
+              )}
             </div>
           </>
         ) : (
