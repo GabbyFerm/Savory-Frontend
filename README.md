@@ -195,11 +195,12 @@ savory-frontend/
 │   │   │   ├── LoginModal.tsx
 │   │   │   └── RegisterModal.tsx
 │   │   ├── common/     # Shared UI components
-│   │   │   ├── ActionCard.tsx
+│   │   │   ├── ActionRow.tsx
 │   │   │   ├── Avatar.tsx
 │   │   │   ├── AvatarColorPicker.tsx
 │   │   │   ├── Button.tsx
 │   │   │   ├── ConfirmDeleteModal.tsx
+│   │   │   ├── FactList.tsx
 │   │   │   ├── FieldLabel.tsx
 │   │   │   ├── ImageUpload.tsx
 │   │   │   ├── Input.tsx
@@ -212,8 +213,8 @@ savory-frontend/
 │   │   │   ├── Select.tsx
 │   │   │   └── TextArea.tsx
 │   │   ├── dashboard/     # Dashboard components
-│   │   │   ├── RecentRecipeLink.tsx
-│   │   │   └── StatCard.tsx
+│   │   │   ├── FeaturedRecipe.tsx
+│   │   │   └── RecentRecipeLink.tsx
 │   │   ├── layout/     # Layout components
 │   │   │   ├── Footer.tsx
 │   │   │   ├── Header.tsx
@@ -236,6 +237,7 @@ savory-frontend/
 │   │       ├── RecipeCard.tsx
 │   │       ├── RecipeFacts.tsx
 │   │       ├── RecipeForm.tsx
+│   │       ├── RecipeImage.tsx
 │   │       └── recipeFormValues.ts
 │   ├── context/        # React Context providers
 │   │   └── AuthContext.tsx
