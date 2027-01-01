@@ -197,13 +197,16 @@ savory-frontend/
 │   │   │   ├── Avatar.tsx
 │   │   │   ├── AvatarColorPicker.tsx
 │   │   │   ├── Button.tsx
+│   │   │   ├── FieldLabel.tsx
 │   │   │   ├── ImageUpload.tsx
 │   │   │   ├── Input.tsx
 │   │   │   ├── LoadingSpinner.tsx
 │   │   │   ├── Modal.tsx
 │   │   │   ├── Navbar.tsx
 │   │   │   ├── Pagination.tsx
-│   │   │   └── ProtectedRoute.tsx
+│   │   │   ├── ProtectedRoute.tsx
+│   │   │   ├── Select.tsx
+│   │   │   └── TextArea.tsx
 │   │   ├── dashboard/     # Dashboard components
 │   │   │   └── StatCard.tsx
 │   │   ├── layout/     # Layout components
@@ -211,9 +214,14 @@ savory-frontend/
 │   │   │   ├── Header.tsx
 │   │   │   ├── Layout.tsx
 │   │   │   └── PageHeading.tsx
-│   │   └── profile/     # User profile components
-│   │       ├── ChangePasswordModal.tsx
-│   │       └── EditProfileModal.tsx
+│   │   ├── profile/     # User profile components
+│   │   │   ├── ChangePasswordModal.tsx
+│   │   │   └── EditProfileModal.tsx
+│   │   └── recipe/     # The form for creating and editing a recipe
+│   │       ├── IngredientRows.tsx
+│   │       ├── NewIngredientModal.tsx
+│   │       ├── RecipeForm.tsx
+│   │       └── recipeFormValues.ts
 │   ├── context/        # React Context providers
 │   │   └── AuthContext.tsx
 │   ├── pages/          # Page components (routes)
