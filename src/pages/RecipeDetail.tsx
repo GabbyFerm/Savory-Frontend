@@ -216,10 +216,10 @@ export default function RecipeDetail() {
               </div>
             </div>
 
-            {/* Right Column: Ingredients + Actions (1/3) */}
-            <div className="md:col-span-1">
+            {/* Right Column: Ingredients + Actions (1/3). Stays just below the header while you read */}
+            <div className="md:col-span-1 md:self-start md:sticky md:top-[calc(var(--header-height)+1rem)]">
               {/* Ingredients Box */}
-              <div className="bg-primary rounded-lg p-6 border border-primary/20 sticky top-4">
+              <div className="bg-primary rounded-lg p-6 border border-primary/20">
                 <h2 className="font-display text-2xl font-bold text-light mb-4">Ingredients</h2>
                 {recipe.ingredients && recipe.ingredients.length > 0 ? (
                   <ul className="space-y-3">

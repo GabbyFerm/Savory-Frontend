@@ -28,7 +28,7 @@ export default function Navbar({ userName, avatarColor = "#FBD180", onLogout }: 
   return (
     <div className="relative">
       {/* Desktop Navigation */}
-      <nav className="hidden md:flex items-end gap-2">
+      <nav className="hidden md:flex items-center gap-2">
         <NavLink to="/dashboard" className={navLinkClass}>
           <Home size={20} />
           <span className="text-xs font-medium">My Dashboard</span>
@@ -89,7 +89,7 @@ export default function Navbar({ userName, avatarColor = "#FBD180", onLogout }: 
       {/* Mobile Menu Panel */}
       <div
         className={`
-          fixed right-5 top-16 w-72 bg-primary shadow-2xl rounded-lg 
+          fixed right-5 top-[var(--header-height)] w-72 max-h-[calc(100dvh-var(--header-height))] overflow-y-auto bg-primary shadow-2xl rounded-lg 
           transform transition-all duration-300 ease-in-out z-50 md:hidden
           ${
             mobileOpen

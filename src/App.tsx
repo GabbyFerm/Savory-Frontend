@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-d
 import { Toaster } from "react-hot-toast";
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/common/ProtectedRoute";
+import ScrollToTop from "./components/common/ScrollToTop";
 
 // Pages
 import LandingPage from "./pages/LandingPage";
@@ -18,6 +19,7 @@ function App() {
     <Router>
       <AuthProvider>
         <Toaster position="top-right" />
+        <ScrollToTop />
 
         <Routes>
           {/* Public Route */}
