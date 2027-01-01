@@ -225,8 +225,9 @@ savory-frontend/
 │   │   ├── ingredient/ # Modals for the user's own ingredients
 │   │   │   ├── NewIngredientModal.tsx
 │   │   │   └── RenameIngredientModal.tsx
-│   │   └── recipe/     # The form for creating and editing a recipe
+│   │   └── recipe/     # The recipe card, and the form for creating and editing
 │   │       ├── IngredientRows.tsx
+│   │       ├── RecipeCard.tsx
 │   │       ├── RecipeForm.tsx
 │   │       └── recipeFormValues.ts
 │   ├── context/        # React Context providers
