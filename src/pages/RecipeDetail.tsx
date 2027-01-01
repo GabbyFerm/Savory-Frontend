@@ -1,26 +1,20 @@
 import { useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
-import { Clock, ChefHat, Utensils, Users, Edit, Trash2, ArrowLeft } from "lucide-react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { ArrowLeft, Edit, Trash2 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { useRecipe } from "../hooks/useRecipe";
 import Layout from "../components/layout/Layout";
 import Button from "../components/common/Button";
 import LoadingSpinner from "../components/common/LoadingSpinner";
-import RecipeFact from "../components/recipe/RecipeFact";
+import IngredientList from "../components/recipe/IngredientList";
+import InstructionSteps from "../components/recipe/InstructionSteps";
+import RecipeFacts from "../components/recipe/RecipeFacts";
 import ConfirmDeleteModal from "../components/common/ConfirmDeleteModal";
 import api from "../api/axios";
 import toast from "react-hot-toast";
 import { extractErrorMessage } from "../utils/errorHandler";
-import { hasNoQuantity } from "../utils/units";
 import { DEFAULT_RECIPE_IMAGE, getImageUrl } from "../utils/imageUrl";
-
-type IngredientLike = {
-  ingredientId: string;
-  ingredientName: string;
-  unit?: string | null;
-  quantity?: number | string | null;
-};
 
 export default function RecipeDetail() {
   const { id = "" } = useParams<{ id: string }>();
@@ -30,44 +24,6 @@ export default function RecipeDetail() {
   usePageTitle(recipe?.title ?? "Recipe");
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
-
-  // Helper to format ingredient quantity/unit
-  const formatQuantity = (ingredient: IngredientLike) => {
-    const rawUnit = (ingredient.unit ?? "").toString().trim();
-    const rawQty = ingredient.quantity;
-    const unit = rawUnit.toLowerCase();
-
-    // "To taste" and "as needed" never have an amount
-    if (hasNoQuantity(unit)) {
-      return capitalizeUnit(unit);
-    }
-
-    // "pinch" -> "A pinch" or "N pinches"
-    if (unit.includes("pinch")) {
-      const qtyNum = Number(rawQty);
-      if (!Number.isNaN(qtyNum) && qtyNum > 1) {
-        return `${qtyNum} pinches`;
-      }
-      // either 0, missing or 1 -> use "A pinch"
-      return "A pinch";
-    }
-
-    // If no meaningful quantity (0 / null / undefined / empty string), show just the unit if present
-    if (
-      rawQty === null ||
-      rawQty === undefined ||
-      rawQty === "" ||
-      rawQty === 0 ||
-      rawQty === "0"
-    ) {
-      return rawUnit ? capitalizeUnit(rawUnit) : "";
-    }
-
-    // Default numeric + unit rendering (preserve provided unit)
-    return `${rawQty}${rawUnit ? " " + rawUnit : ""}`;
-  };
-
-  const capitalizeUnit = (s: string) => (s.length === 0 ? s : s[0].toUpperCase() + s.slice(1));
 
   // Delete recipe
   const handleDelete = async () => {
@@ -102,146 +58,69 @@ export default function RecipeDetail() {
 
   return (
     <Layout>
-      <div className="min-h-screen bg-light">
-        {/* Hero Image Section */}
-        <div className="relative h-96 bg-gradient-to-br from-primary/30 to-secondary/30">
+      <div className="page-width pb-16 md:pt-7">
+        <Link
+          to="/my-recipes"
+          className="inline-flex items-center gap-2 py-4 md:py-2 font-medium text-darkTeal hover:underline"
+        >
+          <ArrowLeft size={18} aria-hidden="true" />
+          My recipes
+        </Link>
+
+        {/* The title is beside the image on computers, and below it on phones */}
+        <div className="grid lg:grid-cols-[5fr_6fr] gap-6 lg:gap-14 items-center lg:mt-4">
           <img
             src={imageUrl}
-            alt={recipe.title ?? "Recipe image"}
-            className="w-full h-full object-cover"
-            loading="eager" // hero image you might want eager, or keep lazy if you prefer
+            alt=""
+            className="lg:order-last w-full h-72 md:h-96 lg:h-[27rem] object-cover rounded-lg"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent" />
 
-          {/* Title Overlay */}
-          <div className="absolute bottom-0 left-0 right-0 p-8">
-            <div className="container mx-auto max-w-7xl">
-              <div className="flex items-center gap-2 mb-2">
-                <span className="bg-secondary px-3 py-1 rounded-full text-sm font-bold text-darkTeal">
-                  {recipe.categoryName}
-                </span>
-              </div>
-              <h1 className="font-display text-5xl font-black text-light mb-2 italic">
-                {recipe.title}
-              </h1>
-              <p className="text-light/90 text-lg">
-                {new Date(recipe.createdAt).toLocaleDateString("en-US", {
-                  year: "numeric",
-                  month: "long",
-                  day: "numeric",
-                })}
-              </p>
+          <div className="min-w-0">
+            <p className="text-[0.9375rem] font-semibold text-darkTeal">{recipe.categoryName}</p>
+            <h1 className="font-display text-4xl md:text-5xl font-bold leading-[1.1] mt-2 break-words">
+              {recipe.title}
+            </h1>
+            {recipe.description && (
+              <p className="text-lg text-muted mt-4 break-words">{recipe.description}</p>
+            )}
+
+            <div className="mt-6 md:mt-8">
+              <RecipeFacts recipe={recipe} />
+            </div>
+
+            <div className="flex gap-7 mt-5 md:mt-6">
+              <Button variant="link" onClick={() => navigate(`/recipe/${recipe.id}/edit`)}>
+                <Edit size={17} aria-hidden="true" />
+                Edit
+              </Button>
+              <Button variant="link" onClick={() => setShowDeleteModal(true)}>
+                <Trash2 size={17} aria-hidden="true" />
+                Delete
+              </Button>
             </div>
           </div>
-
-          {/* Back Button */}
-          <button
-            onClick={() => navigate("/my-recipes")}
-            className="absolute top-4 left-4 bg-light/90 hover:bg-light text-darkTeal px-4 py-2 rounded-lg flex items-center gap-2 transition-colors shadow-lg"
-          >
-            <ArrowLeft size={20} />
-            <span className="font-semibold">Back to Recipes</span>
-          </button>
         </div>
 
-        {/* Content Section */}
-        <div className="container mx-auto px-4 py-8 max-w-7xl">
-          {/* Times and servings: two and two on phones, in one row on larger screens */}
-          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:gap-4 mb-8">
-            <RecipeFact icon={Clock} label="Prep Time" value={`${recipe.prepTime} min`} />
-            <RecipeFact icon={ChefHat} label="Cook Time" value={`${recipe.cookTime} min`} />
-            <RecipeFact icon={Users} label="Servings" value={recipe.servings} />
-            <RecipeFact
-              icon={Utensils}
-              label="Total Time"
-              value={`${recipe.prepTime + recipe.cookTime} min`}
-            />
-          </div>
+        <div className="grid md:grid-cols-[4fr_6fr] lg:grid-cols-[4fr_7fr] gap-12 lg:gap-16 mt-12 lg:mt-16">
+          {/* Stays just below the header while you read the instructions */}
+          <section className="min-w-0 md:self-start md:sticky md:top-[calc(var(--header-height)+1.5rem)]">
+            <h2 className="font-display text-3xl font-bold mb-3">Ingredients</h2>
+            <IngredientList ingredients={recipe.ingredients ?? []} />
+          </section>
 
-          {/* Two Column Layout */}
-          <div className="grid md:grid-cols-3 gap-8">
-            {/* Left Column: Description + Instructions (2/3) */}
-            <div className="md:col-span-2">
-              <div className="rounded-2xl p-6 border border-primary space-y-6">
-                {/* Description */}
-                {recipe.description && (
-                  <div>
-                    <h2 className="font-display text-2xl font-bold text-darkTeal mb-3 italic">
-                      About this Recipe
-                    </h2>
-                    <p className="text-darkTeal leading-relaxed">{recipe.description}</p>
-                  </div>
-                )}
+          <section className="min-w-0">
+            <h2 className="font-display text-3xl font-bold mb-5">Instructions</h2>
+            <InstructionSteps instructions={recipe.instructions} />
 
-                {/* Divider */}
-                {recipe.description && <div className="border-t border-primary/30"></div>}
-
-                {/* Instructions */}
-                <div>
-                  <h2 className="font-display text-2xl font-bold text-darkTeal mb-4 italic">
-                    Instructions
-                  </h2>
-                  <div className="prose max-w-none">
-                    <p className="text-darkTeal leading-relaxed whitespace-pre-line">
-                      {recipe.instructions}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Column: Ingredients + Actions (1/3). Stays just below the header while you read */}
-            <div className="md:col-span-1 md:self-start md:sticky md:top-[calc(var(--header-height)+1rem)]">
-              {/* Ingredients Box */}
-              <div className="bg-darkTeal rounded-lg p-6">
-                <h2 className="font-display text-2xl font-bold text-light mb-4">Ingredients</h2>
-                {recipe.ingredients && recipe.ingredients.length > 0 ? (
-                  <ul className="space-y-3">
-                    {(recipe.ingredients as IngredientLike[]).map((ingredient) => {
-                      const qtyText = formatQuantity(ingredient);
-                      return (
-                        <li
-                          key={ingredient.ingredientId}
-                          className="flex items-center gap-2 text-light"
-                        >
-                          <label className="flex items-center gap-3 cursor-pointer group">
-                            <input
-                              type="checkbox"
-                              className="appearance-none h-5 w-5 border-2 border-light rounded checked:bg-secondary checked:border-secondary transition-colors cursor-pointer"
-                            />
-                            <span className="group-has-[:checked]:line-through group-has-[:checked]:opacity-80 transition-all">
-                              {qtyText ? <span className="font-semibold">{qtyText} </span> : null}
-                              {ingredient.ingredientName}
-                            </span>
-                          </label>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                ) : (
-                  <p className="text-light italic">No ingredients listed</p>
-                )}
-              </div>
-
-              {/* Action Buttons - Side by Side, Centered */}
-              <div className="mt-6 flex justify-center gap-4">
-                <Button
-                  variant="buttonText"
-                  onClick={() => navigate(`/recipe/${recipe.id}/edit`)}
-                  className="flex items-center gap-2 text-sm"
-                >
-                  [ <Edit size={16} /> Edit ]
-                </Button>
-                <Button
-                  variant="buttonText"
-                  onClick={() => setShowDeleteModal(true)}
-                  className="flex items-center gap-2 text-sm"
-                >
-                  [ <Trash2 size={16} /> Delete ]
-                </Button>
-              </div>
-            </div>
-          </div>
+            <p className="text-sm text-muted mt-10">
+              Added{" "}
+              {new Date(recipe.createdAt).toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              })}
+            </p>
+          </section>
         </div>
       </div>
 

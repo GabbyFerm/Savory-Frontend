@@ -3,6 +3,13 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer components {
+  /* The same width and side space on all pages, so that the content lines up with the logo */
+  .page-width {
+    @apply mx-auto w-full max-w-6xl px-5 md:px-8;
+  }
+}
+
 /* Global styles */
 :root {
   /* The header stays at the top when you scroll. Other styles use this to not end up behind it */
@@ -11,7 +18,7 @@
 
 @media (min-width: 768px) {
   :root {
-    --header-height: 6rem;
+    --header-height: 4.5rem;
   }
 }
 
@@ -22,7 +29,7 @@ html {
 
 body {
   font-family: "DM Sans", sans-serif;
-  color: #32324d;
+  @apply text-ink;
 }
 
 h1,

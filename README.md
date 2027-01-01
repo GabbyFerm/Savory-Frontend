@@ -228,10 +228,13 @@ savory-frontend/
 │   │   │   └── RenameIngredientModal.tsx
 │   │   └── recipe/     # The recipe card, and the form for creating and editing
 │   │       ├── AddIngredient.tsx      # Search, amount, unit and the Add button
-│   │       ├── IngredientRows.tsx
+│   │       ├── IngredientList.tsx     # On the recipe page, with amounts and names in columns
+│   │       ├── IngredientRows.tsx     # In the form, where amounts can be changed
 │   │       ├── IngredientSearch.tsx   # The search field that can also create
+│   │       ├── InstructionSteps.tsx
 │   │       ├── QuantityInput.tsx
 │   │       ├── RecipeCard.tsx
+│   │       ├── RecipeFacts.tsx
 │   │       ├── RecipeForm.tsx
 │   │       └── recipeFormValues.ts
 │   ├── context/        # React Context providers
@@ -258,7 +261,10 @@ savory-frontend/
 │   ├── utils/          # Utility functions
 │   │   ├── avatarColors.ts
 │   │   ├── errorHandler.ts
+│   │   ├── formatAmount.ts       # 0.5 cup becomes ½ cup
+│   │   ├── formatMinutes.ts
 │   │   ├── imageUrl.ts
+│   │   ├── splitSteps.ts         # One step for each line in the instructions
 │   │   └── units.ts              # The units to choose from
 │   ├── App.tsx           # Root component with routing
 │   ├── main.tsx          # Application entry point
