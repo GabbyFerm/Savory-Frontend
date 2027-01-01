@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Carrot, Edit, KeyRound } from "lucide-react";
+import { Carrot, Edit, KeyRound, Trash2 } from "lucide-react";
 import toast from "react-hot-toast";
 import api from "../api/axios";
 import ActionCard from "../components/common/ActionCard";
@@ -8,6 +8,7 @@ import Avatar from "../components/common/Avatar";
 import Layout from "../components/layout/Layout";
 import PageHeading from "../components/layout/PageHeading";
 import ChangePasswordModal from "../components/profile/ChangePasswordModal";
+import DeleteAccountModal from "../components/profile/DeleteAccountModal";
 import EditProfileModal from "../components/profile/EditProfileModal";
 import { useAuth } from "../context/AuthContext";
 import type { AuthResponse, User } from "../types";
@@ -15,10 +16,11 @@ import { extractErrorMessage } from "../utils/errorHandler";
 
 /** The user page, where users see and change their own account */
 export default function MyProfile() {
-  const { user, setUser } = useAuth();
+  const { user, setUser, deleteAccount } = useAuth();
   const navigate = useNavigate();
   const [isEditProfileOpen, setIsEditProfileOpen] = useState(false);
   const [isChangePasswordOpen, setIsChangePasswordOpen] = useState(false);
+  const [isDeleteAccountOpen, setIsDeleteAccountOpen] = useState(false);
 
   // The modals stay open if these throw, so the user can correct the form and try again
   const handleUpdateProfile = async (userName: string, email: string, avatarColor: string) => {
@@ -75,7 +77,7 @@ export default function MyProfile() {
           <p className="text-darkTeal/70 break-all">{user.email}</p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 gap-6">
           <ActionCard
             icon={Edit}
             title="Update Profile"
@@ -94,6 +96,13 @@ export default function MyProfile() {
             description="Add, rename or delete your own"
             onClick={() => navigate("/my-ingredients")}
           />
+          <ActionCard
+            icon={Trash2}
+            title="Delete Account"
+            description="Remove your account and recipes"
+            onClick={() => setIsDeleteAccountOpen(true)}
+            isDanger
+          />
         </div>
       </div>
 
@@ -110,6 +119,12 @@ export default function MyProfile() {
         isOpen={isChangePasswordOpen}
         onClose={() => setIsChangePasswordOpen(false)}
         onSave={handleChangePassword}
+      />
+
+      <DeleteAccountModal
+        isOpen={isDeleteAccountOpen}
+        onClose={() => setIsDeleteAccountOpen(false)}
+        onDelete={deleteAccount}
       />
     </Layout>
   );

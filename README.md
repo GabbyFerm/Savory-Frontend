@@ -61,6 +61,7 @@ Savory Frontend is a modern React application that provides an intuitive interfa
 - ✅ Secure login with JWT tokens (modal)
 - ✅ Password change functionality (modal)
 - ✅ Profile update (username, email, avatar color) (modal)
+- ✅ Delete account, confirmed with the password (modal)
 - ✅ Automatic token refresh (7-day sessions)
 - ✅ Cross-tab logout detection
 - ✅ Protected routes
@@ -218,6 +219,7 @@ savory-frontend/
 │   │   │   └── PageHeading.tsx
 │   │   ├── profile/     # User profile components
 │   │   │   ├── ChangePasswordModal.tsx
+│   │   │   ├── DeleteAccountModal.tsx
 │   │   │   └── EditProfileModal.tsx
 │   │   ├── ingredient/ # Modals for the user's own ingredients
 │   │   │   ├── NewIngredientModal.tsx
@@ -345,7 +347,7 @@ The app uses **React Router v6** for client-side routing:
 /dashboard           → User dashboard with profile
 /my-recipes          → Recipe list (cards, pagination)
 /my-ingredients      → Your own ingredients (add, rename, delete)
-/my-profile          → User page (update profile, change password)
+/my-profile          → User page (update profile, change password, delete account)
 /recipe/:id          → Recipe detail page (full view with hero image)
 /create-recipe       → Create new recipe form
 /edit-recipe/:id     → Edit existing recipe form
@@ -359,6 +361,7 @@ Authentication and profile management use **modal dialogs** instead of dedicated
 - **Register Modal** - New user registration with avatar selection
 - **Change Password Modal** - Update user password
 - **Update Profile Modal** - Edit username, email, avatar color
+- **Delete Account Modal** - Type the password to delete the account and everything in it
 
 ### State Management
 
