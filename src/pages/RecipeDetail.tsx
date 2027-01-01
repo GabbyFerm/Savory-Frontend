@@ -9,12 +9,12 @@ import Button from "../components/common/Button";
 import LoadingSpinner from "../components/common/LoadingSpinner";
 import IngredientList from "../components/recipe/IngredientList";
 import InstructionSteps from "../components/recipe/InstructionSteps";
+import RecipeImage from "../components/recipe/RecipeImage";
 import RecipeFacts from "../components/recipe/RecipeFacts";
 import ConfirmDeleteModal from "../components/common/ConfirmDeleteModal";
 import api from "../api/axios";
 import toast from "react-hot-toast";
 import { extractErrorMessage } from "../utils/errorHandler";
-import { DEFAULT_RECIPE_IMAGE, getImageUrl } from "../utils/imageUrl";
 
 export default function RecipeDetail() {
   const { id = "" } = useParams<{ id: string }>();
@@ -54,8 +54,6 @@ export default function RecipeDetail() {
     );
   }
 
-  const imageUrl = getImageUrl(recipe.imagePath) ?? DEFAULT_RECIPE_IMAGE;
-
   return (
     <Layout>
       <div className="page-width pb-16 md:pt-7">
@@ -69,10 +67,9 @@ export default function RecipeDetail() {
 
         {/* The title is beside the image on computers, and below it on phones */}
         <div className="grid lg:grid-cols-[5fr_6fr] gap-6 lg:gap-14 items-center lg:mt-4">
-          <img
-            src={imageUrl}
-            alt=""
-            className="lg:order-last w-full h-72 md:h-96 lg:h-[27rem] object-cover rounded-lg"
+          <RecipeImage
+            imagePath={recipe.imagePath}
+            className="lg:order-last w-full h-72 md:h-96 lg:h-[27rem]"
           />
 
           <div className="min-w-0">

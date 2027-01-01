@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Carrot, Edit, KeyRound, Trash2 } from "lucide-react";
 import toast from "react-hot-toast";
 import api from "../api/axios";
-import ActionCard from "../components/common/ActionCard";
+import ActionRow from "../components/common/ActionRow";
 import Avatar from "../components/common/Avatar";
 import Layout from "../components/layout/Layout";
 import PageHeading from "../components/layout/PageHeading";
@@ -78,25 +78,25 @@ export default function MyProfile() {
         </div>
 
         <div className="grid md:grid-cols-2 gap-6">
-          <ActionCard
+          <ActionRow
             icon={Edit}
             title="Update Profile"
             description="Change your name, email or color"
             onClick={() => setIsEditProfileOpen(true)}
           />
-          <ActionCard
+          <ActionRow
             icon={KeyRound}
             title="Change Password"
             description="Choose a new password"
             onClick={() => setIsChangePasswordOpen(true)}
           />
-          <ActionCard
+          <ActionRow
             icon={Carrot}
             title="My Ingredients"
             description="Add, rename or delete your own"
             onClick={() => navigate("/my-ingredients")}
           />
-          <ActionCard
+          <ActionRow
             icon={Trash2}
             title="Delete Account"
             description="Remove your account and recipes"
