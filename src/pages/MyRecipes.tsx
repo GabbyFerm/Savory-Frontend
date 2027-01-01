@@ -9,7 +9,7 @@ import PageHeading from "../components/layout/PageHeading";
 import Button from "../components/common/Button";
 import LoadingSpinner from "../components/common/LoadingSpinner";
 import Pagination from "../components/common/Pagination";
-import { DEFAULT_RECIPE_IMAGE, getImageUrl } from "../utils/imageUrl";
+import RecipeCard from "../components/recipe/RecipeCard";
 
 const SORT_OPTIONS: { value: RecipeSortBy; label: string }[] = [
   { value: "title", label: "Title" },
@@ -57,24 +57,36 @@ export default function MyRecipes() {
 
       <div className="container mx-auto px-4 py-8 max-w-6xl">
         {/* Sort Bar and Search */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 pb-5">
-          {/* Sort By Buttons */}
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-darkTeal font-display text-2xl italic mr-2">Sort by:</span>
+        <div className="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-6 md:mb-8 md:pb-5">
+          {/* Sort by: the title is above the buttons on phones, and beside them on larger screens */}
+          <div
+            role="group"
+            aria-labelledby="sort-by-title"
+            className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4"
+          >
+            <span
+              id="sort-by-title"
+              className="text-darkTeal font-bold text-sm md:font-display md:text-2xl md:italic"
+            >
+              Sort by:
+            </span>
 
-            {SORT_OPTIONS.map((option) => (
-              <button
-                key={option.value}
-                onClick={() => handleSortChange(option.value)}
-                className={`px-4 py-2 rounded-full text-sm font-bold transition-colors ${
-                  sortBy === option.value
-                    ? "bg-primary text-white"
-                    : "bg-primary/20 text-darkTeal border border-primary hover:bg-primary/10"
-                }`}
-              >
-                {option.label}
-              </button>
-            ))}
+            <div className="flex flex-wrap gap-1.5 md:gap-2">
+              {SORT_OPTIONS.map((option) => (
+                <button
+                  key={option.value}
+                  onClick={() => handleSortChange(option.value)}
+                  aria-pressed={sortBy === option.value}
+                  className={`px-3 py-1.5 md:px-4 md:py-2 rounded-full text-xs md:text-sm font-bold border border-primary transition-colors ${
+                    sortBy === option.value
+                      ? "bg-primary text-white"
+                      : "bg-primary/20 text-darkTeal hover:bg-primary/10"
+                  }`}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* Search Bar */}
@@ -135,49 +147,9 @@ export default function MyRecipes() {
           <>
             {/* Recipe List */}
             <div className="space-y-4">
-              {recipes.map((recipe) => {
-                // compute the URL here (before the JSX)
-                const imageUrl = getImageUrl(recipe.imagePath) ?? DEFAULT_RECIPE_IMAGE;
-
-                return (
-                  <div
-                    key={recipe.id}
-                    onClick={() => navigate(`/recipe/${recipe.id}`)}
-                    className="flex flex-col md:flex-row items-start bg-darkTeal/20 rounded-lg overflow-hidden hover:bg-primary/30 transition-colors cursor-pointer border border-primary"
-                  >
-                    {/* Image wrapper */}
-                    <div className="w-full h-36 md:w-80 md:h-full flex-shrink-0 bg-gradient-to-br from-primary/20 to-secondary/20 max-h-[144px] md:max-h-[140px] overflow-hidden">
-                      <img
-                        src={imageUrl}
-                        alt={recipe.title ?? "Recipe image"}
-                        className="w-full h-full object-cover block"
-                        loading="lazy"
-                        onError={(e) => {
-                          const img = e.currentTarget as HTMLImageElement;
-                          if (img.src !== DEFAULT_RECIPE_IMAGE) img.src = DEFAULT_RECIPE_IMAGE;
-                        }}
-                      />
-                    </div>
-
-                    {/* Content */}
-                    <div className="flex-grow p-4 min-h-0 overflow-hidden max-h-[144px] md:max-h-[140px]">
-                      <h2 className="font-display text-xl font-bold text-darkTeal mb-2 leading-tight">
-                        {recipe.title}
-                      </h2>
-
-                      <p className="text-sm text-darkTeal font-bold mb-2 leading-snug">
-                        CookTime: {recipe.cookTime || "No cook time available"} || PrepTime:{" "}
-                        {recipe.prepTime || "No prep time available"} || Servings:{" "}
-                        {recipe.servings || "No servings available"}
-                      </p>
-
-                      <p className="text-base text-darkTeal line-clamp-2 leading-relaxed">
-                        {recipe.description || "No description available"}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
+              {recipes.map((recipe) => (
+                <RecipeCard key={recipe.id} recipe={recipe} />
+              ))}
 
               {/* Add Recipe Button */}
               <div className="mt-8 text-center">
