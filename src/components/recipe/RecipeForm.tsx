@@ -166,9 +166,9 @@ export default function RecipeForm({
 
         <TextArea
           label="Instructions"
+          hint="Write each step on a new line. The recipe page numbers them for you."
           value={values.instructions}
           onChange={(e) => updateValues({ instructions: e.target.value })}
-          placeholder="Step-by-step cooking instructions..."
           rows={6}
           required
           disabled={isSubmitting}

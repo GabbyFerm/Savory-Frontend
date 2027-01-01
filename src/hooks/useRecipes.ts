@@ -17,7 +17,8 @@ interface RecipeFilters {
 export function useRecipes({ searchTerm, sortBy, pageNumber }: RecipeFilters) {
   const params = new URLSearchParams({
     sortBy,
-    sortOrder: "asc",
+    // The newest recipe first, but titles from A to Z and the shortest time first
+    sortOrder: sortBy === "createddate" ? "desc" : "asc",
     pageNumber: String(pageNumber),
     pageSize: String(PAGE_SIZE),
   });

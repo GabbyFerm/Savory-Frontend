@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import type { Recipe } from "../../types";
+import { formatMinutes } from "../../utils/formatMinutes";
 import { DEFAULT_RECIPE_IMAGE, getImageUrl } from "../../utils/imageUrl";
 
 interface RecipeCardProps {
@@ -8,11 +9,12 @@ interface RecipeCardProps {
 
 /** One recipe in the list on My Recipes. Opens the recipe when you click it */
 export default function RecipeCard({ recipe }: RecipeCardProps) {
+  const totalTime = recipe.prepTime + recipe.cookTime;
+
   // A time of 0 means that the user didn't fill it in, so it is left out
   const facts = [
-    recipe.cookTime > 0 && `${recipe.cookTime} min cook time`,
-    recipe.prepTime > 0 && `${recipe.prepTime} min prep time`,
-    recipe.servings > 0 && `${recipe.servings} ${recipe.servings === 1 ? "serving" : "servings"}`,
+    totalTime > 0 && formatMinutes(totalTime),
+    recipe.servings > 0 && `serves ${recipe.servings}`,
   ].filter(Boolean);
 
   const showDefaultImage = (e: React.SyntheticEvent<HTMLImageElement>) => {
@@ -25,29 +27,27 @@ export default function RecipeCard({ recipe }: RecipeCardProps) {
   return (
     <Link
       to={`/recipe/${recipe.id}`}
-      className="flex flex-col md:flex-row bg-darkTeal/20 rounded-lg overflow-hidden hover:bg-primary/30 transition-colors border border-primary"
+      className="group flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-darkTeal"
     >
-      {/* The image is above the text on phones. On larger screens it is as high as the card,
-          and narrower when the cards are in two columns */}
-      <div className="relative h-40 md:h-auto md:min-h-40 md:w-72 lg:w-48 flex-shrink-0">
-        <img
-          src={getImageUrl(recipe.imagePath) ?? DEFAULT_RECIPE_IMAGE}
-          alt=""
-          className="absolute inset-0 w-full h-full object-cover"
-          loading="lazy"
-          onError={showDefaultImage}
-        />
-      </div>
+      {/* The image is above the text on phones, and beside it on larger screens */}
+      <img
+        src={getImageUrl(recipe.imagePath) ?? DEFAULT_RECIPE_IMAGE}
+        alt=""
+        className="w-full h-56 sm:w-56 sm:h-44 lg:w-52 xl:w-56 flex-shrink-0 rounded-lg object-cover"
+        loading="lazy"
+        onError={showDefaultImage}
+      />
 
-      {/* No fixed height here, because that cuts the text when a name needs two lines */}
-      <div className="flex-1 min-w-0 p-4 pb-5 md:p-5">
-        <h2 className="font-display text-xl font-bold text-darkTeal mb-2 leading-tight break-words">
+      <div className="flex-1 min-w-0">
+        <h2 className="font-display text-2xl font-bold leading-tight break-words group-hover:underline decoration-2 underline-offset-4">
           {recipe.title}
         </h2>
-        <p className="text-sm text-darkTeal font-bold mb-2">{facts.join(" • ")}</p>
-        <p className="text-darkTeal line-clamp-2 leading-relaxed break-words">
-          {recipe.description || "No description available"}
+        <p className="text-[0.9375rem] font-medium text-darkTeal mt-2 first-letter:uppercase">
+          {facts.join(", ")}
         </p>
+        {recipe.description && (
+          <p className="text-muted mt-1.5 line-clamp-2 break-words">{recipe.description}</p>
+        )}
       </div>
     </Link>
   );

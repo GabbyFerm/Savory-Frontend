@@ -1,18 +1,9 @@
-import { Heart } from "lucide-react";
-
 export default function Footer() {
   return (
-    <footer className="bg-darkTeal text-light py-6 mt-auto">
-      <div className="container mx-auto px-4 text-center">
-        <p className="text-sm">
-          © <span className="font-display text-lg italic">Savory</span> - Your personal Recipe
-          Manager
-        </p>
-        <p className="text-xs mt-1 flex items-center justify-center gap-1">
-          Built with
-          <Heart size={16} className="text-pink-400" fill="currentColor" />
-          by Gabriella Frank Ferm
-        </p>
+    <footer className="mt-auto border-t border-line text-sm text-muted">
+      <div className="page-width py-6 flex flex-col sm:flex-row sm:justify-between gap-1">
+        <p>© Savory, your personal recipe manager</p>
+        <p>Built by Gabriella Frank Ferm</p>
       </div>
     </footer>
   );

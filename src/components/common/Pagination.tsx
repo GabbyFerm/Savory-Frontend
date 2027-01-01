@@ -52,12 +52,12 @@ export default function Pagination({
   };
 
   return (
-    <nav aria-label="Pages" className="flex items-center justify-center gap-2 py-8">
+    <nav aria-label="Pages" className="flex items-center justify-center gap-2 pt-14">
       {/* Previous Button */}
       <button
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1 || isLoading}
-        className="p-2 rounded-lg border border-primary text-darkTeal hover:bg-primary/10 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+        className="p-2 rounded-lg text-darkTeal hover:bg-darkTeal/10 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         aria-label="Previous page"
       >
         <ChevronLeft size={20} />
@@ -73,9 +73,7 @@ export default function Pagination({
             onClick={() => onPageChange(page)}
             disabled={isLoading}
             className={`min-w-[40px] h-10 rounded-lg font-semibold transition-colors ${
-              currentPage === page
-                ? "bg-darkTeal text-light"
-                : "border border-primary text-darkTeal hover:bg-primary/10"
+              currentPage === page ? "bg-darkTeal text-light" : "text-darkTeal hover:bg-darkTeal/10"
             } disabled:cursor-not-allowed`}
           >
             {page}
@@ -94,7 +92,7 @@ export default function Pagination({
       <button
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages || isLoading}
-        className="p-2 rounded-lg border border-primary text-darkTeal hover:bg-primary/10 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+        className="p-2 rounded-lg text-darkTeal hover:bg-darkTeal/10 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         aria-label="Next page"
       >
         <ChevronRight size={20} />

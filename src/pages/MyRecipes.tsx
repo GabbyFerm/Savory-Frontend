@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { PlusCircle, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useDebouncedValue } from "../hooks/useDebouncedValue";
 import { useRecipes, type RecipeSortBy } from "../hooks/useRecipes";
@@ -12,9 +12,9 @@ import Pagination from "../components/common/Pagination";
 import RecipeCard from "../components/recipe/RecipeCard";
 
 const SORT_OPTIONS: { value: RecipeSortBy; label: string }[] = [
+  { value: "createddate", label: "Newest" },
   { value: "title", label: "Title" },
   { value: "categoryname", label: "Category" },
-  { value: "createddate", label: "Created date" },
   { value: "cooktime", label: "Cook time" },
 ];
 
@@ -53,119 +53,91 @@ export default function MyRecipes() {
 
   return (
     <Layout>
-      <PageHeading title="My Recipes" />
-
-      <div className="container mx-auto px-4 py-8 max-w-6xl">
-        {/* Sort Bar and Search */}
-        <div className="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-6 md:mb-8 md:pb-5">
-          {/* Sort by: the title is above the buttons on phones, and beside them on larger screens */}
-          <div
-            role="group"
-            aria-labelledby="sort-by-title"
-            className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4"
-          >
-            <span
-              id="sort-by-title"
-              className="text-darkTeal font-bold text-sm md:font-display md:text-2xl md:italic"
-            >
-              Sort by:
-            </span>
-
-            <div className="flex flex-wrap gap-1.5 md:gap-2">
-              {SORT_OPTIONS.map((option) => (
-                <button
-                  key={option.value}
-                  onClick={() => handleSortChange(option.value)}
-                  aria-pressed={sortBy === option.value}
-                  className={`px-3 py-1.5 md:px-4 md:py-2 rounded-full text-xs md:text-sm font-bold border border-primary transition-colors ${
-                    sortBy === option.value
-                      ? "bg-darkTeal text-light"
-                      : "bg-primary/20 text-darkTeal hover:bg-primary/10"
-                  }`}
-                >
-                  {option.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Search Bar */}
-          <div className="relative w-full md:w-64 lg:w-80">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-darkTeal" size={20} />
+      <PageHeading
+        title="My recipes"
+        subtitle={
+          // Always on the page, so that a screen reader says the new number after a search
+          <p role="status" className="min-h-6">
+            {!isLoading && (
+              <>
+                {totalCount} {totalCount === 1 ? "recipe" : "recipes"}
+                {totalPages > 1 && `, page ${currentPage} of ${totalPages}`}
+              </>
+            )}
+          </p>
+        }
+      >
+        <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-7">
+          <div className="relative md:flex-1 lg:w-72">
+            <Search
+              className="absolute left-1 top-1/2 -translate-y-1/2 text-muted"
+              size={19}
+              aria-hidden="true"
+            />
             <input
               type="search"
               aria-label="Search by title or ingredient"
-              placeholder="Search by title or ingredient..."
+              placeholder="Search title or ingredient"
               value={searchTerm}
               onChange={(e) => handleSearchChange(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-darkTeal rounded-full focus:outline-none focus:ring-2 focus:ring-darkTeal bg-primary/20"
+              className="w-full pl-9 pr-2 py-2.5 bg-transparent border-b-[1.5px] border-control focus:outline-none focus:border-darkTeal focus:shadow-[0_1.5px_0_0] focus:shadow-darkTeal"
             />
           </div>
+
+          <div className="flex items-center gap-1">
+            <label htmlFor="sort-by" className="text-muted">
+              Sort by
+            </label>
+            <select
+              id="sort-by"
+              value={sortBy}
+              onChange={(e) => handleSortChange(e.target.value as RecipeSortBy)}
+              className="py-2.5 px-1 bg-transparent font-semibold rounded cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-darkTeal"
+            >
+              {SORT_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <Button variant="secondary" onClick={() => navigate("/create-recipe")}>
+            New recipe
+          </Button>
         </div>
+      </PageHeading>
 
-        {/* Results Count */}
-        {/* Always on the page, so that a screen reader says the new number after a search */}
-        <p role="status" className="text-darkTeal mb-4">
-          {!isLoading && (
-            <>
-              {totalCount} recipe{totalCount !== 1 ? "s" : ""} found
-              {totalPages > 1 && ` (Page ${currentPage} of ${totalPages})`}
-            </>
-          )}
-        </p>
-
+      <div className="page-width pt-8 pb-16">
         {/* Loading State */}
         {isLoading ? (
           <LoadingSpinner message="Loading your recipes..." />
         ) : recipes.length === 0 ? (
           /* Empty State */
-          <div className="text-center py-20">
-            <div className="bg-light/50 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-6">
-              {debouncedSearchTerm ? (
-                <Search size={48} className="text-darkTeal" />
-              ) : (
-                <PlusCircle size={48} className="text-darkTeal" />
-              )}
-            </div>
-            <h2 className="font-display text-2xl font-bold text-darkTeal mb-2">
-              {debouncedSearchTerm ? "No Recipes Found" : "No Recipes Yet"}
+          <div className="text-center py-16">
+            <h2 className="font-display text-3xl font-bold mb-3">
+              {debouncedSearchTerm ? "No recipes found" : "No recipes yet"}
             </h2>
-            <p className="text-darkTeal mb-6 max-w-md mx-auto">
+            <p className="text-muted mb-6 max-w-md mx-auto">
               {debouncedSearchTerm
                 ? `No recipes match "${debouncedSearchTerm}". Try a different search term.`
                 : "Start building your personal cookbook by adding your first recipe!"}
             </p>
-            <Button
-              variant="secondary"
-              onClick={() => navigate("/create-recipe")}
-              className="inline-flex items-center gap-2"
-            >
-              <PlusCircle size={20} />
-              Create Your First Recipe
-            </Button>
+            {!debouncedSearchTerm && (
+              <Button variant="secondary" onClick={() => navigate("/create-recipe")}>
+                Create your first recipe
+              </Button>
+            )}
           </div>
         ) : (
           <>
             {/* Recipe list: two columns on computers, one on smaller screens */}
-            <div className="grid lg:grid-cols-2 gap-4 lg:gap-6">
+            <div className="grid lg:grid-cols-2 gap-x-12 gap-y-10">
               {recipes.map((recipe) => (
                 <RecipeCard key={recipe.id} recipe={recipe} />
               ))}
             </div>
 
-            {/* Add Recipe Button */}
-            <div className="mt-8 text-center">
-              <Button
-                variant="buttonText"
-                onClick={() => navigate("/create-recipe")}
-                className="inline-flex items-center gap-2"
-              >
-                [ <PlusCircle size={16} />
-                Add New Recipe ]
-              </Button>
-            </div>
-
-            {/* Pagination - Outside recipe list */}
             <Pagination
               currentPage={currentPage}
               totalPages={totalPages}
