@@ -16,3 +16,10 @@ export const AVATAR_COLORS = [
 
 export const getRandomAvatarColor = () =>
   AVATAR_COLORS[Math.floor(Math.random() * AVATAR_COLORS.length)];
+
+/** The only avatar color that is so dark that white initials are easier to read on it */
+const DARK_AVATAR_COLOR = "#6C5CE7";
+
+/** The color for the initials, chosen so that they are easy to read on the avatar color */
+export const getInitialsColor = (avatarColor: string) =>
+  avatarColor.toUpperCase() === DARK_AVATAR_COLOR ? "#FFFFFF" : "#1E1E2E";

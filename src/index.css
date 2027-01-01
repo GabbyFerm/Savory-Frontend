@@ -33,3 +33,10 @@ h5,
 h6 {
   font-family: "Playfair Display", serif;
 }
+
+/* The browser's own color for placeholder texts is too light to read easily */
+input::placeholder,
+textarea::placeholder {
+  color: #5a5a72;
+  opacity: 1;
+}

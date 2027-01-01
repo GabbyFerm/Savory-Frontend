@@ -18,10 +18,10 @@ export default function Button({
 
   const variants = {
     primary: "bg-secondary hover:bg-secondary/90 text-dark",
-    secondary: "bg-primary hover:bg-primary/90 text-white",
-    danger: "bg-red-500 hover:bg-red-600 text-white",
-    outline: "border-2 border-primary text-primary hover:bg-primary hover:text-white",
-    buttonText: "text-darkTeal hover:text-primary transition-colors",
+    secondary: "bg-darkTeal hover:bg-darkTeal/90 text-light",
+    danger: "bg-red-600 hover:bg-red-700 text-white",
+    outline: "border-2 border-darkTeal text-darkTeal hover:bg-darkTeal hover:text-light",
+    buttonText: "text-darkTeal hover:underline",
   };
 
   const widthClass = fullWidth ? "w-full" : "";

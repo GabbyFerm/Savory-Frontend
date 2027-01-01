@@ -25,7 +25,7 @@ export default function StatCard({ icon: Icon, title, value, subtitle, children 
           <p className="text-xl sm:text-3xl font-bold text-darkTeal sm:mb-1">{value}</p>
         )}
 
-        {subtitle && <p className="text-darkTeal/70 text-xs">{subtitle}</p>}
+        {subtitle && <p className="text-darkTeal text-xs">{subtitle}</p>}
 
         {children}
       </div>

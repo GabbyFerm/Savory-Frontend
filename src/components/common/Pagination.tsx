@@ -72,7 +72,7 @@ export default function Pagination({
             disabled={isLoading}
             className={`min-w-[40px] h-10 rounded-lg font-semibold transition-colors ${
               currentPage === page
-                ? "bg-primary text-white"
+                ? "bg-darkTeal text-light"
                 : "border border-primary text-darkTeal hover:bg-primary/10"
             } disabled:cursor-not-allowed`}
           >

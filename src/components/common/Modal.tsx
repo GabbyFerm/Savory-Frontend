@@ -39,7 +39,7 @@ export default function Modal({
             onClick={handleClose}
             disabled={isBusy}
             aria-label="Close"
-            className="absolute top-4 right-4 text-dark hover:text-primary transition disabled:opacity-50"
+            className="absolute top-4 right-4 text-dark hover:text-darkTeal transition disabled:opacity-50"
           >
             <X size={24} />
           </button>
@@ -49,7 +49,7 @@ export default function Modal({
           >
             {title}
           </DialogTitle>
-          {subtitle && <p className="text-dark/70 mb-6 text-sm">{subtitle}</p>}
+          {subtitle && <p className="text-dark/80 mb-6 text-sm">{subtitle}</p>}
 
           {children}
         </DialogPanel>

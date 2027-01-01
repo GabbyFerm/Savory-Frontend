@@ -84,7 +84,7 @@ export default function ImageUpload({
             <button
               type="button"
               onClick={handleRemove}
-              className="absolute top-2 right-2 bg-red-500 hover:bg-red-600 text-white p-2 rounded-full transition-colors shadow-lg"
+              className="absolute top-2 right-2 bg-red-600 hover:bg-red-700 text-white p-2 rounded-full transition-colors shadow-lg"
             >
               <X size={20} />
             </button>
@@ -94,21 +94,21 @@ export default function ImageUpload({
         /* Upload Area */
         <div
           onClick={disabled ? undefined : handleClick}
-          className={`w-full h-64 border-2 border-dashed border-primary/40 rounded-lg flex flex-col items-center justify-center transition-colors ${
+          className={`w-full h-64 border-2 border-dashed border-darkTeal rounded-lg flex flex-col items-center justify-center transition-colors ${
             disabled
               ? "bg-gray-100 cursor-not-allowed"
               : "bg-primary/5 hover:bg-primary/10 cursor-pointer"
           }`}
         >
           <div className="bg-primary/20 p-4 rounded-full mb-4">
-            <Upload size={40} className="text-primary" />
+            <Upload size={40} className="text-darkTeal" />
           </div>
           <p className="text-darkTeal font-semibold mb-1">Click to upload image</p>
-          <p className="text-darkTeal/60 text-sm">JPG, PNG or WebP (max {maxSizeMB}MB)</p>
+          <p className="text-darkTeal text-sm">JPG, PNG or WebP (max {maxSizeMB}MB)</p>
         </div>
       )}
 
-      {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
+      {error && <p className="text-red-700 text-sm mt-2">{error}</p>}
     </div>
   );
 }

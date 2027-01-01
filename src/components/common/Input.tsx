@@ -23,8 +23,8 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           <input
             ref={ref}
             type={inputType}
-            className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition ${
-              error ? "border-red-500" : "border-gray-300"
+            className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-darkTeal transition ${
+              error ? "border-red-700" : "border-darkTeal"
             } ${isPasswordField ? "pr-12" : ""} ${className}`}
             {...props}
           />
@@ -39,7 +39,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             </button>
           )}
         </div>
-        {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
+        {error && <p className="text-red-700 text-sm mt-1">{error}</p>}
       </div>
     );
   }
