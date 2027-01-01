@@ -224,6 +224,13 @@ savory-frontend/
 │   │       └── recipeFormValues.ts
 │   ├── context/        # React Context providers
 │   │   └── AuthContext.tsx
+│   ├── hooks/          # Hooks that fetch data
+│   │   ├── useApiGet.ts
+│   │   ├── useDashboardStats.ts
+│   │   ├── useDebouncedValue.ts
+│   │   ├── useRecipe.ts
+│   │   ├── useRecipeFormChoices.ts
+│   │   └── useRecipes.ts
 │   ├── pages/          # Page components (routes)
 │   │   ├── Landing.tsx
 │   │   ├── Dashboard.tsx

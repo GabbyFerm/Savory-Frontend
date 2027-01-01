@@ -1,14 +1,14 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { Clock, ChefHat, Utensils, Users, Edit, Trash2, ArrowLeft } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { useRecipe } from "../hooks/useRecipe";
 import Layout from "../components/layout/Layout";
 import Button from "../components/common/Button";
 import LoadingSpinner from "../components/common/LoadingSpinner";
 import Modal from "../components/common/Modal";
 import api from "../api/axios";
 import toast from "react-hot-toast";
-import type { Recipe } from "../types";
 import { extractErrorMessage } from "../utils/errorHandler";
 import { DEFAULT_RECIPE_IMAGE, getImageUrl } from "../utils/imageUrl";
 
@@ -20,11 +20,10 @@ type IngredientLike = {
 };
 
 export default function RecipeDetail() {
-  const { id } = useParams<{ id: string }>();
+  const { id = "" } = useParams<{ id: string }>();
   const { user } = useAuth();
   const navigate = useNavigate();
-  const [recipe, setRecipe] = useState<Recipe | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const { recipe } = useRecipe(id);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
 
@@ -66,33 +65,6 @@ export default function RecipeDetail() {
 
   const capitalizeUnit = (s: string) => (s.length === 0 ? s : s[0].toUpperCase() + s.slice(1));
 
-  // Fetch recipe
-  useEffect(() => {
-    const fetchRecipe = async () => {
-      try {
-        const response = await api.get(`/recipes/${id}`);
-        const recipeData = response.data;
-
-        if (!recipeData || !recipeData.id) {
-          throw new Error("Invalid recipe data received");
-        }
-
-        setRecipe(recipeData);
-      } catch (error: unknown) {
-        console.error("❌ Failed to fetch recipe:", error);
-        const message = extractErrorMessage(error, "Failed to load recipe");
-        toast.error(message);
-        navigate("/my-recipes");
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    if (id) {
-      fetchRecipe();
-    }
-  }, [id, navigate]);
-
   // Delete recipe
   const handleDelete = async () => {
     if (!recipe) return;
@@ -114,21 +86,10 @@ export default function RecipeDetail() {
 
   if (!user) return null;
 
-  if (isLoading) {
-    return (
-      <Layout>
-        <LoadingSpinner message="Loading recipe..." />
-      </Layout>
-    );
-  }
-
   if (!recipe) {
     return (
       <Layout>
-        <div className="container mx-auto px-4 py-20 text-center">
-          <p className="text-darkTeal mb-4">Recipe not found</p>
-          <Button onClick={() => navigate("/my-recipes")}>Back to My Recipes</Button>
-        </div>
+        <LoadingSpinner message="Loading recipe..." />
       </Layout>
     );
   }

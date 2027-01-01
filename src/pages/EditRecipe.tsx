@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import toast from "react-hot-toast";
 import api from "../api/axios";
@@ -7,30 +6,14 @@ import LoadingSpinner from "../components/common/LoadingSpinner";
 import Layout from "../components/layout/Layout";
 import PageHeading from "../components/layout/PageHeading";
 import RecipeForm, { type ImageChange } from "../components/recipe/RecipeForm";
-import type { Recipe, RecipeRequest } from "../types";
+import { useRecipe } from "../hooks/useRecipe";
+import type { RecipeRequest } from "../types";
 import { extractErrorMessage } from "../utils/errorHandler";
 
 export default function EditRecipe() {
-  const { id } = useParams<{ id: string }>();
+  const { id = "" } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const [recipe, setRecipe] = useState<Recipe | null>(null);
-
-  useEffect(() => {
-    const fetchRecipe = async () => {
-      try {
-        const response = await api.get<Recipe>(`/recipes/${id}`);
-        setRecipe(response.data);
-      } catch (error) {
-        console.error("Failed to fetch recipe:", error);
-        toast.error("Failed to load recipe");
-        navigate("/my-recipes");
-      }
-    };
-
-    if (id) {
-      fetchRecipe();
-    }
-  }, [id, navigate]);
+  const { recipe } = useRecipe(id);
 
   if (!recipe) {
     return (
