@@ -79,7 +79,7 @@ export default function MyRecipes() {
                   aria-pressed={sortBy === option.value}
                   className={`px-3 py-1.5 md:px-4 md:py-2 rounded-full text-xs md:text-sm font-bold border border-primary transition-colors ${
                     sortBy === option.value
-                      ? "bg-primary text-white"
+                      ? "bg-darkTeal text-light"
                       : "bg-primary/20 text-darkTeal hover:bg-primary/10"
                   }`}
                 >
@@ -91,23 +91,20 @@ export default function MyRecipes() {
 
           {/* Search Bar */}
           <div className="relative w-full md:w-64 lg:w-80">
-            <Search
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-darkTeal/80"
-              size={20}
-            />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-darkTeal" size={20} />
             <input
               type="text"
               placeholder="Search by title or ingredient..."
               value={searchTerm}
               onChange={(e) => handleSearchChange(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-primary rounded-full focus:outline-none focus:ring-2 focus:ring-primary bg-primary/20"
+              className="w-full pl-10 pr-4 py-2 border border-darkTeal rounded-full focus:outline-none focus:ring-2 focus:ring-darkTeal bg-primary/20"
             />
           </div>
         </div>
 
         {/* Results Count */}
         {!isLoading && (
-          <p className="text-darkTeal/60 mb-4">
+          <p className="text-darkTeal mb-4">
             {totalCount} recipe{totalCount !== 1 ? "s" : ""} found
             {totalPages > 1 && ` (Page ${currentPage} of ${totalPages})`}
           </p>
@@ -121,15 +118,15 @@ export default function MyRecipes() {
           <div className="text-center py-20">
             <div className="bg-light/50 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-6">
               {debouncedSearchTerm ? (
-                <Search size={48} className="text-primary" />
+                <Search size={48} className="text-darkTeal" />
               ) : (
-                <PlusCircle size={48} className="text-primary" />
+                <PlusCircle size={48} className="text-darkTeal" />
               )}
             </div>
             <h3 className="font-display text-2xl font-bold text-darkTeal mb-2">
               {debouncedSearchTerm ? "No Recipes Found" : "No Recipes Yet"}
             </h3>
-            <p className="text-darkTeal/60 mb-6 max-w-md mx-auto">
+            <p className="text-darkTeal mb-6 max-w-md mx-auto">
               {debouncedSearchTerm
                 ? `No recipes match "${debouncedSearchTerm}". Try a different search term.`
                 : "Start building your personal cookbook by adding your first recipe!"}

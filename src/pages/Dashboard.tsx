@@ -51,8 +51,8 @@ export default function Dashboard() {
                 <div className="w-full space-y-1">
                   {Object.entries(stats.recipesByCategory).map(([category, count]) => (
                     <div key={category} className="flex justify-between text-sm">
-                      <span className="text-darkTeal/80">{category}</span>
-                      <span className="font-bold text-darkTeal/80">{count}</span>
+                      <span className="text-darkTeal">{category}</span>
+                      <span className="font-bold text-darkTeal">{count}</span>
                     </div>
                   ))}
                 </div>
@@ -105,7 +105,7 @@ export default function Dashboard() {
           </>
         ) : (
           <div className="text-center py-12">
-            <p className="text-dark/60">No data available</p>
+            <p className="text-dark/80">No data available</p>
           </div>
         )}
       </div>

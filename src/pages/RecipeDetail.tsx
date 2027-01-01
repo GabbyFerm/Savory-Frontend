@@ -133,7 +133,7 @@ export default function RecipeDetail() {
           {/* Back Button */}
           <button
             onClick={() => navigate("/my-recipes")}
-            className="absolute top-4 left-4 bg-light/50 hover:bg-light/70 text-darkTeal px-4 py-2 rounded-lg flex items-center gap-2 transition-colors shadow-lg"
+            className="absolute top-4 left-4 bg-light/90 hover:bg-light text-darkTeal px-4 py-2 rounded-lg flex items-center gap-2 transition-colors shadow-lg"
           >
             <ArrowLeft size={20} />
             <span className="font-semibold">Back to Recipes</span>
@@ -147,7 +147,7 @@ export default function RecipeDetail() {
             <div className="bg-secondary rounded-full px-4 py-3 flex items-center justify-center gap-3">
               <Clock className="text-darkTeal" size={20} />
               <div className="text-center">
-                <p className="text-sm text-darkTeal/70">
+                <p className="text-sm text-darkTeal">
                   Prep Time: <span className="font-bold text-darkTeal">{recipe.prepTime} min</span>
                 </p>
               </div>
@@ -156,7 +156,7 @@ export default function RecipeDetail() {
             <div className="bg-secondary rounded-full px-4 py-3 flex items-center justify-center gap-3">
               <ChefHat className="text-darkTeal" size={20} />
               <div className="text-center">
-                <p className="text-sm text-darkTeal/70">
+                <p className="text-sm text-darkTeal">
                   Cook Time: <span className="font-bold text-darkTeal">{recipe.cookTime} min</span>
                 </p>
               </div>
@@ -165,7 +165,7 @@ export default function RecipeDetail() {
             <div className="bg-secondary rounded-full px-4 py-3 flex items-center justify-center gap-3">
               <Users className="text-darkTeal" size={20} />
               <div className="text-center">
-                <p className="text-sm text-darkTeal/70">
+                <p className="text-sm text-darkTeal">
                   Servings: <span className="font-bold text-darkTeal">{recipe.servings}</span>
                 </p>
               </div>
@@ -174,7 +174,7 @@ export default function RecipeDetail() {
             <div className="bg-secondary rounded-full px-4 py-3 flex items-center justify-center gap-3">
               <Utensils className="text-darkTeal" size={20} />
               <div className="text-center">
-                <p className="text-sm text-darkTeal/70">
+                <p className="text-sm text-darkTeal">
                   Total Time{" "}
                   <span className="font-bold text-darkTeal">
                     {recipe.prepTime + recipe.cookTime} min
@@ -219,7 +219,7 @@ export default function RecipeDetail() {
             {/* Right Column: Ingredients + Actions (1/3). Stays just below the header while you read */}
             <div className="md:col-span-1 md:self-start md:sticky md:top-[calc(var(--header-height)+1rem)]">
               {/* Ingredients Box */}
-              <div className="bg-primary rounded-lg p-6 border border-primary/20">
+              <div className="bg-darkTeal rounded-lg p-6">
                 <h2 className="font-display text-2xl font-bold text-light mb-4">Ingredients</h2>
                 {recipe.ingredients && recipe.ingredients.length > 0 ? (
                   <ul className="space-y-3">
@@ -236,7 +236,7 @@ export default function RecipeDetail() {
                               className="appearance-none h-5 w-5 border-2 border-light rounded checked:bg-secondary checked:border-secondary transition-colors cursor-pointer"
                               aria-label={`Toggle ${ingredient.ingredientName}`}
                             />
-                            <span className="group-has-[:checked]:line-through group-has-[:checked]:opacity-60 transition-all">
+                            <span className="group-has-[:checked]:line-through group-has-[:checked]:opacity-80 transition-all">
                               {qtyText ? <span className="font-semibold">{qtyText} </span> : null}
                               {ingredient.ingredientName}
                             </span>
@@ -246,7 +246,7 @@ export default function RecipeDetail() {
                     })}
                   </ul>
                 ) : (
-                  <p className="text-light/60 italic">No ingredients listed</p>
+                  <p className="text-light italic">No ingredients listed</p>
                 )}
               </div>
 

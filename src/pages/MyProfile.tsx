@@ -74,7 +74,7 @@ export default function MyProfile() {
             className="mb-4"
           />
           <h3 className="font-semibold text-darkTeal text-xl break-all">{user.userName}</h3>
-          <p className="text-darkTeal/70 break-all">{user.email}</p>
+          <p className="text-darkTeal break-all">{user.email}</p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-6">

@@ -89,7 +89,7 @@ export default function Navbar({ userName, avatarColor = "#FBD180", onLogout }: 
       {/* Mobile Menu Panel */}
       <div
         className={`
-          fixed right-5 top-[var(--header-height)] w-72 max-h-[calc(100dvh-var(--header-height))] overflow-y-auto bg-primary shadow-2xl rounded-lg 
+          fixed right-5 top-[var(--header-height)] w-72 max-h-[calc(100dvh-var(--header-height))] overflow-y-auto bg-darkTeal shadow-2xl rounded-lg 
           transform transition-all duration-300 ease-in-out z-50 md:hidden
           ${
             mobileOpen
@@ -162,7 +162,7 @@ export default function Navbar({ userName, avatarColor = "#FBD180", onLogout }: 
               onLogout();
               setMobileOpen(false);
             }}
-            className="flex items-center gap-3 px-4 py-3 rounded-lg text-light hover:bg-light/20 hover:text-red-500 transition-colors w-full"
+            className="flex items-center gap-3 px-4 py-3 rounded-lg text-light hover:bg-light/10 transition-colors w-full"
           >
             <LogOut size={20} />
             <span>Logout</span>
