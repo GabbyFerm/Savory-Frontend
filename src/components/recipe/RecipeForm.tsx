@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Plus, PlusCircle, Save } from "lucide-react";
 import toast from "react-hot-toast";
 import { useRecipeFormChoices } from "../../hooks/useRecipeFormChoices";
@@ -45,6 +45,7 @@ export default function RecipeForm({
   onSubmit,
   onCancel,
 }: RecipeFormProps) {
+  const imageFieldId = useId();
   const [values, setValues] = useState(() => getInitialValues(recipe));
   const [newImage, setNewImage] = useState<File | null>(null);
   const [removeSavedImage, setRemoveSavedImage] = useState(false);
@@ -90,8 +91,9 @@ export default function RecipeForm({
     <div className="container mx-auto px-4 py-8 max-w-4xl">
       <form onSubmit={handleSubmit} className="space-y-6">
         <div>
-          <FieldLabel text="Recipe Image" />
+          <FieldLabel text="Recipe Image" htmlFor={imageFieldId} />
           <ImageUpload
+            id={imageFieldId}
             currentImage={getImageUrl(recipe?.imagePath ?? null)}
             onImageSelect={setNewImage}
             onImageRemove={handleImageRemove}

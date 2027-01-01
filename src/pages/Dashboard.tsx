@@ -62,9 +62,9 @@ export default function Dashboard() {
             <div className="grid lg:grid-cols-3 gap-6 mb-8">
               {/* Recent Recipes */}
               <div className="lg:col-span-2 bg-light rounded-2xl p-4 sm:p-6 border border-primary">
-                <h3 className="font-display text-2xl font-bold text-darkTeal mb-4">
+                <h2 className="font-display text-2xl font-bold text-darkTeal mb-4">
                   Recent Recipes
-                </h3>
+                </h2>
                 {stats.recentRecipes && stats.recentRecipes.length > 0 ? (
                   <div className="space-y-3">
                     {stats.recentRecipes.map((recipe) => (
