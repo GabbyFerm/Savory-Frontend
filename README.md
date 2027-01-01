@@ -227,7 +227,10 @@ savory-frontend/
 │   │   │   ├── NewIngredientModal.tsx
 │   │   │   └── RenameIngredientModal.tsx
 │   │   └── recipe/     # The recipe card, and the form for creating and editing
+│   │       ├── AddIngredient.tsx      # Search, amount, unit and the Add button
 │   │       ├── IngredientRows.tsx
+│   │       ├── IngredientSearch.tsx   # The search field that can also create
+│   │       ├── QuantityInput.tsx
 │   │       ├── RecipeCard.tsx
 │   │       ├── RecipeForm.tsx
 │   │       └── recipeFormValues.ts
@@ -255,7 +258,8 @@ savory-frontend/
 │   ├── utils/          # Utility functions
 │   │   ├── avatarColors.ts
 │   │   ├── errorHandler.ts
-│   │   └── imageUrl.ts
+│   │   ├── imageUrl.ts
+│   │   └── units.ts              # The units to choose from
 │   ├── App.tsx           # Root component with routing
 │   ├── main.tsx          # Application entry point
 │   └── index.css         # Global styles + Tailwind
