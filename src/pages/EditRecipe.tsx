@@ -5,12 +5,14 @@ import { useAuth } from "../context/AuthContext";
 import Layout from "../components/layout/Layout";
 import PageHeading from "../components/layout/PageHeading";
 import Button from "../components/common/Button";
+import LoadingSpinner from "../components/common/LoadingSpinner";
 import Input from "../components/common/Input";
 import ImageUpload from "../components/common/ImageUpload";
 import api from "../api/axios";
 import toast from "react-hot-toast";
 import type { Category, Ingredient, Recipe } from "../types";
 import { extractErrorMessage } from "../utils/errorHandler";
+import { getImageUrl } from "../utils/imageUrl";
 
 interface RecipeIngredientForm {
   ingredientId: string;
@@ -20,7 +22,7 @@ interface RecipeIngredientForm {
 
 export default function EditRecipe() {
   const { id } = useParams<{ id: string }>();
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const navigate = useNavigate();
 
   // Form state
@@ -246,31 +248,14 @@ export default function EditRecipe() {
 
   if (isLoadingData) {
     return (
-      <Layout
-        isAuthenticated={true}
-        userName={user.userName}
-        avatarColor={user.avatarColor}
-        onLogout={logout}
-      >
-        <div className="container mx-auto px-4 py-20 text-center">
-          <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-primary mx-auto mb-4"></div>
-          <p className="text-darkTeal">Loading recipe...</p>
-        </div>
+      <Layout>
+        <LoadingSpinner message="Loading recipe..." />
       </Layout>
     );
   }
 
-  const currentImageUrl = currentImagePath
-    ? `${import.meta.env.VITE_API_URL?.replace("/api", "")}${currentImagePath}`
-    : null;
-
   return (
-    <Layout
-      isAuthenticated={true}
-      userName={user.userName}
-      avatarColor={user.avatarColor}
-      onLogout={logout}
-    >
+    <Layout>
       <PageHeading title="Edit Recipe" />
 
       <div className="container mx-auto px-4 py-8 max-w-4xl">
@@ -279,7 +264,7 @@ export default function EditRecipe() {
           <div>
             <label className="block text-darkTeal font-semibold mb-2">Recipe Image</label>
             <ImageUpload
-              currentImage={currentImageUrl}
+              currentImage={getImageUrl(currentImagePath)}
               onImageSelect={setSelectedImage}
               onImageRemove={() => {
                 setSelectedImage(null);

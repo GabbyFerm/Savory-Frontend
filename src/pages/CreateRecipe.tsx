@@ -5,6 +5,7 @@ import { useAuth } from "../context/AuthContext";
 import Layout from "../components/layout/Layout";
 import PageHeading from "../components/layout/PageHeading";
 import Button from "../components/common/Button";
+import LoadingSpinner from "../components/common/LoadingSpinner";
 import Input from "../components/common/Input";
 import ImageUpload from "../components/common/ImageUpload";
 import api from "../api/axios";
@@ -19,7 +20,7 @@ interface RecipeIngredientForm {
 }
 
 export default function CreateRecipe() {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const navigate = useNavigate();
 
   // Form state
@@ -223,27 +224,14 @@ export default function CreateRecipe() {
 
   if (isLoadingData) {
     return (
-      <Layout
-        isAuthenticated={true}
-        userName={user.userName}
-        avatarColor={user.avatarColor}
-        onLogout={logout}
-      >
-        <div className="container mx-auto px-4 py-20 text-center">
-          <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-primary mx-auto mb-4"></div>
-          <p className="text-darkTeal">Loading form...</p>
-        </div>
+      <Layout>
+        <LoadingSpinner message="Loading form..." />
       </Layout>
     );
   }
 
   return (
-    <Layout
-      isAuthenticated={true}
-      userName={user.userName}
-      avatarColor={user.avatarColor}
-      onLogout={logout}
-    >
+    <Layout>
       <PageHeading title="Create New Recipe" />
 
       <div className="container mx-auto px-4 py-8 max-w-4xl">

@@ -195,9 +195,12 @@ savory-frontend/
 │   │   │   └── RegisterModal.tsx
 │   │   ├── common/     # Shared UI components
 │   │   │   ├── Avatar.tsx
+│   │   │   ├── AvatarColorPicker.tsx
 │   │   │   ├── Button.tsx
 │   │   │   ├── ImageUpload.tsx
 │   │   │   ├── Input.tsx
+│   │   │   ├── LoadingSpinner.tsx
+│   │   │   ├── Modal.tsx
 │   │   │   ├── Navbar.tsx
 │   │   │   ├── Pagination.tsx
 │   │   │   └── ProtectedRoute.tsx
@@ -206,14 +209,11 @@ savory-frontend/
 │   │   ├── layout/     # Layout components
 │   │   │   ├── Footer.tsx
 │   │   │   ├── Header.tsx
-│   │   │   ├── HeroImage.tsx
 │   │   │   ├── Layout.tsx
 │   │   │   └── PageHeading.tsx
-│   │   ├── profile/     # User profile components
-│   │   │   ├── ChangePasswordModal.tsx
-│   │   │   └── EditProfileModal.tsx
-│   │   └── recipe/     # Recipe page components
-│   │       └── RecipeForm.tsx
+│   │   └── profile/     # User profile components
+│   │       ├── ChangePasswordModal.tsx
+│   │       └── EditProfileModal.tsx
 │   ├── context/        # React Context providers
 │   │   └── AuthContext.tsx
 │   ├── pages/          # Page components (routes)
@@ -226,7 +226,9 @@ savory-frontend/
 │   ├── types/          # TypeScript type definitions
 │   │   └── index.ts
 │   ├── utils/          # Utility functions
-│   │   └── errorHandler.ts
+│   │   ├── avatarColors.ts
+│   │   ├── errorHandler.ts
+│   │   └── imageUrl.ts
 │   ├── App.tsx           # Root component with routing
 │   ├── main.tsx          # Application entry point
 │   └── index.css         # Global styles + Tailwind

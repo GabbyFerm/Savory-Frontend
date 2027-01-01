@@ -1,29 +1,23 @@
 import type { ReactNode } from "react";
+import { useAuth } from "../../context/AuthContext";
 import Header from "./Header";
 import Footer from "./Footer";
 
 interface LayoutProps {
   children: ReactNode;
-  isAuthenticated: boolean;
-  userName?: string;
-  avatarColor?: string;
-  onLogout: () => void;
 }
 
-export default function Layout({
-  children,
-  isAuthenticated,
-  userName,
-  avatarColor,
-  onLogout,
-}: LayoutProps) {
+/** The header and footer around a page. It gets the user itself, so the pages don't have to */
+export default function Layout({ children }: LayoutProps) {
+  const { user, isAuthenticated, logout } = useAuth();
+
   return (
     <div className="min-h-screen flex flex-col bg-light">
       <Header
         isAuthenticated={isAuthenticated}
-        userName={userName}
-        avatarColor={avatarColor}
-        onLogout={onLogout}
+        userName={user?.userName}
+        avatarColor={user?.avatarColor}
+        onLogout={logout}
       />
 
       <main className="flex-grow">{children}</main>
