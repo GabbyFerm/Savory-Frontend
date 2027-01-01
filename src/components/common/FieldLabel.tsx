@@ -8,7 +8,7 @@ interface FieldLabelProps {
 export default function FieldLabel({ text, htmlFor, required = false }: FieldLabelProps) {
   return (
     <label htmlFor={htmlFor} className="block text-darkTeal font-semibold mb-2">
-      {text} {required && <span className="text-red-500">*</span>}
+      {text} {required && <span className="text-red-700">*</span>}
     </label>
   );
 }

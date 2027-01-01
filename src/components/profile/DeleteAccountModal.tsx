@@ -44,7 +44,7 @@ export default function DeleteAccountModal({ isOpen, onClose, onDelete }: Delete
 
   return (
     <Modal isOpen={isOpen} onClose={handleClose} title="Delete Account" isBusy={isDeleting}>
-      <p className="text-dark/60 mb-6">
+      <p className="text-dark/80 mb-6">
         This deletes your account, all your recipes with their images, and the ingredients you have
         added. This action cannot be undone.
       </p>

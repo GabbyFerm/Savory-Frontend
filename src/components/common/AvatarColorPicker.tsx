@@ -26,7 +26,7 @@ export default function AvatarColorPicker({
             aria-label={`Avatar color ${color}`}
             aria-pressed={selectedColor === color}
             className={`w-10 h-10 rounded-full transition-transform hover:scale-110 ${
-              selectedColor === color ? "ring-4 ring-primary ring-offset-2" : ""
+              selectedColor === color ? "ring-4 ring-darkTeal ring-offset-2" : ""
             }`}
             style={{ backgroundColor: color }}
           />

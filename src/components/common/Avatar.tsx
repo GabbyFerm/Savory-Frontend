@@ -1,3 +1,5 @@
+import { getInitialsColor } from "../../utils/avatarColors";
+
 interface AvatarProps {
   userName: string;
   avatarColor: string;
@@ -41,10 +43,9 @@ export default function Avatar({
         rounded-full 
         flex items-center justify-center 
         font-bold 
-        text-white
         ${className}
       `}
-      style={{ backgroundColor: avatarColor }}
+      style={{ backgroundColor: avatarColor, color: getInitialsColor(avatarColor) }}
       title={userName}
     >
       {initials}

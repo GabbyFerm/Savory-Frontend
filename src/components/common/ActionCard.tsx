@@ -30,7 +30,7 @@ export default function ActionCard({
       </span>
       <span>
         <span className="block font-semibold text-darkTeal">{title}</span>
-        <span className="block text-sm text-darkTeal/70">{description}</span>
+        <span className="block text-sm text-darkTeal">{description}</span>
       </span>
     </button>
   );

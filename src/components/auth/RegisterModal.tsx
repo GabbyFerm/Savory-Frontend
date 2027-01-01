@@ -184,7 +184,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchToLogin }: Regi
 
       {/* Switch to Login */}
       <div className="mt-6 text-center">
-        <p className="text-sm text-dark/70">
+        <p className="text-sm text-dark/80">
           Already have an account?{" "}
           <button
             onClick={() => {
@@ -192,7 +192,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchToLogin }: Regi
               onSwitchToLogin();
             }}
             disabled={isLoading}
-            className="text-primary hover:text-primary/80 font-bold transition disabled:opacity-50"
+            className="text-darkTeal underline hover:no-underline font-bold transition disabled:opacity-50"
           >
             Login
           </button>

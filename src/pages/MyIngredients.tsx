@@ -55,7 +55,7 @@ export default function MyIngredients() {
 
     if (ingredients.length === 0) {
       return (
-        <p className="text-darkTeal/60 text-center py-12 border-2 border-dashed border-primary/30 rounded-lg">
+        <p className="text-darkTeal text-center py-12 border-2 border-dashed border-primary/30 rounded-lg">
           You haven't made any ingredients yet.
         </p>
       );
@@ -71,7 +71,7 @@ export default function MyIngredients() {
             {/* min-w-0 and break-words keep a long name inside its box */}
             <div className="min-w-0">
               <p className="font-semibold text-darkTeal break-words">{ingredient.name}</p>
-              <p className="text-sm text-darkTeal/70">{ingredient.unit}</p>
+              <p className="text-sm text-darkTeal">{ingredient.unit}</p>
             </div>
 
             <div className="flex flex-shrink-0">
@@ -87,7 +87,7 @@ export default function MyIngredients() {
                 type="button"
                 onClick={() => setIngredientToDelete(ingredient)}
                 aria-label={`Delete ${ingredient.name}`}
-                className="p-2 text-red-500 hover:bg-red-50 rounded-lg transition-colors"
+                className="p-2 text-red-700 hover:bg-red-50 rounded-lg transition-colors"
               >
                 <Trash2 size={18} />
               </button>
@@ -104,7 +104,7 @@ export default function MyIngredients() {
 
       <div className="container mx-auto px-4 py-8 max-w-6xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-          <p className="text-darkTeal/80">
+          <p className="text-darkTeal">
             These are the ingredients you have made. Only you can see them.
           </p>
           <Button

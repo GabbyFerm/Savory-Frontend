@@ -40,7 +40,7 @@ export default function RecentRecipeLink({ recipe }: RecentRecipeLinkProps) {
             {recipe.categoryName} • {recipe.cookTime} min cook time
           </p>
         </div>
-        <p className="text-sm text-darkTeal/60 flex-shrink-0">
+        <p className="text-sm text-darkTeal flex-shrink-0">
           {new Date(recipe.createdAt).toLocaleDateString()}
         </p>
       </div>

@@ -96,7 +96,7 @@ export default function LoginModal({ isOpen, onClose, onSwitchToRegister }: Logi
 
       {/* Switch to Register */}
       <div className="mt-6 text-center">
-        <p className="text-sm text-dark/70">
+        <p className="text-sm text-dark/80">
           Don't have an account?{" "}
           <button
             onClick={() => {
@@ -104,7 +104,7 @@ export default function LoginModal({ isOpen, onClose, onSwitchToRegister }: Logi
               onSwitchToRegister();
             }}
             disabled={isLoading}
-            className="text-primary hover:text-primary/80 font-bold transition disabled:opacity-50"
+            className="text-darkTeal underline hover:no-underline font-bold transition disabled:opacity-50"
           >
             Sign up
           </button>

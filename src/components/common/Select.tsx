@@ -16,7 +16,7 @@ export default function Select({ label, placeholder, options, ...props }: Select
       {label && <FieldLabel text={label} htmlFor={id} required={props.required} />}
       <select
         id={id}
-        className="w-full px-4 py-3 border border-primary rounded-lg focus:outline-none focus:ring-2 focus:ring-primary bg-white"
+        className="w-full px-4 py-3 border border-darkTeal rounded-lg focus:outline-none focus:ring-2 focus:ring-darkTeal bg-white"
         {...props}
       >
         <option value="">{placeholder}</option>

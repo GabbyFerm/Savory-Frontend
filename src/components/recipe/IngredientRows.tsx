@@ -24,7 +24,7 @@ export default function IngredientRows({
 
   if (rows.length === 0) {
     return (
-      <p className="text-darkTeal/60 text-center py-8 border-2 border-dashed border-primary/30 rounded-lg">
+      <p className="text-darkTeal text-center py-8 border-2 border-dashed border-primary/30 rounded-lg">
         No ingredients added yet. Click "Add to Recipe" to get started!
       </p>
     );
@@ -64,12 +64,12 @@ export default function IngredientRows({
                 step="0.1"
                 required={!isOptional}
                 disabled={disabled}
-                className={`w-full px-4 py-3 border border-primary rounded-lg focus:outline-none focus:ring-2 focus:ring-primary ${
+                className={`w-full px-4 py-3 border border-darkTeal rounded-lg focus:outline-none focus:ring-2 focus:ring-darkTeal ${
                   isOptional ? "bg-gray-50" : ""
                 }`}
               />
               {isOptional && (
-                <span className="absolute -bottom-5 left-0 text-xs text-darkTeal/60 italic whitespace-nowrap">
+                <span className="absolute -bottom-5 left-0 text-xs text-darkTeal italic whitespace-nowrap">
                   (optional)
                 </span>
               )}
@@ -80,7 +80,7 @@ export default function IngredientRows({
               onClick={() => removeRow(row.rowId)}
               disabled={disabled}
               aria-label="Remove ingredient"
-              className="p-3 text-red-500 hover:bg-red-50 rounded-lg transition-colors"
+              className="p-3 text-red-700 hover:bg-red-50 rounded-lg transition-colors"
             >
               <Trash2 size={20} />
             </button>

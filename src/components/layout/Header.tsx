@@ -12,7 +12,7 @@ export default function Header({ isAuthenticated, userName, avatarColor, onLogou
   const navigate = useNavigate();
 
   return (
-    <header className="sticky top-0 z-30 h-[var(--header-height)] bg-primary text-light w-full border-b border-light/50">
+    <header className="sticky top-0 z-30 h-[var(--header-height)] bg-darkTeal text-light w-full border-b border-light/30">
       <div className="container mx-auto px-4 h-full">
         <div className="flex items-center justify-between gap-4 h-full">
           {/* Logo */}
