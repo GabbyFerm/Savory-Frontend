@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import Input from "../common/Input";
 import Button from "../common/Button";
 import AvatarColorPicker from "../common/AvatarColorPicker";
@@ -22,6 +23,7 @@ export default function EditProfileModal({
   currentAvatarColor,
   onSave,
 }: EditProfileModalProps) {
+  const { t } = useTranslation();
   const [userName, setUserName] = useState(currentUserName);
   const [email, setEmail] = useState(currentEmail);
   const [avatarColor, setAvatarColor] = useState(currentAvatarColor);
@@ -38,13 +40,13 @@ export default function EditProfileModal({
     if (!userName || userName.length < 3) {
       setErrors((prev) => ({
         ...prev,
-        userName: "Username must be at least 3 characters",
+        userName: t("auth.register.userNameTooShort"),
       }));
       hasError = true;
     }
 
     if (!email) {
-      setErrors((prev) => ({ ...prev, email: "Email is required" }));
+      setErrors((prev) => ({ ...prev, email: t("auth.emailRequired") }));
       hasError = true;
     }
 
@@ -72,19 +74,28 @@ export default function EditProfileModal({
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={handleClose} title="Update profile" isBusy={isLoading}>
+    <Modal
+      isOpen={isOpen}
+      onClose={handleClose}
+      title={t("myProfile.update.title")}
+      isBusy={isLoading}
+    >
       {/* Avatar Preview */}
       <div className="flex justify-center mb-6">
-        <Avatar userName={userName || "User"} avatarColor={avatarColor} size="xl" />
+        <Avatar
+          userName={userName || t("myProfile.update.unknownUser")}
+          avatarColor={avatarColor}
+          size="xl"
+        />
       </div>
 
       {/* Form */}
       <form onSubmit={handleSubmit} className="space-y-4">
         <Input
           type="text"
-          label="Username"
+          label={t("auth.register.userName")}
           autoComplete="username"
-          placeholder="Your username"
+          placeholder={t("myProfile.update.userNamePlaceholder")}
           value={userName}
           onChange={(e) => setUserName(e.target.value)}
           error={errors.userName}
@@ -93,9 +104,9 @@ export default function EditProfileModal({
 
         <Input
           type="email"
-          label="Email"
+          label={t("auth.email")}
           autoComplete="email"
-          placeholder="your@email.com"
+          placeholder={t("auth.emailPlaceholder")}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           error={errors.email}
@@ -103,7 +114,7 @@ export default function EditProfileModal({
         />
 
         <AvatarColorPicker
-          label="Color"
+          label={t("myProfile.update.color")}
           selectedColor={avatarColor}
           onSelect={setAvatarColor}
           disabled={isLoading}
@@ -117,10 +128,10 @@ export default function EditProfileModal({
             disabled={isLoading}
             fullWidth
           >
-            Cancel
+            {t("common.cancel")}
           </Button>
           <Button type="submit" disabled={isLoading} fullWidth>
-            {isLoading ? "Saving..." : "Save changes"}
+            {isLoading ? t("common.saving") : t("myProfile.update.submit")}
           </Button>
         </div>
       </form>

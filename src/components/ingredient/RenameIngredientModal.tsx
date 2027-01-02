@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
 import api from "../../api/axios";
 import type { Ingredient } from "../../types";
@@ -19,6 +20,7 @@ export default function RenameIngredientModal({
   onClose,
   onRenamed,
 }: RenameIngredientModalProps) {
+  const { t } = useTranslation();
   const [name, setName] = useState(ingredient.name);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -27,19 +29,19 @@ export default function RenameIngredientModal({
 
     const newName = name.trim();
     if (!newName) {
-      toast.error("Please enter a name");
+      toast.error(t("myIngredients.nameMissing"));
       return;
     }
 
     setIsSaving(true);
     try {
       await api.patch(`/ingredients/${ingredient.id}`, { name: newName });
-      toast.success(`Ingredient renamed to "${newName}"`);
+      toast.success(t("myIngredients.renamed", { name: newName }));
       onRenamed();
       onClose();
     } catch (error: unknown) {
       console.error("Failed to rename ingredient:", error);
-      toast.error(extractErrorMessage(error, "Failed to rename ingredient"));
+      toast.error(extractErrorMessage(error, t("myIngredients.renameFailed")));
     } finally {
       setIsSaving(false);
     }
@@ -49,15 +51,15 @@ export default function RenameIngredientModal({
     <Modal
       isOpen
       onClose={onClose}
-      title="Rename ingredient"
-      subtitle="The new name will show in all your recipes that use it."
+      title={t("myIngredients.renameTitle")}
+      subtitle={t("myIngredients.renameText")}
       isBusy={isSaving}
     >
       <form onSubmit={handleSubmit}>
         <div className="mb-6">
           <Input
             type="text"
-            aria-label="Ingredient name"
+            aria-label={t("myIngredients.ingredientName")}
             value={name}
             onChange={(e) => setName(e.target.value)}
             maxLength={100}
@@ -68,10 +70,10 @@ export default function RenameIngredientModal({
 
         <div className="flex gap-3">
           <Button type="button" variant="outline" onClick={onClose} disabled={isSaving} fullWidth>
-            Cancel
+            {t("common.cancel")}
           </Button>
           <Button type="submit" disabled={isSaving} fullWidth>
-            {isSaving ? "Saving..." : "Save"}
+            {isSaving ? t("common.saving") : t("common.save")}
           </Button>
         </div>
       </form>

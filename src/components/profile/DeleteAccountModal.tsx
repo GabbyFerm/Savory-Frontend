@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import Button from "../common/Button";
 import Input from "../common/Input";
 import Modal from "../common/Modal";
@@ -12,6 +13,7 @@ interface DeleteAccountModalProps {
 
 /** Asks for the password before the account is deleted for good */
 export default function DeleteAccountModal({ isOpen, onClose, onDelete }: DeleteAccountModalProps) {
+  const { t } = useTranslation();
   const [password, setPassword] = useState("");
   const [passwordError, setPasswordError] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
@@ -26,7 +28,7 @@ export default function DeleteAccountModal({ isOpen, onClose, onDelete }: Delete
     e.preventDefault();
 
     if (!password) {
-      setPasswordError("Password is required");
+      setPasswordError(t("auth.passwordRequired"));
       return;
     }
 
@@ -43,18 +45,20 @@ export default function DeleteAccountModal({ isOpen, onClose, onDelete }: Delete
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={handleClose} title="Delete account" isBusy={isDeleting}>
-      <p className="text-muted mb-6">
-        This deletes your account, all your recipes with their images, and the ingredients you have
-        added. This action cannot be undone.
-      </p>
+    <Modal
+      isOpen={isOpen}
+      onClose={handleClose}
+      title={t("myProfile.deleteAccount.title")}
+      isBusy={isDeleting}
+    >
+      <p className="text-muted mb-6">{t("myProfile.deleteAccount.warning")}</p>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <Input
           type="password"
-          label="Password"
+          label={t("auth.password")}
           autoComplete="current-password"
-          placeholder="Enter your password"
+          placeholder={t("auth.login.passwordPlaceholder")}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           error={passwordError}
@@ -69,10 +73,10 @@ export default function DeleteAccountModal({ isOpen, onClose, onDelete }: Delete
             disabled={isDeleting}
             fullWidth
           >
-            Cancel
+            {t("common.cancel")}
           </Button>
           <Button type="submit" variant="danger" disabled={isDeleting} fullWidth>
-            {isDeleting ? "Deleting..." : "Delete account"}
+            {isDeleting ? t("common.deleting") : t("myProfile.deleteAccount.title")}
           </Button>
         </div>
       </form>
