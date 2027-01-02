@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Home, PlusCircle, BookOpen, LogOut, Menu, X } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import Avatar from "./Avatar";
+import LanguageButton from "./LanguageButton";
 
 interface NavbarProps {
   userName?: string;
@@ -10,6 +12,7 @@ interface NavbarProps {
 }
 
 export default function Navbar({ userName, avatarColor = "#FBD180", onLogout }: NavbarProps) {
+  const { t } = useTranslation();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -50,6 +53,9 @@ export default function Navbar({ userName, avatarColor = "#FBD180", onLogout }: 
       isActive ? "bg-light/10 text-secondary font-semibold" : "text-light hover:bg-light/10"
     }`;
 
+  const mobileButtonClass =
+    "flex items-center gap-3 px-4 py-3 rounded-lg text-light hover:bg-light/10 transition-colors w-full";
+
   // A ring around the user circle shows that it can be clicked
   const avatarLinkClass = "rounded-full ring-light hover:ring-2 focus-visible:ring-2 transition";
 
@@ -59,17 +65,17 @@ export default function Navbar({ userName, avatarColor = "#FBD180", onLogout }: 
       <nav className="hidden md:flex items-center gap-5 lg:gap-8">
         <NavLink to="/dashboard" className={navLinkClass}>
           <Home size={18} aria-hidden="true" />
-          Dashboard
+          {t("menu.dashboard")}
         </NavLink>
 
         <NavLink to="/create-recipe" className={navLinkClass}>
           <PlusCircle size={18} aria-hidden="true" />
-          New recipe
+          {t("menu.newRecipe")}
         </NavLink>
 
         <NavLink to="/my-recipes" className={navLinkClass}>
           <BookOpen size={18} aria-hidden="true" />
-          My recipes
+          {t("menu.myRecipes")}
         </NavLink>
 
         <button
@@ -77,13 +83,19 @@ export default function Navbar({ userName, avatarColor = "#FBD180", onLogout }: 
           className={`${navItemClass} border-transparent hover:border-light/50`}
         >
           <LogOut size={18} aria-hidden="true" />
-          Log out
+          {t("menu.logOut")}
         </button>
+
+        {/* Only the icon is shown on small computers and tablets, where the menu has little room */}
+        <LanguageButton
+          className={`${navItemClass} border-transparent hover:border-light/50`}
+          textClassName="sr-only lg:not-sr-only"
+        />
 
         {userName && (
           <Link to="/my-profile" className={avatarLinkClass}>
             <Avatar userName={userName} avatarColor={avatarColor} size="md" />
-            <span className="sr-only">My profile</span>
+            <span className="sr-only">{t("menu.myProfile")}</span>
           </Link>
         )}
       </nav>
@@ -94,14 +106,14 @@ export default function Navbar({ userName, avatarColor = "#FBD180", onLogout }: 
         {userName && (
           <Link to="/my-profile" className={avatarLinkClass}>
             <Avatar userName={userName} avatarColor={avatarColor} size="sm" />
-            <span className="sr-only">My profile</span>
+            <span className="sr-only">{t("menu.myProfile")}</span>
           </Link>
         )}
 
         {/* Hamburger Menu Button */}
         <button
           ref={menuButtonRef}
-          aria-label="Menu"
+          aria-label={t("menu.menu")}
           aria-expanded={mobileOpen}
           aria-controls="mobile-menu"
           onClick={() => setMobileOpen(!mobileOpen)}
@@ -134,7 +146,7 @@ export default function Navbar({ userName, avatarColor = "#FBD180", onLogout }: 
             <button
               onClick={closeMenu}
               className="p-2 rounded-lg text-light hover:bg-light/10 transition-colors"
-              aria-label="Close menu"
+              aria-label={t("menu.closeMenu")}
             >
               <X size={20} />
             </button>
@@ -150,7 +162,7 @@ export default function Navbar({ userName, avatarColor = "#FBD180", onLogout }: 
               <Avatar userName={userName} avatarColor={avatarColor} size="lg" />
               <div>
                 <div className="text-light font-semibold">{userName}</div>
-                <div className="text-light text-xs">My profile</div>
+                <div className="text-light text-xs">{t("menu.myProfile")}</div>
               </div>
             </Link>
           )}
@@ -162,7 +174,7 @@ export default function Navbar({ userName, avatarColor = "#FBD180", onLogout }: 
             onClick={() => setMobileOpen(false)}
           >
             <Home size={20} />
-            <span>Dashboard</span>
+            <span>{t("menu.dashboard")}</span>
           </NavLink>
 
           <NavLink
@@ -171,7 +183,7 @@ export default function Navbar({ userName, avatarColor = "#FBD180", onLogout }: 
             onClick={() => setMobileOpen(false)}
           >
             <PlusCircle size={20} />
-            <span>New recipe</span>
+            <span>{t("menu.newRecipe")}</span>
           </NavLink>
 
           <NavLink
@@ -180,11 +192,13 @@ export default function Navbar({ userName, avatarColor = "#FBD180", onLogout }: 
             onClick={() => setMobileOpen(false)}
           >
             <BookOpen size={20} />
-            <span>My recipes</span>
+            <span>{t("menu.myRecipes")}</span>
           </NavLink>
 
           {/* Divider */}
           <div className="border-t border-light/20 my-2"></div>
+
+          <LanguageButton className={mobileButtonClass} iconSize={20} />
 
           {/* Logout Button */}
           <button
@@ -192,10 +206,10 @@ export default function Navbar({ userName, avatarColor = "#FBD180", onLogout }: 
               onLogout();
               setMobileOpen(false);
             }}
-            className="flex items-center gap-3 px-4 py-3 rounded-lg text-light hover:bg-light/10 transition-colors w-full"
+            className={mobileButtonClass}
           >
             <LogOut size={20} />
-            <span>Log out</span>
+            <span>{t("menu.logOut")}</span>
           </button>
         </div>
       </nav>

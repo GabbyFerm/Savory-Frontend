@@ -1,4 +1,5 @@
 import { type InputHTMLAttributes, forwardRef, useId, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Eye, EyeOff } from "lucide-react";
 import FieldLabel from "./FieldLabel";
 import { FIELD_CLASS } from "./fieldClass";
@@ -10,6 +11,8 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 
 const Input = forwardRef<HTMLInputElement, InputProps>(
   ({ label, error, className = "", type, id, ...props }, ref) => {
+    const { t } = useTranslation();
+
     // The label and the error message need the field's id, so that a screen reader reads them with the field
     const generatedId = useId();
     const inputId = id ?? generatedId;
@@ -42,7 +45,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              aria-label={showPassword ? "Hide password" : "Show password"}
+              aria-label={showPassword ? t("auth.hidePassword") : t("auth.showPassword")}
               className="absolute right-1 top-1/2 -translate-y-1/2 p-2 rounded text-muted hover:text-ink transition"
             >
               {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}

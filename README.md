@@ -47,6 +47,10 @@ Savory Frontend is a modern React application that provides an intuitive interfa
 - **React Context API** - Global state management
 - **Axios** - HTTP client with interceptors
 
+### Languages
+
+- **i18next** and **react-i18next** - English and Swedish texts, in `src/i18n/locales`. TypeScript reports a text that is missing in one of the languages
+
 ### Code Quality
 
 - **ESLint** - Code linting
@@ -250,6 +254,11 @@ savory-frontend/
 │   │   ├── useRecipe.ts
 │   │   ├── useRecipeFormChoices.ts
 │   │   └── useRecipes.ts
+│   ├── i18n/           # Languages
+│   │   ├── index.ts              # Setup, and the function that switches language
+│   │   └── locales/              # One file with all texts for each language
+│   │       ├── en.ts
+│   │       └── sv.ts
 │   ├── pages/          # Page components (routes)
 │   │   ├── Landing.tsx
 │   │   ├── Dashboard.tsx

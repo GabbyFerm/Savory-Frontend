@@ -1,5 +1,6 @@
 import type { AxiosInstance, InternalAxiosRequestConfig } from "axios";
 import toast from "react-hot-toast";
+import i18n from "../i18n";
 
 // Normal requests are much faster than this
 const SLOW_REQUEST_MS = 4000;
@@ -10,7 +11,7 @@ const timers = new Map<InternalAxiosRequestConfig, number>();
 
 const showNotice = () => {
   // The same id is used every time, so several slow requests only show one message
-  toast.loading("Savory is waking up after a quiet period. This can take up to a minute.", {
+  toast.loading(i18n.t("api.wakingUp"), {
     id: TOAST_ID,
   });
 };

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "../../context/AuthContext";
 import Input from "../common/Input";
 import Button from "../common/Button";
@@ -13,6 +14,7 @@ interface RegisterModalProps {
 }
 
 export default function RegisterModal({ isOpen, onClose, onSwitchToLogin }: RegisterModalProps) {
+  const { t } = useTranslation();
   const { register } = useAuth();
   const [formData, setFormData] = useState({
     userName: "",
@@ -46,20 +48,20 @@ export default function RegisterModal({ isOpen, onClose, onSwitchToLogin }: Regi
     if (!formData.userName || formData.userName.length < 3) {
       setErrors((prev) => ({
         ...prev,
-        userName: "Username must be at least 3 characters",
+        userName: t("auth.register.userNameTooShort"),
       }));
       hasError = true;
     }
 
     if (!formData.email) {
-      setErrors((prev) => ({ ...prev, email: "Email is required" }));
+      setErrors((prev) => ({ ...prev, email: t("auth.emailRequired") }));
       hasError = true;
     }
 
     if (!formData.password || formData.password.length < 6) {
       setErrors((prev) => ({
         ...prev,
-        password: "Password must be at least 6 characters",
+        password: t("auth.register.passwordTooShort"),
       }));
       hasError = true;
     }
@@ -67,7 +69,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchToLogin }: Regi
     if (formData.password !== formData.confirmPassword) {
       setErrors((prev) => ({
         ...prev,
-        confirmPassword: "Passwords do not match",
+        confirmPassword: t("auth.register.passwordsDiffer"),
       }));
       hasError = true;
     }
@@ -124,17 +126,17 @@ export default function RegisterModal({ isOpen, onClose, onSwitchToLogin }: Regi
     <Modal
       isOpen={isOpen}
       onClose={handleClose}
-      title="Join Savory"
-      subtitle="Create your account and start cooking"
+      title={t("auth.register.title")}
+      subtitle={t("auth.register.subtitle")}
       isBusy={isLoading}
     >
       {/* Form */}
       <form onSubmit={handleSubmit} className="space-y-4">
         <Input
           type="text"
-          label="Username"
+          label={t("auth.register.userName")}
           autoComplete="username"
-          placeholder="Choose a username"
+          placeholder={t("auth.register.userNamePlaceholder")}
           value={formData.userName}
           onChange={(e) => setFormData({ ...formData, userName: e.target.value })}
           error={errors.userName}
@@ -143,9 +145,9 @@ export default function RegisterModal({ isOpen, onClose, onSwitchToLogin }: Regi
 
         <Input
           type="email"
-          label="Email"
+          label={t("auth.email")}
           autoComplete="email"
-          placeholder="your@email.com"
+          placeholder={t("auth.emailPlaceholder")}
           value={formData.email}
           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
           error={errors.email}
@@ -154,9 +156,9 @@ export default function RegisterModal({ isOpen, onClose, onSwitchToLogin }: Regi
 
         <Input
           type="password"
-          label="Password"
+          label={t("auth.password")}
           autoComplete="new-password"
-          placeholder="Min. 6 characters"
+          placeholder={t("auth.register.passwordPlaceholder")}
           value={formData.password}
           onChange={(e) => setFormData({ ...formData, password: e.target.value })}
           error={errors.password}
@@ -165,9 +167,9 @@ export default function RegisterModal({ isOpen, onClose, onSwitchToLogin }: Regi
 
         <Input
           type="password"
-          label="Repeat password"
+          label={t("auth.register.repeatPassword")}
           autoComplete="new-password"
-          placeholder="Re-enter your password"
+          placeholder={t("auth.register.repeatPasswordPlaceholder")}
           value={formData.confirmPassword}
           onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
           error={errors.confirmPassword}
@@ -175,21 +177,21 @@ export default function RegisterModal({ isOpen, onClose, onSwitchToLogin }: Regi
         />
 
         <AvatarColorPicker
-          label="Choose your color"
+          label={t("auth.register.chooseColor")}
           selectedColor={formData.avatarColor}
           onSelect={(color) => setFormData({ ...formData, avatarColor: color })}
           disabled={isLoading}
         />
 
         <Button type="submit" fullWidth disabled={isLoading}>
-          {isLoading ? "Creating account..." : "Sign up"}
+          {isLoading ? t("auth.register.busy") : t("auth.signUp")}
         </Button>
       </form>
 
       {/* Switch to Login */}
       <div className="mt-6 text-center">
         <p className="text-sm text-muted">
-          Already have an account?{" "}
+          {t("auth.register.hasAccount")}{" "}
           <button
             onClick={() => {
               onClose();
@@ -198,7 +200,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchToLogin }: Regi
             disabled={isLoading}
             className="text-darkTeal underline hover:no-underline font-bold transition disabled:opacity-50"
           >
-            Log in
+            {t("auth.logIn")}
           </button>
         </p>
       </div>

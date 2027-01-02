@@ -1,5 +1,6 @@
 import axios from "axios";
 import toast from "react-hot-toast";
+import i18n from "../i18n";
 import type { AuthResponse } from "../types";
 import { showNoticeForSlowRequests } from "./slowRequestNotice";
 
@@ -25,6 +26,11 @@ let failedQueue: Array<{
   resolve: (value: string | null) => void;
   reject: (error: unknown) => void;
 }> = [];
+
+/** Removes only the login from this browser, so that the chosen language is kept */
+const removeLogin = () => {
+  ["token", "refreshToken", "user"].forEach((key) => localStorage.removeItem(key));
+};
 
 const processQueue = (error: unknown, token: string | null = null) => {
   failedQueue.forEach((prom) => {
@@ -82,7 +88,7 @@ api.interceptors.response.use(
       if (!refreshToken || !accessToken) {
         // No refresh token, logout
         isRefreshing = false;
-        localStorage.clear();
+        removeLogin();
         window.location.href = "/";
         return Promise.reject(error);
       }
@@ -116,8 +122,8 @@ api.interceptors.response.use(
         processQueue(refreshError, null);
         isRefreshing = false;
 
-        localStorage.clear();
-        toast.error("Your session has expired. Please login again.");
+        removeLogin();
+        toast.error(i18n.t("auth.sessionExpired"));
 
         setTimeout(() => {
           window.location.href = "/";

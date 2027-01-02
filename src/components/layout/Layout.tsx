@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "../../context/AuthContext";
 import Header from "./Header";
 import Footer from "./Footer";
@@ -9,6 +10,7 @@ interface LayoutProps {
 
 /** The header and footer around a page. It gets the user itself, so the pages don't have to */
 export default function Layout({ children }: LayoutProps) {
+  const { t } = useTranslation();
   const { user, isAuthenticated, logout } = useAuth();
 
   return (
@@ -18,7 +20,7 @@ export default function Layout({ children }: LayoutProps) {
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-secondary focus:text-ink focus:font-semibold focus:px-4 focus:py-2 focus:rounded-lg"
       >
-        Skip to content
+        {t("layout.skipToContent")}
       </a>
 
       <Header
