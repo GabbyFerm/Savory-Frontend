@@ -17,9 +17,18 @@ export const AVATAR_COLORS = [
 export const getRandomAvatarColor = () =>
   AVATAR_COLORS[Math.floor(Math.random() * AVATAR_COLORS.length)].value;
 
-/** The only avatar color that is so dark that white initials are easier to read on it */
-const DARK_AVATAR_COLOR = "#6C5CE7";
+/** How bright a color is, from 0 (black) to 1 (white). This is the formula from WCAG */
+const getLuminance = (hexColor: string) => {
+  const [red, green, blue] = [1, 3, 5].map((start) => {
+    const channel = parseInt(hexColor.slice(start, start + 2), 16) / 255;
+    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+};
 
-/** The color for the initials, chosen so that they are easy to read on the avatar color */
+/** Above this brightness, black text has better contrast than white text */
+const BLACK_TEXT_LIMIT = 0.179;
+
+/** Black or white initials, whichever is easier to read on the avatar color */
 export const getInitialsColor = (avatarColor: string) =>
-  avatarColor.toUpperCase() === DARK_AVATAR_COLOR ? "#FFFFFF" : "#1E1E2E";
+  getLuminance(avatarColor) > BLACK_TEXT_LIMIT ? "#000000" : "#FFFFFF";
