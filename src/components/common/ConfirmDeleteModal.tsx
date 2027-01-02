@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import Button from "./Button";
 import Modal from "./Modal";
 
@@ -20,17 +21,16 @@ export default function ConfirmDeleteModal({
   onConfirm,
   onClose,
 }: ConfirmDeleteModalProps) {
+  const { t } = useTranslation();
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={title} isBusy={isDeleting}>
-      <p className="text-muted mb-6">
-        Are you sure you want to delete "{itemName}"? This action cannot be undone.
-      </p>
+      <p className="text-muted mb-6">{t("common.confirmDelete", { name: itemName })}</p>
       <div className="flex gap-3">
         <Button variant="outline" onClick={onClose} disabled={isDeleting} fullWidth>
-          Cancel
+          {t("common.cancel")}
         </Button>
         <Button variant="danger" onClick={onConfirm} disabled={isDeleting} fullWidth>
-          {isDeleting ? "Deleting..." : "Delete"}
+          {isDeleting ? t("common.deleting") : t("common.delete")}
         </Button>
       </div>
     </Modal>

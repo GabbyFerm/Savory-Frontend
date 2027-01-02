@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import type { Recipe } from "../../types";
 import { formatMinutes } from "../../utils/formatMinutes";
 import RecipeImage from "./RecipeImage";
@@ -9,12 +10,13 @@ interface RecipeCardProps {
 
 /** One recipe in the list on My Recipes. Opens the recipe when you click it */
 export default function RecipeCard({ recipe }: RecipeCardProps) {
+  const { t } = useTranslation();
   const totalTime = recipe.prepTime + recipe.cookTime;
 
   // A time of 0 means that the user didn't fill it in, so it is left out
   const facts = [
     totalTime > 0 && formatMinutes(totalTime),
-    recipe.servings > 0 && `serves ${recipe.servings}`,
+    recipe.servings > 0 && t("myRecipes.serves", { count: recipe.servings }),
   ].filter(Boolean);
 
   return (
