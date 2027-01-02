@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Plus } from "lucide-react";
 import { createIngredient } from "../../api/ingredients";
 import type { Ingredient } from "../../types";
@@ -31,6 +32,7 @@ export default function AddIngredient({
   onPickedChange,
   disabled,
 }: AddIngredientProps) {
+  const { t } = useTranslation();
   const searchId = useId();
   const errorId = useId();
   const searchRef = useRef<HTMLInputElement>(null);
@@ -88,7 +90,7 @@ export default function AddIngredient({
         ingredientId = newIngredient.id;
       } catch (createError: unknown) {
         console.error("Failed to create ingredient:", createError);
-        setError(extractErrorMessage(createError, "Failed to create ingredient"));
+        setError(extractErrorMessage(createError, t("recipeIngredients.createFailed")));
         return;
       } finally {
         setIsSaving(false);
@@ -96,7 +98,7 @@ export default function AddIngredient({
     }
 
     onAdd({ ingredientId, name: picked.name, quantity, unit });
-    setStatusMessage(`${picked.name} added`);
+    setStatusMessage(t("recipeIngredients.added", { name: picked.name }));
     setAddedCount((count) => count + 1);
     handlePick(null);
   };
@@ -106,7 +108,7 @@ export default function AddIngredient({
 
   return (
     <div>
-      <FieldLabel text="Ingredients" htmlFor={searchId} required />
+      <FieldLabel text={t("recipe.ingredients")} htmlFor={searchId} required />
 
       {/* One line on larger screens. On phones the search field gets a line of its own */}
       <div className="grid grid-cols-[1fr_1fr_auto] sm:grid-cols-[1fr_7rem_8.5rem_auto] gap-2 sm:gap-3">
@@ -123,7 +125,7 @@ export default function AddIngredient({
         </div>
         <QuantityInput
           ref={quantityRef}
-          aria-label="Amount"
+          aria-label={t("recipeIngredients.amount")}
           value={quantity}
           unit={unit}
           onChange={setQuantity}
@@ -132,8 +134,8 @@ export default function AddIngredient({
           {...errorProps}
         />
         <Select
-          aria-label="Unit"
-          placeholder="Unit"
+          aria-label={t("recipeIngredients.unit")}
+          placeholder={t("recipeIngredients.unit")}
           options={SHORT_UNITS}
           value={unit}
           onChange={(e) => setUnit(e.target.value)}
@@ -148,7 +150,7 @@ export default function AddIngredient({
           className="flex items-center gap-2 !px-4"
         >
           <Plus size={18} />
-          Add
+          {t("recipeIngredients.add")}
         </Button>
       </div>
 

@@ -1,4 +1,5 @@
 import { useNavigate, useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
 import api from "../api/axios";
 import { uploadRecipeImage } from "../api/recipeImages";
@@ -11,6 +12,7 @@ import type { RecipeRequest } from "../types";
 import { extractErrorMessage } from "../utils/errorHandler";
 
 export default function EditRecipe() {
+  const { t } = useTranslation();
   const { id = "" } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { recipe } = useRecipe(id);
@@ -18,7 +20,7 @@ export default function EditRecipe() {
   if (!recipe) {
     return (
       <Layout>
-        <LoadingSpinner message="Loading recipe..." />
+        <LoadingSpinner message={t("recipe.loading")} />
       </Layout>
     );
   }
@@ -36,21 +38,21 @@ export default function EditRecipe() {
         await api.delete(`/recipes/${recipe.id}/image`);
       }
 
-      toast.success("Recipe updated successfully!");
+      toast.success(t("recipeForm.saved"));
       navigate(`/recipe/${recipe.id}`);
     } catch (error: unknown) {
       console.error("Failed to update recipe:", error);
-      toast.error(extractErrorMessage(error, "Failed to update recipe"));
+      toast.error(extractErrorMessage(error, t("recipeForm.saveFailed")));
     }
   };
 
   return (
     <Layout>
-      <PageHeading title="Edit recipe" />
+      <PageHeading title={t("recipeForm.editTitle")} />
       <RecipeForm
         recipe={recipe}
-        submitLabel="Save changes"
-        submittingLabel="Updating..."
+        submitLabel={t("recipeForm.save")}
+        submittingLabel={t("recipeForm.saving")}
         onSubmit={handleSubmit}
         onCancel={() => navigate(`/recipe/${recipe.id}`)}
       />

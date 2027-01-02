@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Check } from "lucide-react";
 import type { RecipeIngredient } from "../../types";
 import { formatAmount } from "../../utils/formatAmount";
@@ -10,7 +11,8 @@ interface IngredientListProps {
 /** The ingredients of a recipe, with the amounts in one column and the names in another.
     The boxes are only for ticking off while you cook, so they are not saved */
 export default function IngredientList({ ingredients }: IngredientListProps) {
-  if (ingredients.length === 0) return <p className="text-muted">No ingredients listed</p>;
+  const { t } = useTranslation();
+  if (ingredients.length === 0) return <p className="text-muted">{t("recipe.noIngredients")}</p>;
 
   return (
     <ul>

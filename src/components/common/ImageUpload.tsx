@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Upload, X } from "lucide-react";
 
 interface ImageUploadProps {
@@ -19,6 +20,7 @@ export default function ImageUpload({
   maxSizeMB = 5,
   disabled = false,
 }: ImageUploadProps) {
+  const { t } = useTranslation();
   const [preview, setPreview] = useState<string | null>(currentImage || null);
   const [error, setError] = useState<string>("");
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -36,13 +38,13 @@ export default function ImageUpload({
 
     // Validate file type
     if (!allowedTypes.includes(file.type)) {
-      setError("Please select a valid image file (JPG, PNG, or WebP)");
+      setError(t("imageUpload.wrongType"));
       return;
     }
 
     // Validate file size
     if (file.size > maxSizeBytes) {
-      setError(`File size must be less than ${maxSizeMB}MB`);
+      setError(t("imageUpload.tooLarge", { maxSize: maxSizeMB }));
       return;
     }
 
@@ -86,12 +88,16 @@ export default function ImageUpload({
       {preview ? (
         /* Image Preview */
         <div className="relative w-full h-64 lg:h-72 rounded-lg overflow-hidden peer-focus-visible:ring-4 peer-focus-visible:ring-darkTeal">
-          <img src={preview} alt="Recipe preview" className="w-full h-full object-cover" />
+          <img
+            src={preview}
+            alt={t("imageUpload.preview")}
+            className="w-full h-full object-cover"
+          />
           {!disabled && (
             <button
               type="button"
               onClick={handleRemove}
-              aria-label="Remove image"
+              aria-label={t("imageUpload.remove")}
               className="absolute top-2 right-2 bg-red-600 hover:bg-red-700 text-white p-2 rounded-full transition-colors shadow-lg"
             >
               <X size={20} />
@@ -109,8 +115,10 @@ export default function ImageUpload({
           }`}
         >
           <Upload size={26} aria-hidden="true" className="text-darkTeal mb-3" />
-          <span className="font-medium">Choose a photo</span>
-          <span className="text-muted text-sm mt-1">JPG, PNG or WebP (max {maxSizeMB}MB)</span>
+          <span className="font-medium">{t("imageUpload.choose")}</span>
+          <span className="text-muted text-sm mt-1">
+            {t("imageUpload.allowedFiles", { maxSize: maxSizeMB })}
+          </span>
         </label>
       )}
 

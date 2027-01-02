@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   Combobox,
   ComboboxButton,
@@ -57,6 +58,7 @@ export default function IngredientSearch({
   onPick,
   disabled,
 }: IngredientSearchProps) {
+  const { t } = useTranslation();
   const [query, setQuery] = useState("");
 
   const newName = query.trim();
@@ -78,13 +80,13 @@ export default function IngredientSearch({
           id={id}
           displayValue={(ingredient: PickedIngredient | null) => ingredient?.name ?? ""}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search, or type a new one"
+          placeholder={t("recipeIngredients.searchPlaceholder")}
           maxLength={100}
           autoComplete="off"
           className={`${FIELD_CLASS} pr-12`}
         />
         <ComboboxButton
-          aria-label="Show all ingredients"
+          aria-label={t("recipeIngredients.showAll")}
           className="absolute right-1 top-1/2 -translate-y-1/2 p-2 text-darkTeal"
         >
           <ChevronDown size={20} />
@@ -105,7 +107,9 @@ export default function IngredientSearch({
                 className={OPTION_CLASS}
               >
                 <span className="min-w-0 break-words">{name}</span>
-                <span className="flex-shrink-0">{isUsed ? "already added" : unit}</span>
+                <span className="flex-shrink-0">
+                  {isUsed ? t("recipeIngredients.alreadyAdded") : unit}
+                </span>
               </ComboboxOption>
             );
           })}
@@ -118,7 +122,7 @@ export default function IngredientSearch({
             >
               <span className="flex items-center gap-2 min-w-0 break-words">
                 <Plus size={16} className="flex-shrink-0" />
-                Create "{newName}"
+                {t("recipeIngredients.create", { name: newName })}
               </span>
             </ComboboxOption>
           )}

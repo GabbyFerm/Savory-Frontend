@@ -2,6 +2,7 @@ import { createContext, useContext, useState, useEffect, type ReactNode } from "
 import { useNavigate } from "react-router-dom";
 import api from "../api/axios";
 import toast from "react-hot-toast";
+import i18n from "../i18n";
 import type { User, AuthResponse, LoginRequest, RegisterRequest } from "../types";
 import { extractErrorMessage } from "../utils/errorHandler";
 
@@ -57,7 +58,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         // Token removed - logout
         if (user) {
           setUser(null);
-          toast.success("You have been logged out");
+          toast.success(i18n.t("auth.sessionEnded"));
           navigate("/");
         }
       }
@@ -68,7 +69,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (e.key === "token" && !e.newValue) {
         // Token was removed in another tab
         setUser(null);
-        toast.success("You have been logged out in another tab");
+        toast.success(i18n.t("auth.loggedOutInOtherTab"));
         navigate("/");
       }
     };
@@ -109,10 +110,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       localStorage.setItem("user", JSON.stringify(userData));
       setUser(userData);
 
-      toast.success(`Welcome back, ${userData.userName}!`);
+      toast.success(i18n.t("auth.login.success", { userName: userData.userName }));
       navigate("/dashboard");
     } catch (error: unknown) {
-      const message = extractErrorMessage(error, "Login failed. Please try again.");
+      const message = extractErrorMessage(error, i18n.t("auth.login.failed"));
       toast.error(message);
       throw error;
     }
@@ -130,10 +131,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       localStorage.setItem("user", JSON.stringify(newUser));
       setUser(newUser);
 
-      toast.success(`Welcome to Savory, ${newUser.userName}!`);
+      toast.success(i18n.t("auth.register.success", { userName: newUser.userName }));
       navigate("/dashboard");
     } catch (error: unknown) {
-      const message = extractErrorMessage(error, "Registration failed. Please try again.");
+      const message = extractErrorMessage(error, i18n.t("auth.register.failed"));
       toast.error(message);
       throw error;
     }
@@ -162,7 +163,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     clearLogin();
-    toast.success("Logged out successfully");
+    toast.success(i18n.t("auth.loggedOut"));
   };
 
   // Deletes the account and everything in it. The password confirms that it really is the user
@@ -170,13 +171,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       await api.post("/profile/deletion", { password });
     } catch (error: unknown) {
-      toast.error(extractErrorMessage(error, "Failed to delete account"));
+      toast.error(extractErrorMessage(error, i18n.t("auth.deleteAccountFailed")));
       throw error;
     }
 
     // No request to /auth/logout here, because the tokens were deleted together with the account
     clearLogin();
-    toast.success("Your account has been deleted");
+    toast.success(i18n.t("auth.accountDeleted"));
   };
 
   return (

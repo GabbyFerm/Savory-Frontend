@@ -1,4 +1,5 @@
 import type { InputHTMLAttributes } from "react";
+import { useTranslation } from "react-i18next";
 import { hasNoQuantity } from "../../utils/units";
 import { FIELD_CLASS } from "../common/fieldClass";
 
@@ -22,6 +23,7 @@ export default function QuantityInput({
   disabled,
   ...props
 }: QuantityInputProps) {
+  const { t } = useTranslation();
   const isTurnedOff = hasNoQuantity(unit);
 
   // Enter would otherwise save the whole recipe
@@ -38,7 +40,7 @@ export default function QuantityInput({
       min="0"
       step="any"
       value={isTurnedOff ? "" : value}
-      placeholder={isTurnedOff ? "–" : "Amount"}
+      placeholder={isTurnedOff ? "–" : t("recipeIngredients.amount")}
       onChange={(e) => onChange(e.target.value)}
       onKeyDown={handleKeyDown}
       disabled={disabled || isTurnedOff}

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
+import { useTranslation } from "react-i18next";
 import { X } from "lucide-react";
 
 interface ModalProps {
@@ -21,6 +22,8 @@ export default function Modal({
   isBusy = false,
   children,
 }: ModalProps) {
+  const { t } = useTranslation();
+
   // Dialog also calls this for the Escape key and for clicks outside the panel
   const handleClose = () => {
     if (!isBusy) onClose();
@@ -38,7 +41,7 @@ export default function Modal({
             type="button"
             onClick={handleClose}
             disabled={isBusy}
-            aria-label="Close"
+            aria-label={t("common.close")}
             className="absolute top-5 right-5 p-2 text-muted hover:text-ink transition disabled:opacity-50"
           >
             <X size={24} />

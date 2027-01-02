@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { Search } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useDebouncedValue } from "../hooks/useDebouncedValue";
 import { useRecipes, type RecipeSortBy } from "../hooks/useRecipes";
+import type { TextKey } from "../i18n";
 import Layout from "../components/layout/Layout";
 import PageHeading from "../components/layout/PageHeading";
 import Button from "../components/common/Button";
@@ -11,14 +13,15 @@ import LoadingSpinner from "../components/common/LoadingSpinner";
 import Pagination from "../components/common/Pagination";
 import RecipeCard from "../components/recipe/RecipeCard";
 
-const SORT_OPTIONS: { value: RecipeSortBy; label: string }[] = [
-  { value: "createddate", label: "Newest" },
-  { value: "title", label: "Title" },
-  { value: "categoryname", label: "Category" },
-  { value: "cooktime", label: "Cook time" },
+const SORT_OPTIONS: { value: RecipeSortBy; labelKey: TextKey }[] = [
+  { value: "createddate", labelKey: "myRecipes.sort.newest" },
+  { value: "title", labelKey: "myRecipes.sort.title" },
+  { value: "categoryname", labelKey: "myRecipes.sort.category" },
+  { value: "cooktime", labelKey: "myRecipes.sort.cookTime" },
 ];
 
 export default function MyRecipes() {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState("");
@@ -54,14 +57,14 @@ export default function MyRecipes() {
   return (
     <Layout>
       <PageHeading
-        title="My recipes"
+        title={t("menu.myRecipes")}
         subtitle={
           // Always on the page, so that a screen reader says the new number after a search
           <p role="status" className="min-h-6">
             {!isLoading && (
               <>
-                {totalCount} {totalCount === 1 ? "recipe" : "recipes"}
-                {totalPages > 1 && `, page ${currentPage} of ${totalPages}`}
+                {t("myRecipes.count", { count: totalCount })}
+                {totalPages > 1 && `, ${t("myRecipes.pageOf", { page: currentPage, totalPages })}`}
               </>
             )}
           </p>
@@ -76,8 +79,8 @@ export default function MyRecipes() {
             />
             <input
               type="search"
-              aria-label="Search by title or ingredient"
-              placeholder="Search title or ingredient"
+              aria-label={t("myRecipes.searchLabel")}
+              placeholder={t("myRecipes.searchPlaceholder")}
               value={searchTerm}
               onChange={(e) => handleSearchChange(e.target.value)}
               className="w-full pl-9 pr-2 py-2.5 bg-transparent border-b-[1.5px] border-control focus:outline-none focus:border-darkTeal focus:shadow-[0_1.5px_0_0] focus:shadow-darkTeal"
@@ -86,7 +89,7 @@ export default function MyRecipes() {
 
           <div className="flex items-center gap-1">
             <label htmlFor="sort-by" className="text-muted">
-              Sort by
+              {t("myRecipes.sortBy")}
             </label>
             <select
               id="sort-by"
@@ -96,33 +99,35 @@ export default function MyRecipes() {
             >
               {SORT_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>
-                  {option.label}
+                  {t(option.labelKey)}
                 </option>
               ))}
             </select>
           </div>
 
-          <Button onClick={() => navigate("/create-recipe")}>New recipe</Button>
+          <Button onClick={() => navigate("/create-recipe")}>{t("menu.newRecipe")}</Button>
         </div>
       </PageHeading>
 
       <div className="page-width pt-8 pb-16">
         {/* Loading State */}
         {isLoading ? (
-          <LoadingSpinner message="Loading your recipes..." />
+          <LoadingSpinner message={t("myRecipes.loading")} />
         ) : recipes.length === 0 ? (
           /* Empty State */
           <div className="text-center py-16">
             <h2 className="font-display text-3xl font-bold mb-3">
-              {debouncedSearchTerm ? "No recipes found" : "No recipes yet"}
+              {debouncedSearchTerm ? t("myRecipes.noMatch") : t("myRecipes.empty")}
             </h2>
             <p className="text-muted mb-6 max-w-md mx-auto">
               {debouncedSearchTerm
-                ? `No recipes match "${debouncedSearchTerm}". Try a different search term.`
-                : "Start building your personal cookbook by adding your first recipe!"}
+                ? t("myRecipes.noMatchText", { searchTerm: debouncedSearchTerm })
+                : t("myRecipes.emptyText")}
             </p>
             {!debouncedSearchTerm && (
-              <Button onClick={() => navigate("/create-recipe")}>Create your first recipe</Button>
+              <Button onClick={() => navigate("/create-recipe")}>
+                {t("myRecipes.createFirst")}
+              </Button>
             )}
           </div>
         ) : (

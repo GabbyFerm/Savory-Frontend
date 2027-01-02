@@ -15,11 +15,13 @@
   "dependencies": {
     "@headlessui/react": "^2.2.9",
     "axios": "^1.13.2",
+    "i18next": "^27.2.17",
     "lucide-react": "^0.555.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-hook-form": "^7.67.0",
     "react-hot-toast": "^2.6.0",
+    "react-i18next": "^18.0.6",
     "react-router-dom": "^7.9.6"
   },
   "devDependencies": {

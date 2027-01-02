@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface PaginationProps {
@@ -13,6 +14,7 @@ export default function Pagination({
   onPageChange,
   isLoading = false,
 }: PaginationProps) {
+  const { t } = useTranslation();
   if (totalPages <= 1) return null;
 
   const getPageNumbers = () => {
@@ -52,13 +54,16 @@ export default function Pagination({
   };
 
   return (
-    <nav aria-label="Pages" className="flex items-center justify-center gap-2 pt-14">
+    <nav
+      aria-label={t("pagination.pages")}
+      className="flex items-center justify-center gap-2 pt-14"
+    >
       {/* Previous Button */}
       <button
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1 || isLoading}
         className="p-2 rounded-lg text-darkTeal hover:bg-darkTeal/10 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-        aria-label="Previous page"
+        aria-label={t("pagination.previous")}
       >
         <ChevronLeft size={20} />
       </button>
@@ -68,7 +73,7 @@ export default function Pagination({
         typeof page === "number" ? (
           <button
             key={index}
-            aria-label={`Page ${page}`}
+            aria-label={t("pagination.page", { page })}
             aria-current={currentPage === page ? "page" : undefined}
             onClick={() => onPageChange(page)}
             disabled={isLoading}
@@ -93,7 +98,7 @@ export default function Pagination({
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages || isLoading}
         className="p-2 rounded-lg text-darkTeal hover:bg-darkTeal/10 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-        aria-label="Next page"
+        aria-label={t("pagination.next")}
       >
         <ChevronRight size={20} />
       </button>

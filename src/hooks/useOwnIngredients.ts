@@ -5,7 +5,7 @@ import { useApiGet } from "./useApiGet";
 export function useOwnIngredients() {
   const { data, isLoading, hasFailed, reload } = useApiGet<Ingredient[]>(
     "/ingredients?onlyOwn=true",
-    "Failed to load your ingredients"
+    "myIngredients.loadFailed"
   );
 
   return { ingredients: data ?? [], isLoading, hasFailed, reload };

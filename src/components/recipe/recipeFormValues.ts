@@ -1,3 +1,4 @@
+import i18n from "../../i18n";
 import type { Recipe, RecipeRequest } from "../../types";
 import { hasNoQuantity, isQuantityOptional } from "../../utils/units";
 
@@ -46,10 +47,10 @@ export const findRowError = ({
   quantity,
   unit,
 }: Pick<IngredientRow, "name" | "quantity" | "unit">): string | null => {
-  if (!unit) return `Please choose a unit for ${name}`;
-  if (Number(quantity) < 0) return "The amount cannot be negative";
+  if (!unit) return i18n.t("recipeIngredients.unitMissing", { name });
+  if (Number(quantity) < 0) return i18n.t("recipeIngredients.amountNegative");
   if (!isQuantityOptional(unit) && Number(quantity) === 0) {
-    return `Please enter an amount for ${name}`;
+    return i18n.t("recipeIngredients.amountMissing", { name });
   }
 
   return null;
@@ -57,9 +58,9 @@ export const findRowError = ({
 
 /** Returns a message about the first thing that is wrong, or null if the form can be saved */
 export const findFormError = (values: RecipeFormValues): string | null => {
-  if (!values.title.trim()) return "Please enter a recipe title";
-  if (!values.categoryId) return "Please select a category";
-  if (values.ingredientRows.length === 0) return "Please add at least one ingredient";
+  if (!values.title.trim()) return i18n.t("recipeForm.titleMissing");
+  if (!values.categoryId) return i18n.t("recipeForm.categoryMissing");
+  if (values.ingredientRows.length === 0) return i18n.t("recipeForm.ingredientsMissing");
 
   for (const row of values.ingredientRows) {
     const rowError = findRowError(row);

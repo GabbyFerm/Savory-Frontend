@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Trash2 } from "lucide-react";
 import { SHORT_UNITS } from "../../utils/units";
 import Select from "../common/Select";
@@ -12,6 +13,7 @@ interface IngredientRowsProps {
 
 /** The ingredients that are in the recipe, where the amount and unit can be changed */
 export default function IngredientRows({ rows, onChange, disabled }: IngredientRowsProps) {
+  const { t } = useTranslation();
   const updateRow = (ingredientId: string, changes: Partial<IngredientRow>) =>
     onChange(rows.map((row) => (row.ingredientId === ingredientId ? { ...row, ...changes } : row)));
 
@@ -19,7 +21,7 @@ export default function IngredientRows({ rows, onChange, disabled }: IngredientR
     onChange(rows.filter((row) => row.ingredientId !== ingredientId));
 
   if (rows.length === 0) {
-    return <p className="text-muted">No ingredients yet. Search for the first one above.</p>;
+    return <p className="text-muted">{t("recipeIngredients.empty")}</p>;
   }
 
   return (
@@ -32,15 +34,15 @@ export default function IngredientRows({ rows, onChange, disabled }: IngredientR
           {/* On phones the name gets a line of its own, above the fields */}
           <span className="col-span-3 sm:col-span-1 min-w-0 break-words font-medium">{name}</span>
           <QuantityInput
-            aria-label={`Amount of ${name}`}
+            aria-label={t("recipeIngredients.amountOf", { name })}
             value={quantity}
             unit={unit}
             onChange={(newQuantity) => updateRow(ingredientId, { quantity: newQuantity })}
             disabled={disabled}
           />
           <Select
-            aria-label={`Unit of ${name}`}
-            placeholder="Unit"
+            aria-label={t("recipeIngredients.unitOf", { name })}
+            placeholder={t("recipeIngredients.unit")}
             options={SHORT_UNITS}
             value={unit}
             onChange={(e) => updateRow(ingredientId, { unit: e.target.value })}
@@ -50,7 +52,7 @@ export default function IngredientRows({ rows, onChange, disabled }: IngredientR
             type="button"
             onClick={() => removeRow(ingredientId)}
             disabled={disabled}
-            aria-label={`Remove ${name}`}
+            aria-label={t("recipeIngredients.remove", { name })}
             className="p-3 text-red-700 hover:bg-red-50 rounded-lg transition-colors"
           >
             <Trash2 size={20} />

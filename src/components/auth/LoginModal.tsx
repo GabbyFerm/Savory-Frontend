@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "../../context/AuthContext";
 import Input from "../common/Input";
 import Button from "../common/Button";
@@ -11,6 +12,7 @@ interface LoginModalProps {
 }
 
 export default function LoginModal({ isOpen, onClose, onSwitchToRegister }: LoginModalProps) {
+  const { t } = useTranslation();
   const { login } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -25,11 +27,11 @@ export default function LoginModal({ isOpen, onClose, onSwitchToRegister }: Logi
 
     // Simple validation
     if (!email) {
-      setErrors((prev) => ({ ...prev, email: "Email is required" }));
+      setErrors((prev) => ({ ...prev, email: t("auth.emailRequired") }));
       return;
     }
     if (!password) {
-      setErrors((prev) => ({ ...prev, password: "Password is required" }));
+      setErrors((prev) => ({ ...prev, password: t("auth.passwordRequired") }));
       return;
     }
 
@@ -63,17 +65,17 @@ export default function LoginModal({ isOpen, onClose, onSwitchToRegister }: Logi
     <Modal
       isOpen={isOpen}
       onClose={handleClose}
-      title="Welcome back"
-      subtitle="Log in to see your recipes"
+      title={t("auth.login.title")}
+      subtitle={t("auth.login.subtitle")}
       isBusy={isLoading}
     >
       {/* Form */}
       <form onSubmit={handleSubmit} className="space-y-4">
         <Input
           type="email"
-          label="Email"
+          label={t("auth.email")}
           autoComplete="email"
-          placeholder="your@email.com"
+          placeholder={t("auth.emailPlaceholder")}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           error={errors.email}
@@ -82,9 +84,9 @@ export default function LoginModal({ isOpen, onClose, onSwitchToRegister }: Logi
 
         <Input
           type="password"
-          label="Password"
+          label={t("auth.password")}
           autoComplete="current-password"
-          placeholder="Enter your password"
+          placeholder={t("auth.login.passwordPlaceholder")}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           error={errors.password}
@@ -92,14 +94,14 @@ export default function LoginModal({ isOpen, onClose, onSwitchToRegister }: Logi
         />
 
         <Button type="submit" fullWidth disabled={isLoading}>
-          {isLoading ? "Logging in..." : "Log in"}
+          {isLoading ? t("auth.login.busy") : t("auth.logIn")}
         </Button>
       </form>
 
       {/* Switch to Register */}
       <div className="mt-6 text-center">
         <p className="text-sm text-muted">
-          Don't have an account?{" "}
+          {t("auth.login.noAccount")}{" "}
           <button
             onClick={() => {
               onClose();
@@ -108,7 +110,7 @@ export default function LoginModal({ isOpen, onClose, onSwitchToRegister }: Logi
             disabled={isLoading}
             className="text-darkTeal underline hover:no-underline font-bold transition disabled:opacity-50"
           >
-            Sign up
+            {t("auth.signUp")}
           </button>
         </p>
       </div>
