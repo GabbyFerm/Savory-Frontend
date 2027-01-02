@@ -5,6 +5,7 @@ import { ArrowLeft, Edit, Trash2 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { useRecipe } from "../hooks/useRecipe";
+import { translateCategory } from "../i18n/names";
 import Layout from "../components/layout/Layout";
 import Button from "../components/common/Button";
 import LoadingSpinner from "../components/common/LoadingSpinner";
@@ -82,7 +83,9 @@ export default function RecipeDetail() {
           />
 
           <div className="min-w-0">
-            <p className="text-[0.9375rem] font-semibold text-darkTeal">{recipe.categoryName}</p>
+            <p className="text-[0.9375rem] font-semibold text-darkTeal">
+              {translateCategory(recipe.categoryName)}
+            </p>
             <h1 className="font-display text-4xl md:text-5xl font-bold leading-[1.1] mt-2 break-words">
               {recipe.title}
             </h1>

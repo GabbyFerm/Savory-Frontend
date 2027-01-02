@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { translateCategory } from "../../i18n/names";
 import type { Recipe } from "../../types";
 import RecipeImage from "../recipe/RecipeImage";
 
@@ -14,7 +15,9 @@ export default function FeaturedRecipe({ recipe }: FeaturedRecipeProps) {
       className="group block rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-darkTeal"
     >
       <RecipeImage imagePath={recipe.imagePath} className="w-full h-60 md:h-80" />
-      <p className="text-[0.9375rem] font-medium text-darkTeal mt-4">{recipe.categoryName}</p>
+      <p className="text-[0.9375rem] font-medium text-darkTeal mt-4">
+        {translateCategory(recipe.categoryName)}
+      </p>
       <h3 className="font-display text-3xl font-bold leading-tight mt-1 break-words group-hover:underline decoration-2 underline-offset-4">
         {recipe.title}
       </h3>

@@ -4,6 +4,7 @@ import type { TFunction } from "i18next";
 import { Carrot, User } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useDashboardStats } from "../hooks/useDashboardStats";
+import { translateCategory } from "../i18n/names";
 import { formatMinutes } from "../utils/formatMinutes";
 import Layout from "../components/layout/Layout";
 import PageHeading from "../components/layout/PageHeading";
@@ -75,7 +76,7 @@ export default function Dashboard() {
               <dl>
                 {categories.map(([category, count]) => (
                   <div key={category} className="flex justify-between py-2.5 border-b border-line">
-                    <dt>{category}</dt>
+                    <dt>{translateCategory(category)}</dt>
                     <dd className="font-medium text-darkTeal">{count}</dd>
                   </div>
                 ))}

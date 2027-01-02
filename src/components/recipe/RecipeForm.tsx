@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Save } from "lucide-react";
 import toast from "react-hot-toast";
 import { useRecipeFormChoices } from "../../hooks/useRecipeFormChoices";
+import { translateCategory, translateIngredient } from "../../i18n/names";
 import type { Ingredient, Recipe, RecipeRequest } from "../../types";
 import { getImageUrl } from "../../utils/imageUrl";
 import Button from "../common/Button";
@@ -75,7 +76,9 @@ export default function RecipeForm({
     e.preventDefault();
 
     const formError = unfinishedIngredient
-      ? t("recipeForm.ingredientUnfinished", { name: unfinishedIngredient })
+      ? t("recipeForm.ingredientUnfinished", {
+          name: translateIngredient(unfinishedIngredient),
+        })
       : findFormError(values);
     if (formError) {
       toast.error(formError);
@@ -121,7 +124,10 @@ export default function RecipeForm({
           <Select
             label={t("recipeForm.category")}
             placeholder={t("recipeForm.categoryPlaceholder")}
-            options={categories.map(({ id, name }) => ({ value: id, label: name }))}
+            options={categories.map(({ id, name }) => ({
+              value: id,
+              label: translateCategory(name),
+            }))}
             value={values.categoryId}
             onChange={(e) => updateValues({ categoryId: e.target.value })}
             required
