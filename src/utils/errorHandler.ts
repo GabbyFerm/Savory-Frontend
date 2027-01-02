@@ -1,4 +1,5 @@
 import axios from "axios";
+import i18n from "../i18n";
 
 /** Returns the value if it is a string with text in it, otherwise undefined */
 function getText(value: unknown): string | undefined {
@@ -26,7 +27,7 @@ function getFirstValidationMessage(data: Record<string, unknown>): string | unde
  */
 export function extractErrorMessage(
   error: unknown,
-  defaultMessage: string = "An error occurred"
+  defaultMessage: string = i18n.t("api.unknownError")
 ): string {
   if (axios.isAxiosError(error)) {
     const data: unknown = error.response?.data;
@@ -44,9 +45,10 @@ export function extractErrorMessage(
 
     // The API answered, but without a message that helps the user
     if (error.response) return defaultMessage;
+
+    return i18n.t("api.noConnection");
   }
 
-  // For example "Network Error" when the API can't be reached
   if (error instanceof Error) return getText(error.message) ?? defaultMessage;
 
   return getText(error) ?? defaultMessage;

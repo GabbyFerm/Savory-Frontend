@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { useTranslation } from "react-i18next";
 import { AVATAR_COLORS } from "../../utils/avatarColors";
 
 interface AvatarColorPickerProps {
@@ -14,6 +15,7 @@ export default function AvatarColorPicker({
   onSelect,
   disabled = false,
 }: AvatarColorPickerProps) {
+  const { t } = useTranslation();
   const labelId = useId();
 
   return (
@@ -28,7 +30,7 @@ export default function AvatarColorPicker({
             type="button"
             onClick={() => onSelect(value)}
             disabled={disabled}
-            aria-label={name}
+            aria-label={t(`avatarColors.${name}`)}
             aria-pressed={selectedColor === value}
             className={`w-10 h-10 rounded-full transition-transform hover:scale-110 ${
               selectedColor === value ? "ring-4 ring-darkTeal ring-offset-2" : ""
