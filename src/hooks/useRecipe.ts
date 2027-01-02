@@ -8,7 +8,7 @@ export function useRecipe(id: string) {
   const navigate = useNavigate();
   const { data: recipe, hasFailed } = useApiGet<Recipe>(
     `/recipes/${encodeURIComponent(id)}`,
-    "Failed to load recipe"
+    "recipe.loadFailed"
   );
 
   useEffect(() => {

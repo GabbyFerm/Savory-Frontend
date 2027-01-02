@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Save } from "lucide-react";
 import toast from "react-hot-toast";
 import { useRecipeFormChoices } from "../../hooks/useRecipeFormChoices";
@@ -44,6 +45,7 @@ export default function RecipeForm({
   onSubmit,
   onCancel,
 }: RecipeFormProps) {
+  const { t } = useTranslation();
   const imageFieldId = useId();
   const [values, setValues] = useState(() => getInitialValues(recipe));
   const [newImage, setNewImage] = useState<File | null>(null);
@@ -73,7 +75,7 @@ export default function RecipeForm({
     e.preventDefault();
 
     const formError = unfinishedIngredient
-      ? `Please finish adding ${unfinishedIngredient}, or clear the search field`
+      ? t("recipeForm.ingredientUnfinished", { name: unfinishedIngredient })
       : findFormError(values);
     if (formError) {
       toast.error(formError);
@@ -88,14 +90,14 @@ export default function RecipeForm({
     }
   };
 
-  if (isLoading) return <LoadingSpinner message="Loading form..." />;
+  if (isLoading) return <LoadingSpinner message={t("recipeForm.loading")} />;
 
   return (
     <form onSubmit={handleSubmit} className="page-width pt-6 pb-16">
       {/* The photo is to the right on computers, like on the recipe page, and first on phones */}
       <div className="grid lg:grid-cols-[1fr_22rem] gap-6 lg:gap-14">
         <div className="lg:order-last">
-          <FieldLabel text="Photo" htmlFor={imageFieldId} />
+          <FieldLabel text={t("recipeForm.photo")} htmlFor={imageFieldId} />
           <ImageUpload
             id={imageFieldId}
             currentImage={getImageUrl(recipe?.imagePath ?? null)}
@@ -107,18 +109,18 @@ export default function RecipeForm({
 
         <div className="min-w-0 space-y-6">
           <Input
-            label="Title"
+            label={t("recipeForm.title")}
             type="text"
             value={values.title}
             onChange={(e) => updateValues({ title: e.target.value })}
-            placeholder="For example Pasta Alfredo"
+            placeholder={t("recipeForm.titlePlaceholder")}
             required
             disabled={isSubmitting}
           />
 
           <Select
-            label="Category"
-            placeholder="Select a category"
+            label={t("recipeForm.category")}
+            placeholder={t("recipeForm.categoryPlaceholder")}
             options={categories.map(({ id, name }) => ({ value: id, label: name }))}
             value={values.categoryId}
             onChange={(e) => updateValues({ categoryId: e.target.value })}
@@ -129,7 +131,7 @@ export default function RecipeForm({
           {/* Times and servings */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <Input
-              label="Prep time (min)"
+              label={t("recipeForm.prepTime")}
               type="number"
               value={values.prepTime}
               onChange={(e) => updateValues({ prepTime: Number(e.target.value) })}
@@ -138,7 +140,7 @@ export default function RecipeForm({
               disabled={isSubmitting}
             />
             <Input
-              label="Cook time (min)"
+              label={t("recipeForm.cookTime")}
               type="number"
               value={values.cookTime}
               onChange={(e) => updateValues({ cookTime: Number(e.target.value) })}
@@ -147,7 +149,7 @@ export default function RecipeForm({
               disabled={isSubmitting}
             />
             <Input
-              label="Servings"
+              label={t("recipeForm.servings")}
               type="number"
               value={values.servings}
               onChange={(e) => updateValues({ servings: Number(e.target.value) })}
@@ -158,17 +160,17 @@ export default function RecipeForm({
           </div>
 
           <TextArea
-            label="Description"
+            label={t("recipeForm.description")}
             value={values.description}
             onChange={(e) => updateValues({ description: e.target.value })}
-            placeholder="A short description"
+            placeholder={t("recipeForm.descriptionPlaceholder")}
             rows={3}
             disabled={isSubmitting}
           />
 
           <TextArea
-            label="Instructions"
-            hint="Write each step on a new line. The recipe page numbers them for you."
+            label={t("recipe.instructions")}
+            hint={t("recipeForm.instructionsHint")}
             value={values.instructions}
             onChange={(e) => updateValues({ instructions: e.target.value })}
             rows={6}
@@ -194,7 +196,7 @@ export default function RecipeForm({
 
           <div className="flex flex-col-reverse sm:flex-row gap-3 pt-4">
             <Button type="button" variant="outline" onClick={onCancel} disabled={isSubmitting}>
-              Cancel
+              {t("common.cancel")}
             </Button>
             <Button
               type="submit"

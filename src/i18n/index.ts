@@ -1,9 +1,12 @@
-import i18n from "i18next";
+import i18n, { type ParseKeys } from "i18next";
 import { initReactI18next } from "react-i18next";
 import en, { type Translations } from "./locales/en";
 import sv from "./locales/sv";
 
 export type Language = "en" | "sv";
+
+/** The key of a text, such as "menu.logOut" */
+export type TextKey = ParseKeys;
 
 const STORAGE_KEY = "language";
 const DEFAULT_LANGUAGE: Language = "en";

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { ArrowLeft, Edit, Trash2 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { usePageTitle } from "../hooks/usePageTitle";
@@ -17,11 +18,12 @@ import toast from "react-hot-toast";
 import { extractErrorMessage } from "../utils/errorHandler";
 
 export default function RecipeDetail() {
+  const { t, i18n } = useTranslation();
   const { id = "" } = useParams<{ id: string }>();
   const { user } = useAuth();
   const navigate = useNavigate();
   const { recipe } = useRecipe(id);
-  usePageTitle(recipe?.title ?? "Recipe");
+  usePageTitle(recipe?.title ?? t("recipe.tabTitle"));
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
 
@@ -32,11 +34,11 @@ export default function RecipeDetail() {
     setIsDeleting(true);
     try {
       await api.delete(`/recipes/${recipe.id}`);
-      toast.success("Recipe deleted successfully!");
+      toast.success(t("recipe.deleted"));
       navigate("/my-recipes");
     } catch (error: unknown) {
       console.error("Failed to delete recipe:", error);
-      const message = extractErrorMessage(error, "Failed to delete recipe");
+      const message = extractErrorMessage(error, t("recipe.deleteFailed"));
       toast.error(message);
     } finally {
       setIsDeleting(false);
@@ -49,10 +51,17 @@ export default function RecipeDetail() {
   if (!recipe) {
     return (
       <Layout>
-        <LoadingSpinner message="Loading recipe..." />
+        <LoadingSpinner message={t("recipe.loading")} />
       </Layout>
     );
   }
+
+  // For example "January 2, 2027" in English and "2 januari 2027" in Swedish
+  const createdDate = new Date(recipe.createdAt).toLocaleDateString(i18n.language, {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
 
   return (
     <Layout>
@@ -62,7 +71,7 @@ export default function RecipeDetail() {
           className="inline-flex items-center gap-2 py-4 md:py-2 font-medium text-darkTeal hover:underline"
         >
           <ArrowLeft size={18} aria-hidden="true" />
-          My recipes
+          {t("menu.myRecipes")}
         </Link>
 
         {/* The title is beside the image on computers, and below it on phones */}
@@ -88,11 +97,11 @@ export default function RecipeDetail() {
             <div className="flex gap-7 mt-5 md:mt-6">
               <Button variant="link" onClick={() => navigate(`/recipe/${recipe.id}/edit`)}>
                 <Edit size={17} aria-hidden="true" />
-                Edit
+                {t("recipe.edit")}
               </Button>
               <Button variant="link" onClick={() => setShowDeleteModal(true)}>
                 <Trash2 size={17} aria-hidden="true" />
-                Delete
+                {t("common.delete")}
               </Button>
             </div>
           </div>
@@ -101,22 +110,15 @@ export default function RecipeDetail() {
         <div className="grid md:grid-cols-[4fr_6fr] lg:grid-cols-[4fr_7fr] gap-12 lg:gap-16 mt-12 lg:mt-16">
           {/* Stays just below the header while you read the instructions */}
           <section className="min-w-0 md:self-start md:sticky md:top-[calc(var(--header-height)+1.5rem)]">
-            <h2 className="font-display text-3xl font-bold mb-3">Ingredients</h2>
+            <h2 className="font-display text-3xl font-bold mb-3">{t("recipe.ingredients")}</h2>
             <IngredientList ingredients={recipe.ingredients ?? []} />
           </section>
 
           <section className="min-w-0">
-            <h2 className="font-display text-3xl font-bold mb-5">Instructions</h2>
+            <h2 className="font-display text-3xl font-bold mb-5">{t("recipe.instructions")}</h2>
             <InstructionSteps instructions={recipe.instructions} />
 
-            <p className="text-sm text-muted mt-10">
-              Added{" "}
-              {new Date(recipe.createdAt).toLocaleDateString("en-US", {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-              })}
-            </p>
+            <p className="text-sm text-muted mt-10">{t("recipe.added", { date: createdDate })}</p>
           </section>
         </div>
       </div>
@@ -124,7 +126,7 @@ export default function RecipeDetail() {
       {/* Delete Confirmation Modal */}
       <ConfirmDeleteModal
         isOpen={showDeleteModal}
-        title="Delete recipe?"
+        title={t("recipe.deleteTitle")}
         itemName={recipe.title}
         isDeleting={isDeleting}
         onConfirm={handleDelete}

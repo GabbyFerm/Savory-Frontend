@@ -4,7 +4,7 @@ import { useApiGet } from "./useApiGet";
 export function useDashboardStats() {
   const { data: stats, isLoading } = useApiGet<DashboardStats>(
     "/dashboard/stats",
-    "Failed to load dashboard data"
+    "dashboard.loadFailed"
   );
 
   return { stats, isLoading };

@@ -31,7 +31,7 @@ export function useRecipes({ searchTerm, sortBy, pageNumber }: RecipeFilters) {
 
   const { data, isLoading, reload } = useApiGet<PagedResult<Recipe>>(
     `/recipes?${params}`,
-    "Failed to load recipes"
+    "myRecipes.loadFailed"
   );
 
   // Get the latest recipes when the user comes back to this browser tab

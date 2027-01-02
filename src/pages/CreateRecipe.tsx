@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
 import api from "../api/axios";
 import { uploadRecipeImage } from "../api/recipeImages";
@@ -9,6 +10,7 @@ import type { Recipe, RecipeRequest } from "../types";
 import { extractErrorMessage } from "../utils/errorHandler";
 
 export default function CreateRecipe() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const handleSubmit = async (request: RecipeRequest, { newImage }: ImageChange) => {
@@ -19,18 +21,18 @@ export default function CreateRecipe() {
       recipe = response.data;
     } catch (error: unknown) {
       console.error("Failed to create recipe:", error);
-      toast.error(extractErrorMessage(error, "Failed to create recipe"));
+      toast.error(extractErrorMessage(error, t("recipeForm.createFailed")));
       return;
     }
 
     try {
       if (newImage) await uploadRecipeImage(recipe.id, newImage);
-      toast.success("Recipe created successfully!");
+      toast.success(t("recipeForm.created"));
     } catch (error: unknown) {
       // The recipe is already saved, so the user must not send the form again
       console.error("Failed to upload the image:", error);
-      const reason = extractErrorMessage(error, "Please try again from the edit page");
-      toast.error(`The recipe is saved, but not its image. ${reason}`);
+      const reason = extractErrorMessage(error, t("recipeForm.tryImageAgain"));
+      toast.error(t("recipeForm.savedWithoutImage", { reason }));
     }
 
     navigate(`/recipe/${recipe.id}`);
@@ -38,10 +40,10 @@ export default function CreateRecipe() {
 
   return (
     <Layout>
-      <PageHeading title="New recipe" />
+      <PageHeading title={t("menu.newRecipe")} />
       <RecipeForm
-        submitLabel="Create recipe"
-        submittingLabel="Creating..."
+        submitLabel={t("recipeForm.create")}
+        submittingLabel={t("recipeForm.creating")}
         onSubmit={handleSubmit}
         onCancel={() => navigate("/my-recipes")}
       />
