@@ -372,7 +372,7 @@ const sv: Translations = {
       userNameTooShort: "Användarnamnet måste ha minst 3 tecken",
       userNameTooLong: "Användarnamnet får ha högst 50 tecken",
       userNameInvalid:
-        "Användarnamnet får bara innehålla bokstäverna a-z, siffror och tecknen - . _ @ +",
+        "Användarnamnet får bara innehålla bokstäverna a-ö, siffror och tecknen - . _ @ +",
       userNameTaken: "Användarnamnet är upptaget",
       emailMissing: "Fyll i din e-postadress",
       emailInvalid: "Fyll i en giltig e-postadress",

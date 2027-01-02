@@ -375,7 +375,7 @@ const en = {
       userNameTooShort: "Username must be at least 3 characters",
       userNameTooLong: "Username must not exceed 50 characters",
       userNameInvalid:
-        "Username can only contain the letters a-z, digits and the characters - . _ @ +",
+        "Username can only contain the letters a-z, å, ä and ö, digits and the characters - . _ @ +",
       userNameTaken: "Username is already taken",
       emailMissing: "Email is required",
       emailInvalid: "Email must be a valid email address",
