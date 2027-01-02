@@ -11,10 +11,16 @@ export type TextKey = ParseKeys;
 const STORAGE_KEY = "language";
 const DEFAULT_LANGUAGE: Language = "en";
 
-/** The language that the user chose last time, in this browser */
-const getSavedLanguage = (): Language => {
+const isLanguage = (value: string | null): value is Language => value === "en" || value === "sv";
+
+/** The first of the languages in the browser's settings that we have. "sv-SE" counts as "sv" */
+const getBrowserLanguage = () =>
+  navigator.languages.map((language) => language.split("-")[0]).find(isLanguage);
+
+/** The language that the user chose last time, or else the one that the browser uses */
+const getStartLanguage = (): Language => {
   const saved = localStorage.getItem(STORAGE_KEY);
-  return saved === "en" || saved === "sv" ? saved : DEFAULT_LANGUAGE;
+  return isLanguage(saved) ? saved : (getBrowserLanguage() ?? DEFAULT_LANGUAGE);
 };
 
 // Tells screen readers and the browser which language the page is in
@@ -24,7 +30,7 @@ i18n.on("languageChanged", (language) => {
 
 i18n.use(initReactI18next).init({
   resources: { en: { translation: en }, sv: { translation: sv } },
-  lng: getSavedLanguage(),
+  lng: getStartLanguage(),
   fallbackLng: DEFAULT_LANGUAGE,
   // React already makes values such as user names safe to show
   interpolation: { escapeValue: false },

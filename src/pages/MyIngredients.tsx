@@ -12,6 +12,7 @@ import Layout from "../components/layout/Layout";
 import PageHeading from "../components/layout/PageHeading";
 import { useOwnIngredients } from "../hooks/useOwnIngredients";
 import type { Ingredient } from "../types";
+import { translateUnit } from "../utils/units";
 import { extractErrorMessage } from "../utils/errorHandler";
 
 /** The user's own ingredients, where they can be added, renamed and deleted */
@@ -67,7 +68,7 @@ export default function MyIngredients() {
             {/* min-w-0 and break-words keep a long name inside its column */}
             <div className="min-w-0">
               <p className="font-medium break-words">{ingredient.name}</p>
-              <p className="text-sm text-muted">{ingredient.unit}</p>
+              <p className="text-sm text-muted">{translateUnit(ingredient.unit)}</p>
             </div>
 
             <div className="flex flex-shrink-0">

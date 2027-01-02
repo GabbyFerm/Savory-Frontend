@@ -1,8 +1,9 @@
 import { useTranslation } from "react-i18next";
 import { Check } from "lucide-react";
+import { translateIngredient } from "../../i18n/names";
 import type { RecipeIngredient } from "../../types";
 import { formatAmount } from "../../utils/formatAmount";
-import { hasNoQuantity } from "../../utils/units";
+import { hasNoQuantity, translateUnit } from "../../utils/units";
 
 interface IngredientListProps {
   ingredients: RecipeIngredient[];
@@ -40,9 +41,9 @@ export default function IngredientList({ ingredients }: IngredientListProps) {
               </span>
 
               <span className="min-w-0 break-words group-has-[:checked]:text-muted group-has-[:checked]:line-through">
-                {ingredientName}
+                {translateIngredient(ingredientName)}
                 {/* "Salt, as needed" reads better than "As needed Salt" */}
-                {hasNoQuantity(unitName) && `, ${unitName}`}
+                {hasNoQuantity(unitName) && `, ${translateUnit(unitName)}`}
               </span>
             </label>
           </li>

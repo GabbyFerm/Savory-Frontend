@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { findIngredientsByTranslatedName } from "../i18n/names";
 import type { PagedResult, Recipe } from "../types";
 import { useApiGet } from "./useApiGet";
 
@@ -27,6 +28,9 @@ export function useRecipes({ searchTerm, sortBy, pageNumber }: RecipeFilters) {
   if (searchTerm) {
     params.set("searchTerm", searchTerm);
     params.set("ingredientName", searchTerm);
+    findIngredientsByTranslatedName(searchTerm).forEach((name) =>
+      params.append("translatedIngredientNames", name)
+    );
   }
 
   const { data, isLoading, reload } = useApiGet<PagedResult<Recipe>>(

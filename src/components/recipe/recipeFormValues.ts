@@ -1,4 +1,5 @@
 import i18n from "../../i18n";
+import { translateIngredient } from "../../i18n/names";
 import type { Recipe, RecipeRequest } from "../../types";
 import { hasNoQuantity, isQuantityOptional } from "../../utils/units";
 
@@ -43,10 +44,12 @@ export const getInitialValues = (recipe?: Recipe): RecipeFormValues => ({
 
 /** Returns what is wrong with one ingredient, or null if it is fine */
 export const findRowError = ({
-  name,
+  name: savedName,
   quantity,
   unit,
 }: Pick<IngredientRow, "name" | "quantity" | "unit">): string | null => {
+  const name = translateIngredient(savedName);
+
   if (!unit) return i18n.t("recipeIngredients.unitMissing", { name });
   if (Number(quantity) < 0) return i18n.t("recipeIngredients.amountNegative");
   if (!isQuantityOptional(unit) && Number(quantity) === 0) {
