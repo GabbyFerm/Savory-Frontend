@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import Input from "../common/Input";
 import Button from "../common/Button";
 import Modal from "../common/Modal";
@@ -10,6 +11,7 @@ interface ChangePasswordModalProps {
 }
 
 export default function ChangePasswordModal({ isOpen, onClose, onSave }: ChangePasswordModalProps) {
+  const { t } = useTranslation();
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -34,7 +36,7 @@ export default function ChangePasswordModal({ isOpen, onClose, onSave }: ChangeP
     if (!currentPassword) {
       setErrors((prev) => ({
         ...prev,
-        currentPassword: "Current password is required",
+        currentPassword: t("myProfile.password.currentMissing"),
       }));
       hasError = true;
     }
@@ -42,7 +44,7 @@ export default function ChangePasswordModal({ isOpen, onClose, onSave }: ChangeP
     if (!newPassword || newPassword.length < 6) {
       setErrors((prev) => ({
         ...prev,
-        newPassword: "New password must be at least 6 characters",
+        newPassword: t("myProfile.password.newTooShort"),
       }));
       hasError = true;
     }
@@ -50,7 +52,7 @@ export default function ChangePasswordModal({ isOpen, onClose, onSave }: ChangeP
     if (newPassword !== confirmPassword) {
       setErrors((prev) => ({
         ...prev,
-        confirmPassword: "Passwords do not match",
+        confirmPassword: t("auth.register.passwordsDiffer"),
       }));
       hasError = true;
     }
@@ -83,14 +85,19 @@ export default function ChangePasswordModal({ isOpen, onClose, onSave }: ChangeP
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={handleClose} title="Change password" isBusy={isLoading}>
+    <Modal
+      isOpen={isOpen}
+      onClose={handleClose}
+      title={t("myProfile.password.title")}
+      isBusy={isLoading}
+    >
       {/* Form */}
       <form onSubmit={handleSubmit} className="space-y-4">
         <Input
           type="password"
-          label="Current password"
+          label={t("myProfile.password.current")}
           autoComplete="current-password"
-          placeholder="Enter current password"
+          placeholder={t("myProfile.password.currentPlaceholder")}
           value={currentPassword}
           onChange={(e) => setCurrentPassword(e.target.value)}
           error={errors.currentPassword}
@@ -99,9 +106,9 @@ export default function ChangePasswordModal({ isOpen, onClose, onSave }: ChangeP
 
         <Input
           type="password"
-          label="New password"
+          label={t("myProfile.password.new")}
           autoComplete="new-password"
-          placeholder="Min. 6 characters"
+          placeholder={t("auth.register.passwordPlaceholder")}
           value={newPassword}
           onChange={(e) => setNewPassword(e.target.value)}
           error={errors.newPassword}
@@ -110,9 +117,9 @@ export default function ChangePasswordModal({ isOpen, onClose, onSave }: ChangeP
 
         <Input
           type="password"
-          label="Repeat new password"
+          label={t("myProfile.password.repeat")}
           autoComplete="new-password"
-          placeholder="Re-enter new password"
+          placeholder={t("myProfile.password.repeatPlaceholder")}
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}
           error={errors.confirmPassword}
@@ -127,10 +134,10 @@ export default function ChangePasswordModal({ isOpen, onClose, onSave }: ChangeP
             disabled={isLoading}
             fullWidth
           >
-            Cancel
+            {t("common.cancel")}
           </Button>
           <Button type="submit" disabled={isLoading} fullWidth>
-            {isLoading ? "Changing..." : "Change password"}
+            {isLoading ? t("myProfile.password.busy") : t("myProfile.password.title")}
           </Button>
         </div>
       </form>

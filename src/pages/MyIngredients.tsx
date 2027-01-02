@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Edit, Trash2 } from "lucide-react";
 import toast from "react-hot-toast";
 import api from "../api/axios";
@@ -15,6 +16,7 @@ import { extractErrorMessage } from "../utils/errorHandler";
 
 /** The user's own ingredients, where they can be added, renamed and deleted */
 export default function MyIngredients() {
+  const { t } = useTranslation();
   const { ingredients, isLoading, hasFailed, reload } = useOwnIngredients();
   const [isNewModalOpen, setIsNewModalOpen] = useState(false);
   const [ingredientToRename, setIngredientToRename] = useState<Ingredient | null>(null);
@@ -27,12 +29,12 @@ export default function MyIngredients() {
     setIsDeleting(true);
     try {
       await api.delete(`/ingredients/${ingredientToDelete.id}`);
-      toast.success(`Ingredient "${ingredientToDelete.name}" deleted`);
+      toast.success(t("myIngredients.deleted", { name: ingredientToDelete.name }));
       reload();
     } catch (error: unknown) {
       // For example when a recipe still uses the ingredient. The API explains why
       console.error("Failed to delete ingredient:", error);
-      toast.error(extractErrorMessage(error, "Failed to delete ingredient"));
+      toast.error(extractErrorMessage(error, t("myIngredients.deleteFailed")));
     } finally {
       setIsDeleting(false);
       setIngredientToDelete(null);
@@ -40,19 +42,19 @@ export default function MyIngredients() {
   };
 
   const renderIngredients = () => {
-    if (isLoading) return <LoadingSpinner message="Loading your ingredients..." />;
+    if (isLoading) return <LoadingSpinner message={t("myIngredients.loading")} />;
 
     if (hasFailed) {
       return (
         <div>
-          <p className="text-muted mb-4">Your ingredients could not be loaded.</p>
-          <Button onClick={reload}>Try again</Button>
+          <p className="text-muted mb-4">{t("myIngredients.couldNotLoad")}</p>
+          <Button onClick={reload}>{t("myIngredients.tryAgain")}</Button>
         </div>
       );
     }
 
     if (ingredients.length === 0) {
-      return <p className="text-muted">You haven't made any ingredients yet.</p>;
+      return <p className="text-muted">{t("myIngredients.empty")}</p>;
     }
 
     return (
@@ -72,7 +74,7 @@ export default function MyIngredients() {
               <button
                 type="button"
                 onClick={() => setIngredientToRename(ingredient)}
-                aria-label={`Rename ${ingredient.name}`}
+                aria-label={t("myIngredients.rename", { name: ingredient.name })}
                 className="p-2 text-darkTeal hover:bg-darkTeal/10 rounded-lg transition-colors"
               >
                 <Edit size={18} />
@@ -80,7 +82,7 @@ export default function MyIngredients() {
               <button
                 type="button"
                 onClick={() => setIngredientToDelete(ingredient)}
-                aria-label={`Delete ${ingredient.name}`}
+                aria-label={t("myIngredients.delete", { name: ingredient.name })}
                 className="p-2 text-red-700 hover:bg-red-50 rounded-lg transition-colors"
               >
                 <Trash2 size={18} />
@@ -94,11 +96,8 @@ export default function MyIngredients() {
 
   return (
     <Layout>
-      <PageHeading
-        title="My ingredients"
-        subtitle="These are the ingredients you have made. Only you can see them."
-      >
-        <Button onClick={() => setIsNewModalOpen(true)}>New ingredient</Button>
+      <PageHeading title={t("myIngredients.title")} subtitle={t("myIngredients.subtitle")}>
+        <Button onClick={() => setIsNewModalOpen(true)}>{t("myIngredients.new")}</Button>
       </PageHeading>
 
       <div className="page-width pt-6 pb-16">{renderIngredients()}</div>
@@ -119,7 +118,7 @@ export default function MyIngredients() {
 
       <ConfirmDeleteModal
         isOpen={ingredientToDelete !== null}
-        title="Delete ingredient?"
+        title={t("myIngredients.deleteTitle")}
         itemName={ingredientToDelete?.name ?? ""}
         isDeleting={isDeleting}
         onConfirm={handleDelete}

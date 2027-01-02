@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { Carrot, Edit, KeyRound, Trash2 } from "lucide-react";
 import toast from "react-hot-toast";
 import api from "../api/axios";
@@ -16,6 +17,7 @@ import { extractErrorMessage } from "../utils/errorHandler";
 
 /** The user page, where users see and change their own account */
 export default function MyProfile() {
+  const { t } = useTranslation();
   const { user, setUser, deleteAccount } = useAuth();
   const navigate = useNavigate();
   const [isEditProfileOpen, setIsEditProfileOpen] = useState(false);
@@ -29,9 +31,9 @@ export default function MyProfile() {
 
       // The new name and color show everywhere, because all pages read the user from AuthContext
       setUser(response.data);
-      toast.success("Profile updated successfully!");
+      toast.success(t("myProfile.update.success"));
     } catch (error: unknown) {
-      toast.error(extractErrorMessage(error, "Failed to update profile"));
+      toast.error(extractErrorMessage(error, t("myProfile.update.failed")));
       throw error;
     }
   };
@@ -52,9 +54,9 @@ export default function MyProfile() {
       localStorage.setItem("token", response.data.accessToken);
       localStorage.setItem("refreshToken", response.data.refreshToken);
 
-      toast.success("Password changed successfully!");
+      toast.success(t("myProfile.password.success"));
     } catch (error: unknown) {
-      toast.error(extractErrorMessage(error, "Failed to change password"));
+      toast.error(extractErrorMessage(error, t("myProfile.password.failed")));
       throw error;
     }
   };
@@ -63,7 +65,7 @@ export default function MyProfile() {
 
   return (
     <Layout>
-      <PageHeading title="My profile" />
+      <PageHeading title={t("menu.myProfile")} />
 
       {/* The name and email beside the list on computers, above it on phones */}
       <div className="page-width pt-6 pb-16 grid lg:grid-cols-[4fr_7fr] gap-8 lg:gap-16">
@@ -78,26 +80,26 @@ export default function MyProfile() {
         <div className="border-t border-line">
           <ActionRow
             icon={Edit}
-            title="Update profile"
-            description="Change your name, email or color"
+            title={t("myProfile.update.title")}
+            description={t("myProfile.update.text")}
             onClick={() => setIsEditProfileOpen(true)}
           />
           <ActionRow
             icon={KeyRound}
-            title="Change password"
-            description="Choose a new password"
+            title={t("myProfile.password.title")}
+            description={t("myProfile.password.text")}
             onClick={() => setIsChangePasswordOpen(true)}
           />
           <ActionRow
             icon={Carrot}
-            title="My ingredients"
-            description="Add, rename or delete your own"
+            title={t("myIngredients.title")}
+            description={t("myProfile.ingredientsText")}
             onClick={() => navigate("/my-ingredients")}
           />
           <ActionRow
             icon={Trash2}
-            title="Delete account"
-            description="Remove your account and recipes"
+            title={t("myProfile.deleteAccount.title")}
+            description={t("myProfile.deleteAccount.text")}
             onClick={() => setIsDeleteAccountOpen(true)}
             isDanger
           />
