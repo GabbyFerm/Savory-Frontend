@@ -4,7 +4,7 @@ import toast from "react-hot-toast";
 import { createIngredient } from "../../api/ingredients";
 import type { Ingredient } from "../../types";
 import { extractErrorMessage } from "../../utils/errorHandler";
-import { UNITS } from "../../utils/units";
+import { getUnitOptions } from "../../utils/units";
 import Button from "../common/Button";
 import Input from "../common/Input";
 import Modal from "../common/Modal";
@@ -67,7 +67,7 @@ export default function NewIngredientModal({
         <Select
           label={t("myIngredients.unit")}
           placeholder={t("myIngredients.unitPlaceholder")}
-          options={UNITS}
+          options={getUnitOptions("long")}
           value={unit}
           onChange={(e) => setUnit(e.target.value)}
           disabled={isSaving}

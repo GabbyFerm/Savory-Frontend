@@ -4,7 +4,8 @@ import { Plus } from "lucide-react";
 import { createIngredient } from "../../api/ingredients";
 import type { Ingredient } from "../../types";
 import { extractErrorMessage } from "../../utils/errorHandler";
-import { SHORT_UNITS, hasNoQuantity } from "../../utils/units";
+import { translateIngredient } from "../../i18n/names";
+import { getUnitOptions, hasNoQuantity } from "../../utils/units";
 import Button from "../common/Button";
 import FieldLabel from "../common/FieldLabel";
 import Select from "../common/Select";
@@ -98,7 +99,7 @@ export default function AddIngredient({
     }
 
     onAdd({ ingredientId, name: picked.name, quantity, unit });
-    setStatusMessage(t("recipeIngredients.added", { name: picked.name }));
+    setStatusMessage(t("recipeIngredients.added", { name: translateIngredient(picked.name) }));
     setAddedCount((count) => count + 1);
     handlePick(null);
   };
@@ -136,7 +137,7 @@ export default function AddIngredient({
         <Select
           aria-label={t("recipeIngredients.unit")}
           placeholder={t("recipeIngredients.unit")}
-          options={SHORT_UNITS}
+          options={getUnitOptions("short")}
           value={unit}
           onChange={(e) => setUnit(e.target.value)}
           disabled={isDisabled || !picked}

@@ -8,7 +8,9 @@ import {
   ComboboxOptions,
 } from "@headlessui/react";
 import { ChevronDown, Plus } from "lucide-react";
+import { translateIngredient } from "../../i18n/names";
 import type { Ingredient } from "../../types";
+import { translateUnit } from "../../utils/units";
 import { FIELD_CLASS } from "../common/fieldClass";
 
 /** What the user picked. A new ingredient has no id until it is saved */
@@ -33,15 +35,22 @@ interface IngredientSearchProps {
 const OPTION_CLASS =
   "flex justify-between gap-4 px-4 py-3 cursor-pointer data-[focus]:bg-darkTeal data-[focus]:text-light data-[disabled]:cursor-not-allowed data-[disabled]:italic";
 
+/** The shown name comes first. The saved name also counts, so "milk" finds "Mjölk" in Swedish too */
+const getSearchNames = ({ name }: Ingredient) =>
+  [translateIngredient(name), name].map((searchName) => searchName.toLowerCase());
+
 /** Finds the ingredients that match, with names that start with the text first */
-const findMatches = (ingredients: Ingredient[], searchText: string) => {
-  const startsWithText = ({ name }: Ingredient) => name.toLowerCase().startsWith(searchText);
+const findMatches = (ingredients: Ingredient[], searchText: string, language: string) => {
+  const startsWithText = (ingredient: Ingredient) =>
+    getSearchNames(ingredient).some((name) => name.startsWith(searchText));
 
   return ingredients
-    .filter(({ name }) => name.toLowerCase().includes(searchText))
+    .filter((ingredient) => getSearchNames(ingredient).some((name) => name.includes(searchText)))
     .sort(
       (a, b) =>
-        Number(startsWithText(b)) - Number(startsWithText(a)) || a.name.localeCompare(b.name)
+        Number(startsWithText(b)) - Number(startsWithText(a)) ||
+        // In Swedish, å, ä and ö come last
+        translateIngredient(a.name).localeCompare(translateIngredient(b.name), language)
     );
 };
 
@@ -58,13 +67,15 @@ export default function IngredientSearch({
   onPick,
   disabled,
 }: IngredientSearchProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [query, setQuery] = useState("");
 
   const newName = query.trim();
   const searchText = newName.toLowerCase();
-  const matches = findMatches(ingredients, searchText);
-  const nameExists = ingredients.some(({ name }) => name.toLowerCase() === searchText);
+  const matches = findMatches(ingredients, searchText, i18n.language);
+  const nameExists = ingredients.some((ingredient) =>
+    getSearchNames(ingredient).includes(searchText)
+  );
 
   return (
     <Combobox
@@ -78,7 +89,9 @@ export default function IngredientSearch({
         <ComboboxInput
           ref={inputRef}
           id={id}
-          displayValue={(ingredient: PickedIngredient | null) => ingredient?.name ?? ""}
+          displayValue={(ingredient: PickedIngredient | null) =>
+            ingredient ? translateIngredient(ingredient.name) : ""
+          }
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t("recipeIngredients.searchPlaceholder")}
           maxLength={100}
@@ -106,9 +119,9 @@ export default function IngredientSearch({
                 disabled={isUsed}
                 className={OPTION_CLASS}
               >
-                <span className="min-w-0 break-words">{name}</span>
+                <span className="min-w-0 break-words">{translateIngredient(name)}</span>
                 <span className="flex-shrink-0">
-                  {isUsed ? t("recipeIngredients.alreadyAdded") : unit}
+                  {isUsed ? t("recipeIngredients.alreadyAdded") : translateUnit(unit)}
                 </span>
               </ComboboxOption>
             );

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { translateCategory } from "../../i18n/names";
 import type { Recipe } from "../../types";
 import { formatMinutes } from "../../utils/formatMinutes";
 import RecipeImage from "../recipe/RecipeImage";
@@ -10,7 +11,7 @@ interface RecentRecipeLinkProps {
 /** One row in Recent recipes. Opens the recipe when you click it */
 export default function RecentRecipeLink({ recipe }: RecentRecipeLinkProps) {
   const totalTime = formatMinutes(recipe.prepTime + recipe.cookTime);
-  const facts = [recipe.categoryName, totalTime].filter(Boolean).join(", ");
+  const facts = [translateCategory(recipe.categoryName), totalTime].filter(Boolean).join(", ");
 
   return (
     <Link
